@@ -4,22 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Presenter Pro — উপস্থাপনা ও পাবলিক স্পিকিং স্টুডিও</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='25' y='13' width='14' height='22' rx='7' fill='%23fff'/%3E%3Cpath d='M19 30a13 13 0 0026 0M32 43v8M24 51h16' stroke='%23fff' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000000'/%3E%3Crect x='25' y='13' width='14' height='22' rx='7' fill='%23ffffff'/%3E%3Cpath d='M19 30a13 13 0 0026 0M32 43v8M24 51h16' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root,[data-theme="midnight"]{
-  --bg:#090d16;--bg2:#111827;--card:#161f33;--card2:#1d2842;--border:rgba(148,163,184,.16);
+  --bg:#090d16;--bg2:#111827;--card:#161f33;--card2:#1e2942;--border:rgba(148,163,184,.16);
   --text:#f1f5f9;--muted:#94a3b8;--accent:#6366f1;--accent2:#22d3ee;--good:#10b981;--warn:#f59e0b;--bad:#ef4444;
-  --shadow:0 12px 32px rgba(0,0,0,.4);--sidebar-w:270px;
+  --shadow:0 12px 32px rgba(0,0,0,.4);--sidebar-w:255px;
 }
 [data-theme="daylight"]{
   --bg:#f4f7fb;--bg2:#ffffff;--card:#ffffff;--card2:#eef2f7;--border:rgba(15,23,42,.12);
   --text:#0f172a;--muted:#475569;--accent:#4f46e5;--accent2:#0284c7;--good:#059669;--warn:#d97706;--bad:#dc2626;
-  --shadow:0 10px 28px rgba(15,23,42,.08);
+  --shadow:0 10px 26px rgba(15,23,42,.08);
 }
 [data-theme="emerald"]{
-  --bg:#061412;--bg2:#0b1f1c;--card:#102b27;--card2:#153832;--border:rgba(52,211,153,.18);
+  --bg:#061412;--bg2:#0b1f1c;--card:#102b27;--card2:#163a34;--border:rgba(52,211,153,.18);
   --text:#ecfdf5;--muted:#a7f3d0;--accent:#10b981;--accent2:#34d399;--good:#22c55e;--warn:#fbbf24;--bad:#f87171;
   --shadow:0 12px 32px rgba(0,0,0,.45);
 }
@@ -29,79 +29,92 @@
   --shadow:0 12px 32px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;transition:background .3s,color .3s}
-button,input,select,textarea{font-family:inherit;color:inherit}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;transition:background .25s,color .25s}
+button,input,textarea{font-family:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
-.topbar{height:60px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:40;gap:10px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;white-space:nowrap}
-.brand-badge{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-size:1.1rem;flex-shrink:0}
-.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.btn{padding:7px 13px;border-radius:10px;background:var(--card2);border:1px solid var(--border);font-size:.86rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.topbar{height:58px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:45;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;white-space:nowrap}
+.brand-badge{width:32px;height:32px;border-radius:9px;background:#000;border:1px solid var(--border);display:grid;place-items:center;color:#fff;font-size:1rem;flex-shrink:0}
+.top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn{padding:6px 12px;border-radius:9px;background:var(--card2);border:1px solid var(--border);font-size:.84rem;font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:.2s}
 .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
 .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none}
 .btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.pill{padding:4px 10px;border-radius:999px;font-size:.78rem;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
-.app-shell{display:flex;flex:1;min-height:calc(100vh - 60px);position:relative}
-.sidebar{width:var(--sidebar-w);min-width:210px;max-width:400px;background:var(--bg2);border-right:1px solid var(--border);padding:14px 10px;display:flex;flex-direction:column;gap:8px;flex-shrink:0;transition:transform .25s}
-.resizer{width:6px;cursor:col-resize;background:transparent;transition:.2s;flex-shrink:0}
+.pill{padding:3px 9px;border-radius:999px;font-size:.77rem;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+.app-shell{display:flex;flex:1;min-height:calc(100vh - 58px);position:relative}
+.sidebar{width:var(--sidebar-w);min-width:205px;max-width:380px;background:var(--bg2);border-right:1px solid var(--border);padding:12px 9px;display:flex;flex-direction:column;gap:5px;flex-shrink:0;overflow-y:auto;transition:transform .25s}
+.resizer{width:5px;cursor:col-resize;background:transparent;transition:.2s;flex-shrink:0}
 .resizer:hover,.resizer.dragging{background:var(--accent)}
-.nav-item{width:100%;text-align:left;padding:10px 12px;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.92rem;font-weight:500;color:var(--muted);transition:.2s;border:1px solid transparent}
+.nav-item{width:100%;text-align:left;padding:8px 11px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.88rem;font-weight:500;color:var(--muted);transition:.18s;border:1px solid transparent}
 .nav-item:hover{background:var(--card);color:var(--text)}
 .nav-item.active{background:var(--card2);color:var(--text);border-color:var(--accent);font-weight:600}
-.nav-done{color:var(--good);font-size:.85rem;display:none}
+.nav-done{color:var(--good);font-size:.82rem;display:none}
 .nav-item.completed .nav-done{display:inline}
-.main{flex:1;padding:24px;max-width:1100px;margin:0 auto;width:100%}
-.view{display:none;animation:fadeUp .32s ease}
+.center-wrap{flex:1;display:flex;min-width:0}
+.main{flex:1;padding:22px;min-width:0;max-width:860px;margin:0 auto}
+.takeaways-panel{width:285px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.tk-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+.tk-card h4{font-size:.92rem;color:var(--accent2);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.tk-list{padding-left:16px;display:flex;flex-direction:column;gap:7px}
+.tk-list li{font-size:.86rem;line-height:1.55;color:var(--text)}
+.tk-note{width:100%;min-height:95px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px;font-size:.85rem;resize:vertical}
+.view{display:none;animation:fadeUp .28s ease}
 .view.active{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-h1{font-size:1.75rem;line-height:1.3;margin-bottom:8px}
-h2{font-size:1.3rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-h3{font-size:1.05rem;margin-bottom:6px;color:var(--accent2)}
-p,li{line-height:1.7;color:var(--text);font-size:.97rem}
-.muted{color:var(--muted);font-size:.9rem}
-.hero{background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(34,211,238,.12));border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:20px}
-.prog-wrap{height:10px;background:var(--card2);border-radius:999px;overflow:hidden;margin:12px 0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+h1{font-size:1.6rem;line-height:1.3;margin-bottom:10px}
+h2{font-size:1.2rem;margin-bottom:8px}
+h3{font-size:1.02rem;margin-bottom:7px;color:var(--accent2)}
+p,li{line-height:1.72;color:var(--text);font-size:.95rem}
+.muted{color:var(--muted);font-size:.88rem}
+.hero{background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(34,211,238,.12));border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:18px}
+.prog-wrap{height:9px;background:var(--card2);border-radius:999px;overflow:hidden;margin:10px 0}
 .prog-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--good));transition:width .4s}
-.home-card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:16px;text-align:left;transition:.2s;display:flex;flex-direction:column;gap:6px}
-.home-card:hover{border-color:var(--accent);transform:translateY(-3px)}
-.svg-stage{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:270px;position:relative;overflow:hidden}
-.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:42px;margin:12px 0}
-.wave span{width:5px;height:10px;border-radius:4px;background:var(--accent2);transition:.15s}
+.home-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:left;transition:.2s;display:flex;flex-direction:column;gap:5px}
+.home-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+table.cmp{width:100%;border-collapse:collapse;margin-top:8px;font-size:.9rem}
+table.cmp th,table.cmp td{padding:10px;border:1px solid var(--border);text-align:left;vertical-align:top}
+table.cmp th{background:var(--card2);color:var(--accent2)}
+.quote-box{padding:12px 14px;border-left:4px solid var(--accent);background:var(--card2);border-radius:0 10px 10px 0;margin:10px 0;font-size:.93rem}
+.svg-stage{background:var(--bg2);border:1px solid var(--border);border-radius:15px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:245px;position:relative;overflow:hidden}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:38px;margin:10px 0}
+.wave span{width:5px;height:9px;border-radius:4px;background:var(--accent2);transition:.15s}
 .wave.playing span{animation:waveAnim .6s infinite ease-in-out}
 .wave.playing span:nth-child(2n){animation-delay:.12s}
 .wave.playing span:nth-child(3n){animation-delay:.24s}
-@keyframes waveAnim{0%,100%{height:8px}50%{height:36px}}
+@keyframes waveAnim{0%,100%{height:8px}50%{height:34px}}
 .word-hl{padding:2px 6px;border-radius:6px;transition:.2s}
 .word-hl.lit{background:var(--accent);color:#fff}
-.tele-box{height:170px;overflow:hidden;background:#050811;color:#f8fafc;border-radius:14px;border:1px solid var(--border);padding:20px;position:relative;font-size:1.35rem;line-height:1.8;text-align:center}
+.tele-box{height:165px;overflow:hidden;background:#050811;color:#f8fafc;border-radius:14px;border:1px solid var(--border);padding:18px;position:relative;font-size:1.25rem;line-height:1.8;text-align:center}
 .tele-box.mirrored .tele-inner{transform:scaleX(-1)}
 .tele-inner{position:relative;top:0;transition:top .1s linear}
 .tele-guide{position:absolute;left:0;right:0;top:45%;height:2px;background:rgba(34,211,238,.45);pointer-events:none}
-.star-row{display:flex;gap:6px}
-.star{font-size:1.45rem;color:var(--muted);transition:.15s}
+.star-row{display:flex;gap:5px}
+.star{font-size:1.4rem;color:var(--muted);transition:.15s}
 .star.on{color:#fbbf24;transform:scale(1.1)}
-.footer-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap}
+.footer-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);gap:8px;flex-wrap:wrap}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:80;padding:16px}
 .modal-bg.open{display:grid}
-.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;max-width:380px;width:100%;text-align:center}
-#laserDot{position:fixed;width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,.9);box-shadow:0 0 18px 6px rgba(239,68,68,.65);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);display:none}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;max-width:370px;width:100%;text-align:center}
+#laserDot{position:fixed;width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,.92);box-shadow:0 0 18px 6px rgba(239,68,68,.65);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);display:none}
 body.laser-on{cursor:none}
 body.laser-on #laserDot{display:block}
-.speech-bubble{background:var(--accent);color:#fff;padding:8px 14px;border-radius:14px;font-size:.92rem;font-weight:600;margin-bottom:10px;animation:fadeUp .25s}
+.speech-bubble{background:var(--accent);color:#fff;padding:7px 13px;border-radius:12px;font-size:.88rem;font-weight:600;margin-bottom:8px;animation:fadeUp .22s}
 .menu-toggle{display:none}
-@media(max-width:860px){
+@keyframes talkMouth{0%,100%{ry:2}50%{ry:7}}
+.talking-mouth{animation:talkMouth .24s infinite}
+@media(max-width:1120px){
+  .center-wrap{flex-direction:column}
+  .takeaways-panel{width:100%;border-left:none;border-top:1px solid var(--border)}
+}
+@media(max-width:840px){
   .menu-toggle{display:inline-flex}
-  .sidebar{position:fixed;top:60px;bottom:0;left:0;z-index:50;transform:translateX(-105%)}
+  .sidebar{position:fixed;top:58px;bottom:0;left:0;z-index:50;transform:translateX(-105%)}
   .sidebar.open{transform:translateX(0)}
   .resizer{display:none}
 }
-@keyframes lungIn{0%{transform:scale(.82)}100%{transform:scale(1.12)}}
-@keyframes lungOut{0%{transform:scale(1.12)}100%{transform:scale(.82)}}
-@keyframes talkMouth{0%,100%{ry:2}50%{ry:7}}
-.talking-mouth{animation:talkMouth .25s infinite}
 </style>
 </head>
 <body>
@@ -116,14 +129,9 @@ body.laser-on #laserDot{display:block}
   </div>
   <div class="top-actions">
     <span class="pill" id="classClock" title="ক্লাস টাইমার">⏱️ 00:00</span>
-    <button class="btn" id="laserBtn" onclick="toggleLaser()" title="লেজার পয়েন্টার (L)">🔴 লেজার</button>
-    <button class="btn" onclick="openQR()" title="শেয়ার ও QR কোড">📱 শেয়ার</button>
-    <select class="btn" id="themeSelect" onchange="setTheme(this.value)" title="থিম বদলান">
-      <option value="midnight">🌙 Midnight</option>
-      <option value="daylight">☀️ Daylight</option>
-      <option value="emerald">🌿 Emerald</option>
-      <option value="sunset">🌇 Sunset</option>
-    </select>
+    <button class="btn" id="laserBtn" onclick="toggleLaser()" title="লেজার (L)">🔴 লেজার</button>
+    <button class="btn" onclick="openQR()" title="শেয়ার ও QR">📱 শেয়ার</button>
+    <button class="btn" id="themeBtn" onclick="cycleTheme()" title="থিম বদলান (T)">🎨 থিম: Midnight</button>
     <button class="btn" onclick="toggleFullscreen()" title="ফুলস্ক্রিন (F)">⛶</button>
   </div>
 </header>
@@ -131,156 +139,168 @@ body.laser-on #laserDot{display:block}
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <button class="nav-item active" data-target="home" onclick="goHome()"><span>🏠 হোম ড্যাশবোর্ড</span></button>
-    <div class="muted" style="padding:6px 12px;font-size:.78rem">বিষয়সমূহ</div>
-    <button class="nav-item" data-target="mindset" onclick="goTo('mindset')"><span>🧠 প্রেজেন্টেশন ও সাইকোলজি</span><span class="nav-done">✔</span></button>
-    <button class="nav-item" data-target="breathing" onclick="goTo('breathing')"><span>🌬️ শ্বাস-প্রশ্বাস ও ভয় জয়</span><span class="nav-done">✔</span></button>
+    <div class="muted" style="padding:5px 10px;font-size:.76rem">১২টি মূল পাঠ (Topics)</div>
+    <button class="nav-item" data-target="what" onclick="goTo('what')"><span>🎬 প্রেজেন্টেশন আসলে কী?</span><span class="nav-done">✔</span></button>
+    <button class="nav-item" data-target="mindset" onclick="goTo('mindset')"><span>🧠 দর্শকের সাইকোলজি ও ভয় জয়</span><span class="nav-done">✔</span></button>
+    <button class="nav-item" data-target="breathing" onclick="goTo('breathing')"><span>🌬️ শ্বাস-প্রশ্বাস ও রিলাক্সেশন</span><span class="nav-done">✔</span></button>
     <button class="nav-item" data-target="voice" onclick="goTo('voice')"><span>🔊 কণ্ঠস্বর ও ডেমো ভয়েস</span><span class="nav-done">✔</span></button>
-    <button class="nav-item" data-target="body" onclick="goTo('body')"><span>🕊️ বডি ল্যাঙ্গুয়েজ ও অভিব্যক্তি</span><span class="nav-done">✔</span></button>
-    <button class="nav-item" data-target="eyecontact" onclick="goTo('eyecontact')"><span>🎯 আই-কন্ট্যাক্ট ও টেলিপ্রম্পটার</span><span class="nav-done">✔</span></button>
-    <button class="nav-item" data-target="story" onclick="goTo('story')"><span>📖 গল্প বলা ও ভুল সামলানো</span><span class="nav-done">✔</span></button>
+    <button class="nav-item" data-target="body" onclick="goTo('body')"><span>🕊️ বডি ল্যাঙ্গুয়েজ ও পসচার</span><span class="nav-done">✔</span></button>
+    <button class="nav-item" data-target="expressions" onclick="goTo('expressions')"><span>🐱 মুখের অভিব্যক্তি ল্যাব</span><span class="nav-done">✔</span></button>
+    <button class="nav-item" data-target="eyecontact" onclick="goTo('eyecontact')"><span>🎯 ক্যামেরা আই-কন্ট্যাক্ট ল্যাব</span><span class="nav-done">✔</span></button>
+    <button class="nav-item" data-target="teleprompter" onclick="goTo('teleprompter')"><span>📜 টেলিপ্রম্পটার ও স্ক্রিপ্টিং</span><span class="nav-done">✔</span></button>
+    <button class="nav-item" data-target="story" onclick="goTo('story')"><span>📖 গল্প বলা (Storytelling)</span><span class="nav-done">✔</span></button>
+    <button class="nav-item" data-target="mistakes" onclick="goTo('mistakes')"><span>🛡️ ভুল সামলানোর কৌশল</span><span class="nav-done">✔</span></button>
     <button class="nav-item" data-target="practice" onclick="goTo('practice')"><span>⚡ দৈনিক ১৫ মিনিট অনুশীলন</span><span class="nav-done">✔</span></button>
     <button class="nav-item" data-target="scorecard" onclick="goTo('scorecard')"><span>🏆 মূল্যায়ন ও স্কোরকার্ড</span><span class="nav-done">✔</span></button>
-    <div style="margin-top:auto;padding:10px;border-top:1px solid var(--border);font-size:.76rem;color:var(--muted)">
-      শর্টকাট: ← → নেভিগেট | H হোম | L লেজার | F ফুলস্ক্রিন
+    <div style="margin-top:auto;padding:8px;border-top:1px solid var(--border);font-size:.74rem;color:var(--muted)">
+      শর্টকাট: ← → নেভিগেট | T থিম | H হোম | L লেজার | F ফুলস্ক্রিন
     </div>
   </aside>
   <div class="resizer" id="resizer" title="টেনে সাইডবার ছোট-বড় করুন"></div>
 
-  <main class="main">
-    <!-- HOME -->
-    <section class="view active" id="view-home">
-      <div class="hero">
-        <span class="pill">স্বাগতম ওয়েব ভার্সনে</span>
-        <h1 style="margin-top:8px">ক্যামেরার সামনে ও বাইরে আত্মবিশ্বাসী প্রেজেন্টেশন</h1>
-        <p class="muted">ভিডিও এডিটর, কন্টেন্ট ক্রিয়েটর ও শিক্ষার্থীদের জন্য ইন্টারেক্টিভ প্র্যাকটিস স্টুডিও।</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.88rem">
-          <span>তোমার শেখার অগ্রগতি</span>
-          <strong id="progText">0% সম্পন্ন</strong>
+  <div class="center-wrap">
+    <main class="main">
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <span class="pill">ভিডিও এডিটর ও ক্রিয়েটরদের পূর্ণাঙ্গ ওয়ার্কশপ</span>
+          <h1 style="margin-top:8px">ক্যামেরার সামনে ও বাইরে আত্মবিশ্বাসী প্রেজেন্টেশন</h1>
+          <p class="muted">ভালো এডিটর থেকে একজন শক্তিশালী প্রেজেন্টার হয়ে ওঠার ১২টি ধাপ, ইন্টারেক্টিভ ল্যাব ও লাইভ প্র্যাকটিস স্টুডিও।</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:.86rem">
+            <span>তোমার অগ্রগতি</span><strong id="progText">0% সম্পন্ন</strong>
+          </div>
+          <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
+          <button class="btn primary" onclick="goTo('what')">🚀 প্রথম পাঠ শুরু করুন</button>
         </div>
-        <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
-        <button class="btn primary" onclick="goTo('mindset')">🚀 শেখা শুরু করুন</button>
-      </div>
-      <div class="grid3">
-        <button class="home-card" onclick="goTo('mindset')"><strong>🧠 প্রেজেন্টেশন ও সাইকোলজি</strong><span class="muted">ভয় দূর করা ও দর্শকের মন বোঝা</span></button>
-        <button class="home-card" onclick="goTo('breathing')"><strong>🌬️ শ্বাস-প্রশ্বাস ল্যাব</strong><span class="muted">৪-৭-৮ অ্যানিমেটেড ফুসফুস ও সাউন্ড</span></button>
-        <button class="home-card" onclick="goTo('voice')"><strong>🔊 ডেমো ভয়েস স্টুডিও</strong><span class="muted">বাক্যের টোন, গতি ও বিরতি শোনা</span></button>
-        <button class="home-card" onclick="goTo('body')"><strong>🕊️ বডি ল্যাঙ্গুয়েজ ও মাস্কট</strong><span class="muted">হালাল পসচার, কিউট বিড়াল ও পাখি</span></button>
-        <button class="home-card" onclick="goTo('eyecontact')"><strong>🎯 আই-কন্ট্যাক্ট ও টেলিপ্রম্পটার</strong><span class="muted">ফ্রন্ট/সাইড ভিউ ও লাইভ স্ক্রিপ্ট</span></button>
-        <button class="home-card" onclick="goTo('practice')"><strong>⚡ ১৫ মিনিট প্র্যাকটিস</strong><span class="muted">২০টি র‍্যান্ডম টপিক ও ৬০ সেকেন্ড টাইমার</span></button>
-      </div>
-    </section>
+        <div class="grid3">
+          <button class="home-card" onclick="goTo('what')"><strong>🎬 প্রেজেন্টেশন কী?</strong><span class="muted">অন-ক্যামেরা বনাম লাইভ মঞ্চ</span></button>
+          <button class="home-card" onclick="goTo('mindset')"><strong>🧠 সাইকোলজি ও ভয় জয়</strong><span class="muted">দর্শকের মন ও ক্যামেরা ভীতি দূর</span></button>
+          <button class="home-card" onclick="goTo('breathing')"><strong>🌬️ শ্বাস-প্রশ্বাস ল্যাব</strong><span class="muted">ফুসফুস ও সাউন্ডসহ ৪-৭-৮ ব্যায়াম</span></button>
+          <button class="home-card" onclick="goTo('voice')"><strong>🔊 ডেমো ভয়েস স্টুডিও</strong><span class="muted">৪টি আবেগে কণ্ঠস্বরের অডিও ডেমো</span></button>
+          <button class="home-card" onclick="goTo('body')"><strong>🕊️ বডি ল্যাঙ্গুয়েজ</strong><span class="muted">চোখহীন পসচার ও হ্যান্ড জেসচার</span></button>
+          <button class="home-card" onclick="goTo('expressions')"><strong>🐱 অভিব্যক্তি ল্যাব</strong><span class="muted">কিউট বিড়াল ও পাখির টকিং ডেমো</span></button>
+          <button class="home-card" onclick="goTo('eyecontact')"><strong>🎯 আই-কন্ট্যাক্ট ল্যাব</strong><span class="muted">চশমা-মানুষ ও পাখির ফ্রন্ট/সাইড ভিউ</span></button>
+          <button class="home-card" onclick="goTo('teleprompter')"><strong>📜 টেলিপ্রম্পটার</strong><span class="muted">স্ক্রিপ্ট বনাম বুলেট ও লাইভ প্রম্পটার</span></button>
+          <button class="home-card" onclick="goTo('story')"><strong>📖 স্টোরিটেলিং</strong><span class="muted">Hook, Problem, Solution, CTA</span></button>
+          <button class="home-card" onclick="goTo('mistakes')"><strong>🛡️ ভুল সামলানো</strong><span class="muted">আটকে গেলে কীভাবে সামলাবে?</span></button>
+          <button class="home-card" onclick="goTo('practice')"><strong>⚡ ১৫ মিনিট প্র্যাকটিস</strong><span class="muted">২০টি র‍্যান্ডম টপিক ও ৬০ সে. টাইমার</span></button>
+          <button class="home-card" onclick="goTo('scorecard')"><strong>🏆 স্মার্ট স্কোরকার্ড</strong><span class="muted">নিজের ভিডিও দেখে নম্বর ও পরামর্শ</span></button>
+        </div>
+      </section>
 
-    <!-- MINDSET -->
-    <section class="view" id="view-mindset">
-      <h1>🧠 প্রেজেন্টেশন আসলে কী ও মানসিক প্রস্তুতি</h1>
-      <div class="grid2">
+      <!-- 1. WHAT -->
+      <section class="view" id="view-what">
+        <h1>🎬 প্রেজেন্টেশন আসলে কী এবং কেন জরুরি?</h1>
         <div class="card">
-          <h3>তথ্য বলা বনাম সংযোগ তৈরি</h3>
-          <p>প্রেজেন্টেশন মানে মুখস্থ পড়া নয়; বরং আপনার বার্তাটি দর্শকের অনুভূতির সাথে যুক্ত করা। ক্যামেরার সামনে <strong>লেন্সই হলো আপনার একজন প্রিয় বন্ধু</strong>—একজন মানুষের সাথে কথা বলার মতো সহজভাবে বলুন।</p>
+          <h3>তথ্য পৌঁছে দেওয়া নয়—সংযোগ তৈরি করা</h3>
+          <p>অনেকে মনে করেন প্রেজেন্টেশন মানে মুখস্থ করা কিছু তথ্য ক্যামেরা বা মানুষের সামনে দ্রুত বলে শেষ করা। আসলে প্রেজেন্টেশন হলো: <strong>আপনার ভেতরের জ্ঞান ও অনুভূতিকে এমনভাবে সাজিয়ে বলা যেন দর্শক সেটির সাথে নিজের জীবনকে মেলাতে পারেন।</strong></p>
+          <div class="quote-box">💡 <strong>ভিডিও এডিটরদের জন্য কেন জরুরি?</strong> শুধু টাইমলাইনে কাট করা নয়—ক্লায়েন্ট মিটিংয়ে নিজের কাজের মূল্য বোঝানো, ভয়েসওভার দেওয়া, কিংবা নিজেই কন্টেন্ট ক্রিয়েটর হয়ে ওঠার জন্য প্রেজেন্টেশন স্কিল সবচেয়ে বড় অস্ত্র।</div>
         </div>
         <div class="card">
-          <h3>দর্শকের সাইকোলজি (৩টি সত্য)</h3>
-          <ul style="padding-left:18px">
-            <li>প্রথম <strong>৫ সেকেন্ডেই</strong> দর্শক সিদ্ধান্ত নেয় ভিডিও দেখবে কি না।</li>
-            <li>দর্শক আপনার ভুল খুঁজতে বসে না; তারা চায় আপনার কথা থেকে কিছু শিখতে।</li>
-            <li>ক্যামেরা বাস্তবের চেয়ে <strong>১৫–২০% এনার্জি কমিয়ে দেখায়</strong>, তাই একটু প্রাণবন্ত থাকুন।</li>
-          </ul>
+          <h3>ক্যামেরার সামনে বনাম সরাসরি দর্শকের সামনে</h3>
+          <table class="cmp">
+            <tr><th>বিষয়</th><th>🎥 ক্যামেরার সামনে (On-Camera)</th><th>🎤 সরাসরি মঞ্চে / মিটিংয়ে (Live)</th></tr>
+            <tr><td><strong>দর্শক</strong></td><td>কালো রঙের লেন্সই আপনার একমাত্র দর্শক।</td><td>সামনে জীবন্ত মানুষ ও তাদের তাৎক্ষণিক প্রতিক্রিয়া।</td></tr>
+            <tr><td><strong>এনার্জি</strong></td><td>ক্যামেরা ১৫–২০% এনার্জি কমিয়ে দেয়, তাই বাড়তি প্রাণবন্ত থাকতে হয়।</td><td>দর্শকের হাসি বা মনোযোগ দেখে এনার্জি আপনাআপনি আসে।</td></tr>
+            <tr><td><strong>ভুল হলে</strong></td><td>এডিটর হিসেবে রিটেক ও কাট করার পূর্ণ স্বাধীনতা থাকে।</td><td>রিটেক নেই—তাই থেমে না গিয়ে স্মার্টলি সামলে নিতে হয়।</td></tr>
+          </table>
         </div>
-      </div>
-      <div class="card">
-        <h3>ক্যামেরার সামনে বনাম সরাসরি মঞ্চ</h3>
-        <div class="grid2" style="margin-top:8px">
-          <div style="padding:12px;background:var(--card2);border-radius:12px"><strong>🎥 ক্যামেরার সামনে:</strong><br><span class="muted">তাৎক্ষণিক দর্শকের প্রতিক্রিয়া নেই, নিজেকেই এনার্জি তৈরি করতে হয়। তবে ভুল হলে রিটেক ও এডিট করার সুবিধা আছে!</span></div>
-          <div style="padding:12px;background:var(--card2);border-radius:12px"><strong>🎤 মঞ্চে/লাইভে:</strong><br><span class="muted">দর্শকের মুখ দেখে গতি ও গল্প বদলানো যায়। এখানে রিটেক নেই, তাই ভুল হলেও না থেমে সামনে এগোতে হয়।</span></div>
-        </div>
-      </div>
-      <div class="footer-nav" id="nav-mindset"></div>
-    </section>
+        <div class="footer-nav" id="nav-what"></div>
+      </section>
 
-    <!-- BREATHING -->
-    <section class="view" id="view-breathing">
-      <h1>🌬️ শ্বাস-প্রশ্বাস ও নার্ভাসনেস দূর করার ল্যাব</h1>
-      <p class="muted" style="margin-bottom:14px">কথা শুরু করার আগে বুক ধড়ফড় করলে বা গলা শুকিয়ে গেলে ৪-৭-৮ পদ্ধতি অনুশীলন করুন।</p>
-      <div class="grid2">
-        <div class="svg-stage">
-          <svg id="breathSvg" viewBox="0 0 240 230" width="230" height="220">
-            <!-- Eyeless calm head silhouette -->
-            <circle cx="120" cy="48" r="24" fill="var(--card2)" stroke="var(--accent2)" stroke-width="2.5"/>
-            <path d="M108 55 Q120 62 132 55" stroke="var(--text)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path d="M110 72 L130 72 L152 110 L152 195 Q120 205 88 195 L88 110 Z" fill="var(--card2)" stroke="var(--border)" stroke-width="2"/>
-            <!-- Lungs -->
-            <g id="lungsGroup" style="transform-origin:120px 140px;transition:transform 1s ease">
-              <path d="M116 105 C95 105 82 130 85 162 C87 175 112 175 116 160 Z" fill="var(--accent)" opacity=".85"/>
-              <path d="M124 105 C145 105 158 130 155 162 C153 175 128 175 124 160 Z" fill="var(--accent)" opacity=".85"/>
-              <line x1="120" y1="74" x2="120" y2="122" stroke="var(--accent2)" stroke-width="5" stroke-linecap="round"/>
-            </g>
-            <!-- Airflow arrows -->
-            <g id="airIn" opacity="0">
-              <path d="M90 36 L112 42" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
-              <path d="M150 36 L128 42" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
-              <text x="120" y="18" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="bold">নাক দিয়ে নিন</text>
-            </g>
-            <g id="airHold" opacity="0">
-              <circle cx="120" cy="140" r="46" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
-              <text x="120" y="18" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">ভেতরে ধরে রাখুন</text>
-            </g>
-            <g id="airOut" opacity="0">
-              <path d="M120 62 L120 92" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
-              <text x="120" y="18" text-anchor="middle" fill="#10b981" font-size="11" font-weight="bold">মুখ দিয়ে ছাড়ুন</text>
-            </g>
-          </svg>
-          <div style="font-size:1.35rem;font-weight:700;margin-top:6px" id="breathPhase">প্রস্তুত হন</div>
-          <div style="font-size:2rem;font-weight:700;color:var(--accent2)" id="breathCount">0</div>
-        </div>
-        <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
-          <h3>৪-৭-৮ নিয়ম কীভাবে কাজ করে?</h3>
-          <p><strong>১. ৪ সেকেন্ড (নাক দিয়ে):</strong> ধীরে ধীরে বুক ভরে শ্বাস নিন—ফুসফুস প্রসারিত হবে।</p>
-          <p><strong>২. ৭ সেকেন্ড (ধরে রাখা):</strong> অক্সিজেন মস্তিষ্কে শান্ত সংকেত পাঠায়।</p>
-          <p><strong>৩. ৮ সেকেন্ড (মুখ দিয়ে):</strong> সব চাপ ও জড়তা ঝেড়ে ধীরে বাতাস ছাড়ুন।</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-            <button class="btn primary" id="breathBtn" onclick="toggleBreath()">▶️ ব্রিদিং শুরু করুন</button>
-            <button class="btn" id="breathSoundBtn" onclick="toggleBreathSound()">🔊 সাউন্ড: চালু</button>
+      <!-- 2. MINDSET -->
+      <section class="view" id="view-mindset">
+        <h1>🧠 দর্শকের সাইকোলজি ও মানসিক প্রস্তুতি</h1>
+        <div class="grid2">
+          <div class="card">
+            <h3>দর্শকের মনের ৩টি গোপন সত্য</h3>
+            <ul style="padding-left:18px">
+              <li><strong>৫-সেকেন্ড রুল:</strong> ভিডিওর শুরুতে আপনার কণ্ঠ, মুখের হাসি ও প্রথম বাক্য দেখেই দর্শক ঠিক করে ভিডিও দেখবে কি না।</li>
+              <li><strong>সবাই আপনার বন্ধু:</strong> দর্শক আপনার ভুল ধরতে বসেনি; তারা চায় আপনার কথা থেকে নিজের কোনো সমস্যার সমাধান পেতে।</li>
+              <li><strong>স্পটলাইট ইফেক্ট:</strong> আপনি মনে করেন আপনার সামান্য নার্ভাসনেস সবাই বুঝে ফেলছে—বাস্তবে ৯০% দর্শক তা টেরই পায় না!</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>ক্যামেরা ভীতি (Camera Shyness) কাটানোর কৌশল</h3>
+            <ul style="padding-left:18px">
+              <li><strong>১ জনের সাথে কথা বলুন:</strong> "হ্যালো সবাই" না ভেবে ভাবুন লেন্সের ওপাশে আপনার প্রিয় একজন বন্ধু বসে আছে।</li>
+              <li><strong>পারফেকশনিস্ট ফাঁদ বাদ দিন:</strong> প্রথম ভিডিওই ১০০% পারফেক্ট হতে হবে না। কথা বলার অভ্যাসই আত্মবিশ্বাস তৈরি করে।</li>
+              <li><strong>রেকর্ড বাটন অন রেখে প্রস্তুতি:</strong> প্রথমে ৩০ সেকেন্ড ক্যামেরা অন রেখে স্বাভাবিক কথা বলুন, তারপর মূল অংশ শুরু করুন (পরে শুরুটা কেটে দেবেন)।</li>
+            </ul>
           </div>
         </div>
-      </div>
-      <div class="footer-nav" id="nav-breathing"></div>
-    </section>
+        <div class="footer-nav" id="nav-mindset"></div>
+      </section>
 
-    <!-- VOICE LAB -->
-    <section class="view" id="view-voice">
-      <h1>🔊 কণ্ঠস্বর ও ডেমো ভয়েস স্টুডিও</h1>
-      <div class="card">
-        <h3>নিচের বাক্যটি ৪টি ভিন্ন আবেগে ক্লিক করে শুনুন ও পার্থক্য বুঝুন:</h3>
-        <div id="voiceSentence" style="font-size:1.3rem;font-weight:700;padding:16px;background:var(--bg2);border-radius:14px;margin:12px 0;text-align:center">
-          <span class="word-hl">আজ</span> <span class="word-hl">আমি</span> <span class="word-hl">একটি</span> <span class="word-hl">গুরুত্বপূর্ণ</span> <span class="word-hl">বিষয়</span> <span class="word-hl">শেয়ার</span> <span class="word-hl">করব।</span>
+      <!-- 3. BREATHING -->
+      <section class="view" id="view-breathing">
+        <h1>🌬️ শ্বাস-প্রশ্বাস ও রিলাক্সেশন ল্যাব (৪-৭-৮ পদ্ধতি)</h1>
+        <div class="grid2">
+          <div class="svg-stage">
+            <svg viewBox="0 0 240 230" width="225" height="215">
+              <circle cx="120" cy="48" r="24" fill="var(--card2)" stroke="var(--accent2)" stroke-width="2.5"/>
+              <path d="M108 55 Q120 62 132 55" stroke="var(--text)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M110 72 L130 72 L152 110 L152 195 Q120 205 88 195 L88 110 Z" fill="var(--card2)" stroke="var(--border)" stroke-width="2"/>
+              <g id="lungsGroup" style="transform-origin:120px 140px;transition:transform 1s ease">
+                <path d="M116 105 C95 105 82 130 85 162 C87 175 112 175 116 160 Z" fill="var(--accent)" opacity=".88"/>
+                <path d="M124 105 C145 105 158 130 155 162 C153 175 128 175 124 160 Z" fill="var(--accent)" opacity=".88"/>
+                <line x1="120" y1="74" x2="120" y2="122" stroke="var(--accent2)" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <g id="airIn" opacity="0"><path d="M90 36 L112 42" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/><path d="M150 36 L128 42" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/><text x="120" y="18" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="bold">নাক দিয়ে নিন</text></g>
+              <g id="airHold" opacity="0"><circle cx="120" cy="140" r="46" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/><text x="120" y="18" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">ভেতরে ধরে রাখুন</text></g>
+              <g id="airOut" opacity="0"><path d="M120 62 L120 92" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/><text x="120" y="18" text-anchor="middle" fill="#10b981" font-size="11" font-weight="bold">মুখ দিয়ে ছাড়ুন</text></g>
+            </svg>
+            <div style="font-size:1.25rem;font-weight:700" id="breathPhase">প্রস্তুত হন</div>
+            <div style="font-size:1.9rem;font-weight:700;color:var(--accent2)" id="breathCount">0</div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:10px">
+            <h3>কেন এটি জাদুর মতো কাজ করে?</h3>
+            <p>ভয় পেলে আমাদের হার্টবিট বেড়ে যায় এবং গলার পেশি শক্ত হয়ে কণ্ঠ কাঁপে। <strong>৪-৭-৮ শ্বাস-প্রশ্বাস</strong> মস্তিষ্কের স্নায়ুতন্ত্রকে (Vagus Nerve) শান্ত করে, ফলে মাত্র ১ মিনিটে গলার কাঁপুনি থেমে কণ্ঠস্বর গভীর ও স্থির হয়ে আসে।</p>
+            <p class="muted"><strong>নিয়ম:</strong> ৪ সেকেন্ড নাক দিয়ে নিন → ৭ সেকেন্ড ধরে রাখুন → ৮ সেকেন্ড মুখ দিয়ে ধীরে ছাড়ুন।</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn primary" id="breathBtn" onclick="toggleBreath()">▶️ ব্রিদিং শুরু</button>
+              <button class="btn" id="breathSoundBtn" onclick="toggleBreathSound()">🔊 সাউন্ড: চালু</button>
+            </div>
+          </div>
         </div>
-        <div class="wave" id="voiceWave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px">
-          <button class="btn primary" onclick="playVoiceDemo('excited')">⚡ Excited (উৎসাহী)</button>
-          <button class="btn primary" onclick="playVoiceDemo('serious')">🎯 Serious (গম্ভীর)</button>
-          <button class="btn primary" onclick="playVoiceDemo('curious')">🤔 Curious (কৌতূহলী)</button>
-          <button class="btn primary" onclick="playVoiceDemo('inspirational')">✨ Inspirational (অনুপ্রেরণাদায়ক)</button>
-          <button class="btn" onclick="stopVoiceDemo()">⏹️ থামুন</button>
-        </div>
-        <div id="voiceInfo" style="padding:12px;background:var(--card2);border-radius:12px;text-align:center" class="muted">
-          যেকোনো একটি বাটনে ক্লিক করলে ভয়েস ও টোন প্যাটার্ন শোনা যাবে।
-        </div>
-      </div>
-      <div class="grid2">
-        <div class="card"><h3>৪টি মূল স্তম্ভ (4 Ps)</h3><p><strong>Pitch:</strong> স্বর ওঠানামা করানো। <strong>Pace:</strong> মিনিটে ১৩০–১৫০ শব্দ। <strong>Pause:</strong> গুরুত্বপূর্ণ কথার পর ১–২ সেকেন্ড বিরতি। <strong>Pronunciation:</strong> স্পষ্ট উচ্চারণ।</p></div>
-        <div class="card"><h3>ভোকাল ওয়ার্ম-আপ</h3><p>কথা বলার আগে "মা-মে-মি-মো-মু" এবং "পা-তা-কা" কয়েকবার স্পষ্ট করে উচ্চারণ করলে মুখের জড়তা কাটে।</p></div>
-      </div>
-      <div class="footer-nav" id="nav-voice"></div>
-    </section>
+        <div class="footer-nav" id="nav-breathing"></div>
+      </section>
 
-    <!-- BODY & EXPRESSION -->
-    <section class="view" id="view-body">
-      <h1>🕊️ বডি ল্যাঙ্গুয়েজ ও অভিব্যক্তি ল্যাব</h1>
-      <div class="grid2">
-        <!-- Eyeless Halal Posture -->
+      <!-- 4. VOICE -->
+      <section class="view" id="view-voice">
+        <h1>🔊 কণ্ঠস্বর ও ডেমো ভয়েস স্টুডিও</h1>
         <div class="card">
-          <h3>বডি ল্যাঙ্গুয়েজ ও পসচার (চোখহীন পরিচ্ছন্ন ভঙ্গি)</h3>
-          <div class="svg-stage" style="min-height:230px">
+          <h3>একই বাক্যে আবেগ বদলে কীভাবে প্রভাব বদলায় শুনুন:</h3>
+          <div id="voiceSentence" style="font-size:1.25rem;font-weight:700;padding:14px;background:var(--bg2);border-radius:12px;margin:10px 0;text-align:center">
+            <span class="word-hl">আজ</span> <span class="word-hl">আমি</span> <span class="word-hl">একটি</span> <span class="word-hl">গুরুত্বপূর্ণ</span> <span class="word-hl">বিষয়</span> <span class="word-hl">শেয়ার</span> <span class="word-hl">করব।</span>
+          </div>
+          <div class="wave" id="voiceWave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">
+            <button class="btn primary" onclick="playVoiceDemo('excited')">⚡ Excited (উৎসাহী)</button>
+            <button class="btn primary" onclick="playVoiceDemo('serious')">🎯 Serious (গম্ভীর)</button>
+            <button class="btn primary" onclick="playVoiceDemo('curious')">🤔 Curious (কৌতূহলী)</button>
+            <button class="btn primary" onclick="playVoiceDemo('inspirational')">✨ Inspirational</button>
+            <button class="btn" onclick="stopVoiceDemo()">⏹️ থামুন</button>
+          </div>
+          <div id="voiceInfo" style="padding:10px;background:var(--card2);border-radius:10px;text-align:center" class="muted">যেকোনো মুডে ক্লিক করলে কণ্ঠস্বর, পিচ ও বিরতির পার্থক্য শুনতে পাবেন।</div>
+        </div>
+        <div class="card">
+          <h3>কণ্ঠস্বরের ৪টি মূল স্তম্ভ (The 4 Ps)</h3>
+          <div class="grid2">
+            <p><strong>১. Pitch (স্বরের ওঠানামা):</strong> একই সুরে রোবটের মতো না বলে মূল শব্দে জোর দিন।</p>
+            <p><strong>২. Pace (গতি):</strong> মিনিটে ১৩০–১৫০ শব্দ আদর্শ। খুব দ্রুত বললে দর্শক বোঝে না।</p>
+            <p><strong>৩. Pause (পাওয়ার পজ):</strong> গুরুত্বপূর্ণ তথ্য বলে ১–২ সেকেন্ড চুপ থাকুন—এতে কথার ওজন বাড়ে।</p>
+            <p><strong>৪. Pronunciation (উচ্চারণ):</strong> প্রতিটি শব্দের শেষ অক্ষর স্পষ্ট উচ্চারণ করুন।</p>
+          </div>
+        </div>
+        <div class="footer-nav" id="nav-voice"></div>
+      </section>
+
+      <!-- 5. BODY LANGUAGE -->
+      <section class="view" id="view-body">
+        <h1>🕊️ বডি ল্যাঙ্গুয়েজ, পসচার ও হ্যান্ড জেসচার</h1>
+        <div class="grid2">
+          <div class="svg-stage">
             <svg viewBox="0 0 200 210" width="180" height="190">
               <g id="postureConfident">
                 <circle cx="100" cy="40" r="22" fill="var(--accent2)" opacity=".25" stroke="var(--accent2)" stroke-width="2.5"/>
@@ -297,45 +317,46 @@ body.laser-on #laserDot{display:block}
                 <path d="M76 94 L95 132 L118 128" stroke="var(--warn)" stroke-width="7" stroke-linecap="round" fill="none"/>
               </g>
             </svg>
-            <div id="postureLabel" style="font-weight:600;color:var(--good)">✅ সোজা মেরুদণ্ড ও খোলা হাতের ভঙ্গি (আত্মবিশ্বাসী)</div>
+            <div id="postureLabel" style="font-weight:600;color:var(--good);text-align:center">✅ সোজা মেরুদণ্ড ও খোলা হাতের ভঙ্গি</div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn active" id="btnPosGood" onclick="setPosture('good')">✅ আত্মবিশ্বাসী</button>
+              <button class="btn" id="btnPosWeak" onclick="setPosture('weak')">❌ দুর্বল ভঙ্গি</button>
+            </div>
           </div>
-          <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
-            <button class="btn active" id="btnPosGood" onclick="setPosture('good')">✅ আত্মবিশ্বাসী ভঙ্গি</button>
-            <button class="btn" id="btnPosWeak" onclick="setPosture('weak')">❌ কুঁজো/গুটিয়ে থাকা</button>
+          <div class="card">
+            <h3>হ্যান্ড জেসচার ও ক্যামেরা ফ্রেমিং নিয়ম</h3>
+            <ul style="padding-left:18px">
+              <li><strong>পাওয়ার বক্স (Power Box):</strong> আপনার নাভি থেকে কাঁধ পর্যন্ত এলাকায় হাত নাড়ান—হাত যেন মুখ ঢেকে না দেয় এবং ফ্রেমের বাইরে চলে না যায়।</li>
+              <li><strong>তিনটি মূল জেসচার:</strong> পয়েন্ট গোনা (১, ২, ৩), হাতের তালু খোলা রাখা (বিশ্বাস তৈরি), এবং ছোট-বড় আকার দেখানো।</li>
+              <li><strong>সঠিক ফ্রেমিং:</strong> বুক থেকে মাথার ওপর সামান্য জায়গা (Headroom) রেখে বসুন—কুঁজো হবেন না।</li>
+            </ul>
           </div>
         </div>
+        <div class="footer-nav" id="nav-body"></div>
+      </section>
 
-        <!-- Cute Cat & Bird Lab -->
-        <div class="card">
-          <h3>অভিব্যক্তি ও কথা বলার ল্যাব (কিউট বিড়াল ও পাখি)</h3>
-          <div class="svg-stage" style="min-height:230px">
+      <!-- 6. EXPRESSIONS -->
+      <section class="view" id="view-expressions">
+        <h1>🐱 মুখের অভিব্যক্তি ও এক্সপ্রেশন ল্যাব</h1>
+        <div class="grid2">
+          <div class="svg-stage">
             <div class="speech-bubble" id="mascotBubble" style="display:none">আজকে আমরা দারুণ কিছু শিখব!</div>
             <svg viewBox="0 0 220 190" width="200" height="175">
-              <!-- CUTE CAT -->
               <g id="mascotCat">
-                <polygon points="56,74 44,24 92,48" fill="#fbbf24"/>
-                <polygon points="164,74 176,24 128,48" fill="#fbbf24"/>
-                <polygon points="60,66 52,35 83,50" fill="#fda4af"/>
-                <polygon points="160,66 168,35 137,50" fill="#fda4af"/>
+                <polygon points="56,74 44,24 92,48" fill="#fbbf24"/><polygon points="164,74 176,24 128,48" fill="#fbbf24"/>
+                <polygon points="60,66 52,35 83,50" fill="#fda4af"/><polygon points="160,66 168,35 137,50" fill="#fda4af"/>
                 <ellipse cx="110" cy="108" rx="64" ry="54" fill="#fde68a"/>
-                <ellipse cx="64" cy="114" rx="10" ry="6" fill="#fda4af" opacity=".7"/>
-                <ellipse cx="156" cy="114" rx="10" ry="6" fill="#fda4af" opacity=".7"/>
-                <g id="catEyes">
-                  <circle cx="84" cy="96" r="10" fill="#1e293b"/><circle cx="87" cy="93" r="3.5" fill="#fff"/>
-                  <circle cx="136" cy="96" r="10" fill="#1e293b"/><circle cx="139" cy="93" r="3.5" fill="#fff"/>
-                </g>
+                <ellipse cx="64" cy="114" rx="10" ry="6" fill="#fda4af" opacity=".7"/><ellipse cx="156" cy="114" rx="10" ry="6" fill="#fda4af" opacity=".7"/>
+                <circle cx="84" cy="96" r="10" fill="#1e293b"/><circle cx="87" cy="93" r="3.5" fill="#fff"/>
+                <circle cx="136" cy="96" r="10" fill="#1e293b"/><circle cx="139" cy="93" r="3.5" fill="#fff"/>
                 <path id="catBrowL" d="M72 80 Q84 76 94 80" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
                 <path id="catBrowR" d="M126 80 Q136 76 148 80" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
                 <polygon points="105,108 115,108 110,114" fill="#f43f5e"/>
                 <path id="catMouth" d="M98 118 Q110 128 122 118" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
                 <ellipse id="catTalk" cx="110" cy="121" rx="7" ry="2" fill="#f43f5e" style="display:none"/>
-                <line x1="35" y1="106" x2="62" y2="110" stroke="#b45309" stroke-width="2"/><line x1="35" y1="118" x2="62" y2="116" stroke="#b45309" stroke-width="2"/>
-                <line x1="185" y1="106" x2="158" y2="110" stroke="#b45309" stroke-width="2"/><line x1="185" y1="118" x2="158" y2="116" stroke="#b45309" stroke-width="2"/>
               </g>
-              <!-- CUTE BIRD -->
               <g id="mascotBird" style="display:none">
-                <ellipse cx="110" cy="112" rx="54" ry="50" fill="#38bdf8"/>
-                <ellipse cx="110" cy="128" rx="36" ry="28" fill="#e0f2fe"/>
+                <ellipse cx="110" cy="112" rx="54" ry="50" fill="#38bdf8"/><ellipse cx="110" cy="128" rx="36" ry="28" fill="#e0f2fe"/>
                 <path d="M96 63 Q110 42 122 60" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round"/>
                 <ellipse cx="52" cy="116" rx="14" ry="24" fill="#0284c7" transform="rotate(-15 52 116)"/>
                 <ellipse cx="168" cy="116" rx="14" ry="24" fill="#0284c7" transform="rotate(15 168 116)"/>
@@ -343,7 +364,7 @@ body.laser-on #laserDot{display:block}
                 <circle cx="132" cy="94" r="9" fill="#0f172a"/><circle cx="135" cy="91" r="3" fill="#fff"/>
                 <path id="birdBrowL" d="M78 80 Q88 76 96 80" stroke="#0369a1" stroke-width="3" fill="none" stroke-linecap="round"/>
                 <path id="birdBrowR" d="M124 80 Q132 76 142 80" stroke="#0369a1" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <polygon id="birdBeakTop" points="101,104 119,104 110,114" fill="#f59e0b"/>
+                <polygon points="101,104 119,104 110,114" fill="#f59e0b"/>
                 <ellipse id="birdTalk" cx="110" cy="114" rx="6" ry="2" fill="#dc2626" style="display:none"/>
               </g>
             </svg>
@@ -352,135 +373,180 @@ body.laser-on #laserDot{display:block}
               <button class="btn" id="mBirdBtn" onclick="setMascot('bird')">🐦 কিউট পাখি</button>
               <button class="btn primary" id="talkBtn" onclick="toggleMascotTalk()">🗣️ কথা বলুন</button>
             </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+              <button class="btn" onclick="setExpr('smile')">😊 উষ্ণ হাসি</button>
+              <button class="btn" onclick="setExpr('serious')">🎯 সিরিয়াস</button>
+              <button class="btn" onclick="setExpr('curious')">🤔 কৌতূহলী</button>
+              <button class="btn" onclick="setExpr('calm')">😌 শান্ত</button>
+            </div>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px">
-            <button class="btn" onclick="setExpr('smile')">😊 উষ্ণ হাসি</button>
-            <button class="btn" onclick="setExpr('serious')">🎯 সিরিয়াস</button>
-            <button class="btn" onclick="setExpr('curious')">🤔 কৌতূহলী</button>
-            <button class="btn" onclick="setExpr('calm')">😌 শান্ত</button>
+          <div class="card">
+            <h3>মুখের অভিব্যক্তি কেন এত শক্তিশালী?</h3>
+            <p>মানুষ কণ্ঠের আগে আপনার মুখের ভাব দেখে আবেগ অনুমান করে। কথার সাথে মুখের এক্সপ্রেশনের অমিল হলে (যেমন—সুখবর বলার সময় গম্ভীর মুখ) দর্শক সংযোগ হারায়।</p>
+            <ul style="padding-left:18px;margin-top:8px">
+              <li><strong>শুরুতে হালকা হাসি:</strong> প্রথম ৩ সেকেন্ডের উষ্ণ হাসি দর্শকের মনে ইতিবাচক আস্থা তৈরি করে।</li>
+              <li><strong>ভ্রু-এর ব্যবহার:</strong> গুরুত্বপূর্ণ প্রশ্নের সময় ভ্রু সামান্য তুললে দর্শকের কৌতূহল বাড়ে।</li>
+            </ul>
           </div>
         </div>
-      </div>
-      <div class="footer-nav" id="nav-body"></div>
-    </section>
+        <div class="footer-nav" id="nav-expressions"></div>
+      </section>
 
-    <!-- EYE CONTACT & TELEPROMPTER -->
-    <section class="view" id="view-eyecontact">
-      <h1>🎯 আই-কন্ট্যাক্ট ল্যাব ও টেলিপ্রম্পটার</h1>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-          <h3>ক্যামেরা লেন্স ডিরেকশন ল্যাব (ফ্রন্ট ও সাইড ভিউ)</h3>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="btn active" id="vFrontBtn" onclick="setEyeView('front')">👁️ Front View</button>
-            <button class="btn" id="vSideBtn" onclick="setEyeView('side')">📐 Side View</button>
-            <button class="btn active" id="cHumanBtn" onclick="setEyeChar('human')">🕶️ মানুষ (চশমা)</button>
-            <button class="btn" id="cBirdBtn" onclick="setEyeChar('bird')">🐦 পাখি</button>
-          </div>
-        </div>
-        <div class="svg-stage" style="min-height:240px">
-          <svg id="eyeSvg" viewBox="0 0 420 200" width="100%" height="200"></svg>
-          <div id="eyeFeedback" class="pill" style="margin-top:8px;font-size:.9rem;color:#fff;background:var(--good)">✅ একদম সঠিক! সরাসরি ক্যামেরা লেন্স বরাবর দৃষ্টি।</div>
-        </div>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
-          <button class="btn active" onclick="setEyeDir('lens',this)">🎯 লেন্স বরাবর (সঠিক)</button>
-          <button class="btn" onclick="setEyeDir('down',this)">⬇️ নিচে (নোট দেখা)</button>
-          <button class="btn" onclick="setEyeDir('up',this)">⬆️ উপরে (চিন্তা করা)</button>
-          <button class="btn" onclick="setEyeDir('side',this)">➡️ সাইডে (স্ক্রিন দেখা)</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>📜 টেলিপ্রম্পটার কী এবং কখন কাজে লাগে?</h3>
-        <p style="margin-bottom:10px">টেলিপ্রম্পটার হলো ক্যামেরার লেন্সের সামনে থাকা এমন একটি স্ক্রিন যেখানে স্ক্রিপ্ট ধীরে ধীরে চলতে থাকে—ফলে আপনি <strong>লেন্স থেকে চোখ না সরিয়েই</strong> নির্ভুলভাবে বড় তথ্য বা স্ক্রিপ্ট পড়তে পারেন। লম্বা টিউটোরিয়াল বা পরিসংখ্যান বলার সময় এটি দারুণ সহায়ক।</p>
-        <div class="tele-box" id="teleBox">
-          <div class="tele-guide"></div>
-          <div class="tele-inner" id="teleInner">
-            হ্যালো বন্ধুরা! আজকে আমরা শিখব কীভাবে ক্যামেরার সামনে আত্মবিশ্বাসের সাথে কথা বলতে হয়।<br><br>
-            প্রথমত, স্ক্রিনের দিকে না তাকিয়ে সরাসরি লেন্সের ভেতরে তাকান।<br><br>
-            দ্বিতীয়ত, প্রতিটি গুরুত্বপূর্ণ কথার পর ১ সেকেন্ড বিরতি দিন।<br><br>
-            তৃতীয়ত, মুখের উষ্ণ হাসি দিয়ে দর্শকের সাথে সংযোগ তৈরি করুন!
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
-          <button class="btn primary" id="telePlayBtn" onclick="toggleTele()">▶️ শুরু/বিরতি</button>
-          <button class="btn" onclick="resetTele()">🔄 রিসেট</button>
-          <button class="btn" onclick="document.getElementById('teleBox').classList.toggle('mirrored')">🪞 Mirror</button>
-          <label class="muted">গতি: <input type="range" id="teleSpeed" min="1" max="5" value="2"></label>
-        </div>
-      </div>
-      <div class="footer-nav" id="nav-eyecontact"></div>
-    </section>
-
-    <!-- STORY & MISTAKES -->
-    <section class="view" id="view-story">
-      <h1>📖 গল্প বলা (Storytelling) ও ভুল সামলানোর কৌশল</h1>
-      <div class="grid2">
+      <!-- 7. EYE CONTACT -->
+      <section class="view" id="view-eyecontact">
+        <h1>🎯 ক্যামেরা আই-কন্ট্যাক্ট ল্যাব (Front & Side View)</h1>
         <div class="card">
-          <h3>৪ ধাপের জাদুকরী কাঠামো</h3>
-          <p><strong>১. Hook (প্রথম ৫ সেকেন্ড):</strong> দর্শকের কৌতূহল জাগানো প্রশ্ন বা ফলাফল।<br>
-          <strong>২. Problem:</strong> সমস্যাটি কোথায় তা পরিষ্কার করা।<br>
-          <strong>৩. Solution:</strong> সহজ ৩টি পয়েন্টে সমাধান দেওয়া।<br>
-          <strong>৪. CTA:</strong> শেষে কী করতে হবে তা স্পষ্ট বলা।</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <h3>দৃষ্টি কোথায় থাকলে দর্শক কী অনুভব করে?</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn active" id="vFrontBtn" onclick="setEyeView('front')">👁️ Front View</button>
+              <button class="btn" id="vSideBtn" onclick="setEyeView('side')">📐 Side View</button>
+              <button class="btn active" id="cHumanBtn" onclick="setEyeChar('human')">🕶️ মানুষ (চশমা)</button>
+              <button class="btn" id="cBirdBtn" onclick="setEyeChar('bird')">🐦 পাখি</button>
+            </div>
+          </div>
+          <div class="svg-stage" style="min-height:225px">
+            <svg id="eyeSvg" viewBox="0 0 420 200" width="100%" height="195"></svg>
+            <div id="eyeFeedback" class="pill" style="margin-top:8px;font-size:.88rem;color:#fff;background:var(--good)">✅ একদম সঠিক! সরাসরি ক্যামেরা লেন্স বরাবর দৃষ্টি।</div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+            <button class="btn active" onclick="setEyeDir('lens',this)">🎯 লেন্স বরাবর (সঠিক)</button>
+            <button class="btn" onclick="setEyeDir('down',this)">⬇️ নিচে (নোট দেখা)</button>
+            <button class="btn" onclick="setEyeDir('up',this)">⬆️ উপরে (চিন্তা)</button>
+            <button class="btn" onclick="setEyeDir('side',this)">➡️ সাইডে (স্ক্রিন দেখা)</button>
+          </div>
         </div>
         <div class="card">
-          <h3>ভুল হলে তাৎক্ষণিক কী করবেন?</h3>
-          <p><strong>❌ বলবেন না:</strong> "সরি সরি আমি ভুলে গেছি..." বা মাথা নিচু করবেন না।<br>
-          <strong>✅ বলবেন:</strong> ১ সেকেন্ড বিরতি নিন, একটু হাসুন এবং বলুন—<em>"বিষয়টি আরও সহজ করে বলি..."</em> তারপর এগিয়ে যান।</p>
+          <h3>সবচেয়ে সাধারণ ভুল: নিজের চেহারা বা ফ্লিপ-স্ক্রিন দেখা!</h3>
+          <p>মোবাইল বা ক্যামেরার স্ক্রিনে নিজের মুখ দেখতে দেখতে কথা বললে দর্শকের মনে হয় আপনি তার দিকে না তাকিয়ে পাশে তাকিয়ে আছেন। সমাধান: লেন্সের ঠিক পাশে একটি উজ্জ্বল স্টিকার লাগিয়ে রাখুন।</p>
         </div>
-      </div>
-      <div class="footer-nav" id="nav-story"></div>
-    </section>
+        <div class="footer-nav" id="nav-eyecontact"></div>
+      </section>
 
-    <!-- PRACTICE -->
-    <section class="view" id="view-practice">
-      <h1>⚡ দৈনিক ১৫ মিনিট অনুশীলন ও র‍্যান্ডম টপিক</h1>
-      <div class="grid2">
+      <!-- 8. TELEPROMPTER -->
+      <section class="view" id="view-teleprompter">
+        <h1>📜 টেলিপ্রম্পটার ও স্ক্রিপ্টিং কৌশল</h1>
         <div class="card">
-          <h3>প্রতিদিনের রুটিন চেকলিস্ট</h3>
-          <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ১. ৩ মিনিট: ৪-৭-৮ ব্রিদিং ও ভোকাল ওয়ার্ম-আপ</label>
-          <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ২. ৪ মিনিট: আয়না বা ক্যামেরার সামনে এক্সপ্রেশন প্র্যাকটিস</label>
-          <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ৩. ৪ মিনিট: ১ মিনিট করে ২টি র‍্যান্ডম টপিকে রেকর্ড করা</label>
-          <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ৪. ৪ মিনিট: সাউন্ড মিউট করে বডি ল্যাঙ্গুয়েজ ও অডিও রিভিউ</label>
+          <h3>টেলিপ্রম্পটার কী এবং কখন ব্যবহার করবেন?</h3>
+          <p>টেলিপ্রম্পটার হলো ক্যামেরার লেন্সের সামনে বসানো বিশেষ আয়না বা স্ক্রিন, যেখানে আপনার লেখা স্ক্রিপ্ট ধীরে ধীরে চলতে থাকে। <strong>যখন বড় ডেটা, আইনগত তথ্য বা দীর্ঘ টিউটোরিয়াল নির্ভুলভাবে বলতে হয়</strong>, তখন টেলিপ্রম্পটার দারুণ কাজে আসে।</p>
+          <div class="quote-box">🎯 <strong>টেলিপ্রম্পটার টিপস:</strong> ক্যামেরা থেকে অন্তত ৪–৫ ফিট দূরে দাঁড়ান এবং ফন্ট মাঝারি রাখুন, যাতে পড়ার সময় চোখ ডানে-বামে বেশি না নড়ে!</div>
         </div>
-        <div class="card" style="text-align:center">
-          <h3>🎲 র‍্যান্ডম টপিক জেনারেটর (২০টি টপিক)</h3>
-          <div id="topicDisplay" style="min-height:70px;display:grid;place-items:center;padding:14px;background:var(--bg2);border-radius:12px;margin:12px 0;font-weight:600;font-size:1.08rem;color:var(--accent2)">
-            বাটনে ক্লিক করে নতুন টপিক নিন!
+        <div class="card">
+          <h3>লাইভ টেলিপ্রম্পটার অনুশীলন</h3>
+          <div class="tele-box" id="teleBox">
+            <div class="tele-guide"></div>
+            <div class="tele-inner" id="teleInner">
+              হ্যালো বন্ধুরা! আজকে আমরা শিখব কীভাবে ক্যামেরার সামনে আত্মবিশ্বাসের সাথে কথা বলতে হয়।<br><br>
+              প্রথমত, স্ক্রিনের দিকে না তাকিয়ে সরাসরি লেন্সের ভেতরে তাকান।<br><br>
+              দ্বিতীয়ত, প্রতিটি গুরুত্বপূর্ণ কথার পর ১ সেকেন্ড বিরতি দিন।<br><br>
+              তৃতীয়ত, মুখের উষ্ণ হাসি দিয়ে দর্শকের সাথে সংযোগ তৈরি করুন!
+            </div>
           </div>
-          <div style="font-size:2rem;font-weight:700;margin-bottom:8px" id="sec60">01:00</div>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-            <button class="btn primary" onclick="pickTopic()">🎲 নতুন টপিক</button>
-            <button class="btn" id="btn60" onclick="toggle60()">⏱️ ৬০ সেকেন্ড শুরু</button>
-            <button class="btn" onclick="reset60()">🔄 রিসেট</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
+            <button class="btn primary" onclick="toggleTele()">▶️ শুরু/বিরতি</button>
+            <button class="btn" onclick="resetTele()">🔄 রিসেট</button>
+            <button class="btn" onclick="document.getElementById('teleBox').classList.toggle('mirrored')">🪞 Mirror</button>
+            <label class="muted">গতি: <input type="range" id="teleSpeed" min="1" max="5" value="2"></label>
           </div>
         </div>
-      </div>
-      <div class="footer-nav" id="nav-practice"></div>
-    </section>
+        <div class="footer-nav" id="nav-teleprompter"></div>
+      </section>
 
-    <!-- SCORECARD -->
-    <section class="view" id="view-scorecard">
-      <h1>🏆 মূল্যায়ন ও স্মার্ট স্কোরকার্ড</h1>
-      <div class="card">
-        <p class="muted" style="margin-bottom:14px">তোমার নিজের রেকর্ড করা ভিডিও দেখে নিচের প্রতিটি বিষয়ে ১ থেকে ৫ স্টার দাও:</p>
-        <div id="scoreList" style="display:flex;flex-direction:column;gap:12px"></div>
-        <div style="margin-top:18px;padding:16px;background:var(--card2);border-radius:14px;text-align:center">
-          <div style="font-size:1.5rem;font-weight:700" id="totalScore">মোট স্কোর: 0 / 25</div>
-          <div id="smartFeedback" class="muted" style="margin-top:6px">স্টার সিলেক্ট করলে অটোমেটিক পরামর্শ দেখাবে।</div>
+      <!-- 9. STORY -->
+      <section class="view" id="view-story">
+        <h1>📖 কন্টেন্ট স্ট্রাকচার ও গল্প বলা (Storytelling)</h1>
+        <div class="card">
+          <h3>দর্শক ধরে রাখার ৪ ধাপের কাঠামো (H-P-S-C)</h3>
+          <div class="grid2" style="margin-top:8px">
+            <div style="padding:12px;background:var(--card2);border-radius:10px"><strong>১. Hook (প্রথম ৫ সেকেন্ড):</strong><br><span class="muted">"আপনার ভিডিও কি ৫ সেকেন্ডেই দর্শক স্কিপ করে দেয়?" — এমন সরাসরি প্রশ্ন বা ফলাফল দিয়ে শুরু করুন।</span></div>
+            <div style="padding:12px;background:var(--card2);border-radius:10px"><strong>২. Problem (সমস্যা):</strong><br><span class="muted">দর্শক কেন সমস্যায় পড়ছে তা ছোট গল্পে বলুন, যাতে সে নিজের সাথে মেলাতে পারে।</span></div>
+            <div style="padding:12px;background:var(--card2);border-radius:10px"><strong>৩. Solution (সমাধান):</strong><br><span class="muted">হিজিবিজি না করে ৩টি স্পষ্ট ধাপে মূল সমাধান দিন।</span></div>
+            <div style="padding:12px;background:var(--card2);border-radius:10px"><strong>৪. CTA (শেষ নির্দেশনা):</strong><br><span class="muted">শেষে দর্শক কী করবে (প্র্যাকটিস, কমেন্ট বা পরের ধাপ) তা পরিষ্কার বলে দিন।</span></div>
+          </div>
         </div>
+        <div class="footer-nav" id="nav-story"></div>
+      </section>
+
+      <!-- 10. MISTAKES -->
+      <section class="view" id="view-mistakes">
+        <h1>🛡️ ভুল সামলানোর ও রিকভারি কৌশল</h1>
+        <div class="card">
+          <h3>কথা ভুলে গেলে বা আটকে গেলে কী করবেন?</h3>
+          <table class="cmp">
+            <tr><th>পরিস্থিতি</th><th>❌ যা কখনো করবেন না</th><th>✅ প্রফেশনাল রিকভারি কৌশল</th></tr>
+            <tr><td><strong>পরের লাইন ভুলে গেছেন</strong></td><td>"সরি সরি আমি ভুলে গেছি..." বলে মাথা নিচু করা।</td><td>১ সেকেন্ড হাসিমুখে থামুন, নোট দেখে বলুন: <em>"এখানে সবচেয়ে জরুরি পয়েন্টটি হলো..."</em></td></tr>
+            <tr><td><strong>উচ্চারণ জড়িয়ে গেছে</strong></td><td>নার্ভাস হয়ে হাত-পা নাড়া বা "উহ-আহ" করা।</td><td>থেমে শ্বাস নিন এবং বলুন: <em>"বিষয়টি আরেকটু স্পষ্ট করে বলি..."</em> (অন-ক্যামেরা হলে কাট দিন)।</td></tr>
+            <tr><td><strong>হঠাৎ শব্দ বা বাধা</strong></td><td>রেগে যাওয়া বা অপ্রস্তুত হওয়া।</td><td>লাইভ হলে হালকা হাসি দিয়ে পরিস্থিতি মেনে নিন, আর ভিডিওতে রিটেক নিন।</td></tr>
+          </table>
+        </div>
+        <div class="footer-nav" id="nav-mistakes"></div>
+      </section>
+
+      <!-- 11. PRACTICE -->
+      <section class="view" id="view-practice">
+        <h1>⚡ দৈনিক ১৫ মিনিট অনুশীলন ও র‍্যান্ডম টপিক</h1>
+        <div class="grid2">
+          <div class="card">
+            <h3>প্রতিদিনের রুটিন চেকলিস্ট</h3>
+            <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ১. ৩ মিনিট: ৪-৭-৮ ব্রিদিং ও ভোকাল ওয়ার্ম-আপ</label>
+            <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ২. ৪ মিনিট: আয়নার সামনে এক্সপ্রেশন ও পসচার প্র্যাকটিস</label>
+            <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ৩. ৪ মিনিট: র‍্যান্ডম টপিকে ১ মিনিট ভিডিও রেকর্ড</label>
+            <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ৪. ৪ মিনিট: মিউট করে বডি ল্যাঙ্গুয়েজ ও শুধু অডিও শুনে রিভিউ</label>
+          </div>
+          <div class="card" style="text-align:center">
+            <h3>🎲 র‍্যান্ডম টপিক জেনারেটর (২০টি টপিক)</h3>
+            <div id="topicDisplay" style="min-height:68px;display:grid;place-items:center;padding:12px;background:var(--bg2);border-radius:12px;margin:10px 0;font-weight:600;color:var(--accent2)">বাটনে ক্লিক করে নতুন টপিক নিন!</div>
+            <div style="font-size:1.9rem;font-weight:700;margin-bottom:8px" id="sec60">01:00</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+              <button class="btn primary" onclick="pickTopic()">🎲 নতুন টপিক</button>
+              <button class="btn" id="btn60" onclick="toggle60()">⏱️ ৬০ সেকেন্ড শুরু</button>
+              <button class="btn" onclick="reset60()">🔄 রিসেট</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-nav" id="nav-practice"></div>
+      </section>
+
+      <!-- 12. SCORECARD -->
+      <section class="view" id="view-scorecard">
+        <h1>🏆 মূল্যায়ন ও স্মার্ট স্কোরকার্ড</h1>
+        <div class="card">
+          <p class="muted" style="margin-bottom:12px">তোমার নিজের রেকর্ড করা ভিডিও রিভিউ করে প্রতিটি বিষয়ে ১ থেকে ৫ স্টার দাও:</p>
+          <div id="scoreList" style="display:flex;flex-direction:column;gap:10px"></div>
+          <div style="margin-top:16px;padding:14px;background:var(--card2);border-radius:12px;text-align:center">
+            <div style="font-size:1.4rem;font-weight:700" id="totalScore">মোট স্কোর: 0 / 25</div>
+            <div id="smartFeedback" class="muted" style="margin-top:6px">স্টার সিলেক্ট করলে অটোমেটিক পরামর্শ দেখাবে।</div>
+          </div>
+        </div>
+        <div class="footer-nav" id="nav-scorecard"></div>
+      </section>
+    </main>
+
+    <!-- RIGHT SIDE: STUDENT TAKEAWAYS PANEL -->
+    <aside class="takeaways-panel">
+      <div class="tk-card">
+        <h4>📌 মূল সারমর্ম (Takeaways)</h4>
+        <ul class="tk-list" id="tkPoints"></ul>
       </div>
-      <div class="footer-nav" id="nav-scorecard"></div>
-    </section>
-  </main>
+      <div class="tk-card">
+        <h4>⚡ আজকের অ্যাকশন</h4>
+        <p id="tkAction" style="font-size:.87rem;line-height:1.55"></p>
+      </div>
+      <div class="tk-card">
+        <h4>📝 শিক্ষার্থীর নিজস্ব নোট</h4>
+        <textarea class="tk-note" id="tkNote" placeholder="এই পাঠ সম্পর্কে তোমার গুরুত্বপূর্ণ নোট এখানে লিখে রাখো (অটো-সেভ হবে)..." oninput="saveNote()"></textarea>
+      </div>
+    </aside>
+  </div>
 </div>
 
 <!-- QR MODAL -->
 <div class="modal-bg" id="qrModal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="modal">
-    <h3 style="margin-bottom:10px">📱 ওয়েব লিংক শেয়ার করুন</h3>
-    <img id="qrImg" alt="QR Code" style="border-radius:12px;background:#fff;padding:8px;width:200px;height:200px;margin:8px auto;display:block"/>
-    <p class="muted" id="qrUrlText" style="word-break:break-all;font-size:.82rem;margin:8px 0"></p>
-    <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+    <h3 style="margin-bottom:8px">📱 ওয়েব লিংক শেয়ার করুন</h3>
+    <img id="qrImg" alt="QR Code" style="border-radius:12px;background:#fff;padding:8px;width:195px;height:195px;margin:8px auto;display:block"/>
+    <p class="muted" id="qrUrlText" style="word-break:break-all;font-size:.8rem;margin:8px 0"></p>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
       <button class="btn primary" onclick="copyShareUrl()">📋 লিংক কপি</button>
       <button class="btn" onclick="document.getElementById('qrModal').classList.remove('open')">বন্ধ করুন</button>
     </div>
@@ -488,19 +554,40 @@ body.laser-on #laserDot{display:block}
 </div>
 
 <script>
-const ORDER=['mindset','breathing','voice','body','eyecontact','story','practice','scorecard'];
+const ORDER=['what','mindset','breathing','voice','body','expressions','eyecontact','teleprompter','story','mistakes','practice','scorecard'];
+const TAKEAWAYS={
+  home:{points:['প্রতিদিন অন্তত ১টি পাঠ ও ১টি ল্যাব প্র্যাকটিস করো।','ভুলকে ভয় না পেয়ে রেকর্ড করে নিজেই এডিট ও রিভিউ করো।'],action:'"প্রথম পাঠ শুরু করুন" বাটনে ক্লিক করে যাত্রা শুরু করো।'},
+  what:{points:['প্রেজেন্টেশন মানে মুখস্থ বলা নয়—সংযোগ তৈরি করা।','ক্যামেরা আপনার ১৫–২০% এনার্জি কমিয়ে দেখায়।','এডিটর হিসেবে রিটেক নেওয়া আপনার সবচেয়ে বড় সুবিধা।'],action:'ফোনের ক্যামেরা অন করে বন্ধুর মতো করে ৩০ সেকেন্ড কথা বলো।'},
+  mindset:{points:['প্রথম ৫ সেকেন্ডেই দর্শক ভিডিও দেখবে কি না ঠিক করে।','দর্শক ভুল ধরতে নয়, শিখতে আসে।','লেন্সের ওপাশে একজন প্রিয় মানুষকে কল্পনা করো।'],action:'আজ থেকে "হ্যালো সবাই" না ভেবে "হ্যালো বন্ধু" ভেবে কথা বলো।'},
+  breathing:{points:['ভয় পেলে কণ্ঠ কাঁপে; ৪-৭-৮ ব্রিদিং স্নায়ু শান্ত করে।','৪ সে. নাক দিয়ে শ্বাস → ৭ সে. ধরে রাখা → ৮ সে. মুখ দিয়ে ছাড়া।'],action:'ক্যামেরা অন করার আগে ২ বার সাউন্ডসহ ব্রিদিং ল্যাব অনুশীলন করো।'},
+  voice:{points:['4 Ps: Pitch, Pace, Pause, Pronunciation।','গুরুত্বপূর্ণ কথার পর ১–২ সেকেন্ড বিরতি (Power Pause) দিন।','আদর্শ গতি: মিনিটে ১৩০–১৫০ শব্দ।'],action:'ভয়েস ল্যাবের ৪টি বাটনে ক্লিক করে নিজের কণ্ঠে একই বাক্য ৪ভাবে বলো।'},
+  body:{points:['মেরুদণ্ড সোজা ও খোলা ভঙ্গি আত্মবিশ্বাস বাড়ায়।','হাত নাভি থেকে কাঁধের ভেতর (Power Box) রাখো।'],action:'আয়নার সামনে বসে হাত নাড়িয়ে ৩টি পয়েন্ট বোঝানোর চেষ্টা করো।'},
+  expressions:{points:['শুরুর ৩ সেকেন্ডের উষ্ণ হাসি দর্শকের আস্থা তৈরি করে।','কথার আবেগের সাথে মুখের ভাবের মিল থাকতে হবে।'],action:'কথা বলার সময় ভ্রু ও হাসি কীভাবে কাজ করে তা ল্যাবে প্র্যাকটিস করো।'},
+  eyecontact:{points:['নিজের স্ক্রিনের দিকে নয়, সরাসরি ক্যামেরার লেন্সে তাকাও।','বারবার নিচে বা পাশে তাকালে বিশ্বাসযোগ্যতা কমে যায়।'],action:'লেন্সের পাশে একটি ছোট স্টিকার লাগিয়ে ১ মিনিট তাকিয়ে কথা বলো।'},
+  teleprompter:{points:['দীর্ঘ ডেটা বা নির্ভুল স্ক্রিপ্টের জন্য টেলিপ্রম্পটার সেরা।','৪–৫ ফিট দূর থেকে মাঝারি ফন্টে পড়লে চোখ নড়ে না।'],action:'লাইভ টেলিপ্রম্পটার অন করে চোখ না সরিয়ে স্ক্রিপ্টটি পড়ো।'},
+  story:{points:['কাঠামো: Hook → Problem → Solution → CTA।','প্রথম ৫ সেকেন্ডে কৌতূহল জাগানো Hook দাও।'],action:'তোমার পরের ভিডিওর জন্য ১টি ৫-সেকেন্ডের Hook লিখে রাখো।'},
+  mistakes:{points:['ভুল হলে "সরি" বলে থেমে যেও না বা মাথা নিচু কোরো না।','১ সেকেন্ড হেসে থামো এবং নতুন বাক্য দিয়ে চালিয়ে যাও।'],action:'ইচ্ছা করে একটি শব্দ ভুল বলে রিকভারি লাইন বলার অনুশীলন করো।'},
+  practice:{points:['দিনে মাত্র ১৫ মিনিট ধারাবাহিক প্র্যাকটিসেই জড়তা কাটে।','ভিডিও মিউট করে বডি ল্যাঙ্গুয়েজ ও চোখ বন্ধ করে অডিও শোনো।'],action:'র‍্যান্ডম টপিক নিয়ে ৬০ সেকেন্ডের টাইমারে ১টি ভিডিও রেকর্ড করো।'},
+  scorecard:{points:['নিজের দুর্বল জায়গা নিজেই ধরতে পারা সবচেয়ে বড় উন্নতি।','প্রতি সপ্তাহে একবার নিজের ভিডিও স্কোরিং করো।'],action:'সর্বশেষ রেকর্ড করা ভিডিও দেখে ৫টি বিষয়ে স্টার রেটিং দাও।'}
+};
+
 let current='home';
 let completed=JSON.parse(localStorage.getItem('pp_done')||'[]');
+let notes=JSON.parse(localStorage.getItem('pp_notes')||'{}');
 
-// Theme
-function setTheme(t){
-  document.documentElement.setAttribute('data-theme',t);
-  localStorage.setItem('pp_theme',t);
-  document.getElementById('themeSelect').value=t;
+// 1-Click Theme Cycler
+const THEMES=[{id:'midnight',label:'🌙 Midnight'},{id:'daylight',label:'☀️ Daylight'},{id:'emerald',label:'🌿 Emerald'},{id:'sunset',label:'🌇 Sunset'}];
+let themeIdx=Math.max(0,THEMES.findIndex(t=>t.id===(localStorage.getItem('pp_theme')||'midnight')));
+function applyTheme(){
+  const t=THEMES[themeIdx];
+  document.documentElement.setAttribute('data-theme',t.id);
+  localStorage.setItem('pp_theme',t.id);
+  document.getElementById('themeBtn').textContent='🎨 '+t.label;
 }
-setTheme(localStorage.getItem('pp_theme')||'midnight');
+function cycleTheme(){themeIdx=(themeIdx+1)%THEMES.length;applyTheme();}
+applyTheme();
 
-// Navigation
+// Navigation & Takeaways Update
 function goHome(){goTo('home')}
 function goTo(id){
   current=id;
@@ -508,14 +595,17 @@ function goTo(id){
   document.getElementById('view-'+id).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.target===id));
   document.getElementById('sidebar').classList.remove('open');
+  const tk=TAKEAWAYS[id]||TAKEAWAYS.home;
+  document.getElementById('tkPoints').innerHTML=tk.points.map(p=>`<li>${p}</li>`).join('');
+  document.getElementById('tkAction').textContent=tk.action;
+  document.getElementById('tkNote').value=notes[id]||'';
   window.scrollTo({top:0,behavior:'smooth'});
 }
+function saveNote(){notes[current]=document.getElementById('tkNote').value;localStorage.setItem('pp_notes',JSON.stringify(notes));}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
 function toggleComplete(id){
-  if(completed.includes(id))completed=completed.filter(x=>x!==id);
-  else completed.push(id);
-  localStorage.setItem('pp_done',JSON.stringify(completed));
-  renderProgress();
+  if(completed.includes(id))completed=completed.filter(x=>x!==id);else completed.push(id);
+  localStorage.setItem('pp_done',JSON.stringify(completed));renderProgress();
 }
 function renderProgress(){
   ORDER.forEach(id=>{
@@ -535,339 +625,140 @@ function renderProgress(){
   document.getElementById('progText').textContent=pct+'% সম্পন্ন';
 }
 renderProgress();
+goHome();
 
-// Sidebar Resizer
-const resizer=document.getElementById('resizer'),sidebar=document.getElementById('sidebar');
-let dragging=false;
+// Resizer & Laser
+const resizer=document.getElementById('resizer');let dragging=false;
 resizer.addEventListener('mousedown',()=>{dragging=true;resizer.classList.add('dragging')});
 window.addEventListener('mousemove',e=>{
-  if(dragging&&e.clientX>=210&&e.clientX<=400)document.documentElement.style.setProperty('--sidebar-w',e.clientX+'px');
-  const dot=document.getElementById('laserDot');
-  dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';
+  if(dragging&&e.clientX>=205&&e.clientX<=380)document.documentElement.style.setProperty('--sidebar-w',e.clientX+'px');
+  const dot=document.getElementById('laserDot');dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';
 });
 window.addEventListener('mouseup',()=>{dragging=false;resizer.classList.remove('dragging')});
 
-// Global Class Clock
 let classSec=0;
-setInterval(()=>{
-  classSec++;
-  const m=String(Math.floor(classSec/60)).padStart(2,'0'),s=String(classSec%60).padStart(2,'0');
-  document.getElementById('classClock').textContent=`⏱️ ${m}:${s}`;
-},1000);
-
-// Pro Tools: Laser, Fullscreen, QR, Shortcuts
-function toggleLaser(){
-  document.body.classList.toggle('laser-on');
-  document.getElementById('laserBtn').classList.toggle('active');
-}
-function toggleFullscreen(){
-  if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});
-  else document.exitFullscreen();
-}
+setInterval(()=>{classSec++;document.getElementById('classClock').textContent=`⏱️ ${String(Math.floor(classSec/60)).padStart(2,'0')}:${String(classSec%60).padStart(2,'0')}`;},1000);
+function toggleLaser(){document.body.classList.toggle('laser-on');document.getElementById('laserBtn').classList.toggle('active');}
+function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen();}
 function openQR(){
   let url=location.href.startsWith('http')?location.href.split('#')[0]:'https://devjabedomar.github.io/Presenter-Pro/';
   document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(url);
   document.getElementById('qrUrlText').textContent=url;
   document.getElementById('qrModal').classList.add('open');
 }
-function copyShareUrl(){
-  navigator.clipboard.writeText(document.getElementById('qrUrlText').textContent);
-  alert('লিংক কপি হয়েছে!');
-}
+function copyShareUrl(){navigator.clipboard.writeText(document.getElementById('qrUrlText').textContent);alert('লিংক কপি হয়েছে!');}
 document.addEventListener('keydown',e=>{
-  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+  if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;
   if(e.key==='ArrowRight'){const i=ORDER.indexOf(current);goTo(i<0?ORDER[0]:ORDER[Math.min(i+1,ORDER.length-1)])}
   if(e.key==='ArrowLeft'){const i=ORDER.indexOf(current);if(i===0)goHome();else if(i>0)goTo(ORDER[i-1])}
+  if(e.key.toLowerCase()==='t')cycleTheme();
   if(e.key.toLowerCase()==='h')goHome();
   if(e.key.toLowerCase()==='l')toggleLaser();
   if(e.key.toLowerCase()==='f')toggleFullscreen();
 });
 
-// Audio Engine (Web Audio API)
+// Audio Engine
 let audioCtx=null;
 function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
 function playTone(f1,f2,dur,vol=.08){
-  try{
-    const c=getCtx(),o=c.createOscillator(),g=c.createGain();
-    o.type='sine';o.frequency.setValueAtTime(f1,c.currentTime);
-    o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+dur);
-    g.gain.setValueAtTime(0.001,c.currentTime);
-    g.gain.linearRampToValueAtTime(vol,c.currentTime+.15);
-    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+dur);
-    o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur);
-  }catch(e){}
+  try{const c=getCtx(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(f1,c.currentTime);o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+dur);g.gain.setValueAtTime(.001,c.currentTime);g.gain.linearRampToValueAtTime(vol,c.currentTime+.12);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur);}catch(e){}
 }
 
-// Breathing Lab
+// Breathing
 let bRunning=false,bTimer=null,bSound=true;
-const bSteps=[
-  {name:'নাক দিয়ে শ্বাস নিন',sec:4,id:'airIn',scale:'scale(1.16)',f1:220,f2:360},
-  {name:'শ্বাস ধরে রাখুন',sec:7,id:'airHold',scale:'scale(1.16)',f1:360,f2:360},
-  {name:'মুখ দিয়ে ধীরে ছাড়ুন',sec:8,id:'airOut',scale:'scale(.84)',f1:340,f2:180}
-];
-function toggleBreathSound(){
-  bSound=!bSound;
-  document.getElementById('breathSoundBtn').textContent=bSound?'🔊 সাউন্ড: চালু':'🔇 সাউন্ড: বন্ধ';
-}
+const bSteps=[{name:'নাক দিয়ে শ্বাস নিন',sec:4,id:'airIn',scale:'scale(1.16)',f1:220,f2:360},{name:'শ্বাস ধরে রাখুন',sec:7,id:'airHold',scale:'scale(1.16)',f1:360,f2:360},{name:'মুখ দিয়ে ধীরে ছাড়ুন',sec:8,id:'airOut',scale:'scale(.84)',f1:340,f2:180}];
+function toggleBreathSound(){bSound=!bSound;document.getElementById('breathSoundBtn').textContent=bSound?'🔊 সাউন্ড: চালু':'🔇 সাউন্ড: বন্ধ';}
 function toggleBreath(){
-  if(bRunning){
-    clearInterval(bTimer);bRunning=false;
-    document.getElementById('breathBtn').textContent='▶️ ব্রিদিং শুরু করুন';
-    document.getElementById('breathPhase').textContent='বিরতি দেওয়া হয়েছে';
-    ['airIn','airHold','airOut'].forEach(x=>document.getElementById(x).setAttribute('opacity','0'));
-    return;
-  }
-  bRunning=true;document.getElementById('breathBtn').textContent='⏹️ থামুন';
-  let step=0,rem=bSteps[0].sec;
-  const runPhase=()=>{
-    const s=bSteps[step];
-    document.getElementById('breathPhase').textContent=s.name;
-    document.getElementById('breathCount').textContent=rem;
-    document.getElementById('lungsGroup').style.transform=s.scale;
-    ['airIn','airHold','airOut'].forEach(x=>document.getElementById(x).setAttribute('opacity',x===s.id?'1':'0'));
-    if(bSound)playTone(s.f1,s.f2,Math.min(s.sec,3),.07);
-  };
-  runPhase();
-  bTimer=setInterval(()=>{
-    rem--;
-    if(rem<=0){step=(step+1)%3;rem=bSteps[step].sec;runPhase();}
-    else document.getElementById('breathCount').textContent=rem;
-  },1000);
+  if(bRunning){clearInterval(bTimer);bRunning=false;document.getElementById('breathBtn').textContent='▶️ ব্রিদিং শুরু';document.getElementById('breathPhase').textContent='বিরতি দেওয়া হয়েছে';['airIn','airHold','airOut'].forEach(x=>document.getElementById(x).setAttribute('opacity','0'));return;}
+  bRunning=true;document.getElementById('breathBtn').textContent='⏹️ থামুন';let step=0,rem=bSteps[0].sec;
+  const run=()=>{const s=bSteps[step];document.getElementById('breathPhase').textContent=s.name;document.getElementById('breathCount').textContent=rem;document.getElementById('lungsGroup').style.transform=s.scale;['airIn','airHold','airOut'].forEach(x=>document.getElementById(x).setAttribute('opacity',x===s.id?'1':'0'));if(bSound)playTone(s.f1,s.f2,Math.min(s.sec,3),.07);};
+  run();
+  bTimer=setInterval(()=>{rem--;if(rem<=0){step=(step+1)%3;rem=bSteps[step].sec;run();}else document.getElementById('breathCount').textContent=rem;},1000);
 }
 
-// Voice Demo Lab
+// Voice Demo
 let vTimer=null;
 const vModes={
   excited:{pitch:1.25,rate:1.15,delay:280,tones:[380,440,520,480,560,600,660],desc:'⚡ Excited: উচ্চ স্বর, দ্রুত গতি ও প্রাণবন্ত শক্তি!'},
   serious:{pitch:0.75,rate:0.82,delay:520,tones:[210,195,180,170,185,165,155],desc:'🎯 Serious: ভারী কণ্ঠ, ধীর গতি ও শব্দে জোর।'},
-  curious:{pitch:1.12,rate:0.95,delay:390,tones:[260,290,310,350,390,440,520],desc:'🤔 Curious: মাঝারি গতি ও শেষে প্রশ্নবোধক সুরের ওঠানামা।'},
-  inspirational:{pitch:0.95,rate:0.88,delay:480,tones:[260,300,340,390,370,420,460],desc:'✨ Inspirational: উষ্ণ স্বর ও প্রতিটি কথার মাঝে স্পষ্ট বিরতি।'}
+  curious:{pitch:1.12,rate:0.95,delay:390,tones:[260,290,310,350,390,440,520],desc:'🤔 Curious: মাঝারি গতি ও শেষে প্রশ্নবোধক সুর।'},
+  inspirational:{pitch:0.95,rate:0.88,delay:480,tones:[260,300,340,390,370,420,460],desc:'✨ Inspirational: উষ্ণ স্বর ও প্রতিটি কথার মাঝে বিরতি।'}
 };
-function stopVoiceDemo(){
-  clearInterval(vTimer);speechSynthesis.cancel();
-  document.getElementById('voiceWave').classList.remove('playing');
-  document.querySelectorAll('.word-hl').forEach(w=>w.classList.remove('lit'));
-}
-function playVoiceDemo(mode){
-  stopVoiceDemo();
-  const cfg=vModes[mode];
-  document.getElementById('voiceInfo').textContent=cfg.desc;
-  document.getElementById('voiceWave').classList.add('playing');
-  const words=document.querySelectorAll('.word-hl');
-  let i=0;
-  vTimer=setInterval(()=>{
-    words.forEach(w=>w.classList.remove('lit'));
-    if(i<words.length){
-      words[i].classList.add('lit');
-      playTone(cfg.tones[i],cfg.tones[i]*(mode==='curious'&&i===words.length-1?1.15:1),.24,.06);
-      i++;
-    }else stopVoiceDemo();
-  },cfg.delay);
-  if('speechSynthesis' in window){
-    const voices=speechSynthesis.getVoices();
-    const bn=voices.find(v=>v.lang.startsWith('bn'));
-    if(bn){
-      const u=new SpeechSynthesisUtterance('আজ আমি একটি গুরুত্বপূর্ণ বিষয় শেয়ার করব।');
-      u.voice=bn;u.pitch=cfg.pitch;u.rate=cfg.rate;
-      speechSynthesis.speak(u);
-    }
-  }
+function stopVoiceDemo(){clearInterval(vTimer);speechSynthesis.cancel();document.getElementById('voiceWave').classList.remove('playing');document.querySelectorAll('.word-hl').forEach(w=>w.classList.remove('lit'));}
+function playVoiceDemo(m){
+  stopVoiceDemo();const cfg=vModes[m];document.getElementById('voiceInfo').textContent=cfg.desc;document.getElementById('voiceWave').classList.add('playing');
+  const words=document.querySelectorAll('.word-hl');let i=0;
+  vTimer=setInterval(()=>{words.forEach(w=>w.classList.remove('lit'));if(i<words.length){words[i].classList.add('lit');playTone(cfg.tones[i],cfg.tones[i]*(m==='curious'&&i===words.length-1?1.15:1),.24,.06);i++;}else stopVoiceDemo();},cfg.delay);
+  if('speechSynthesis' in window){const bn=speechSynthesis.getVoices().find(v=>v.lang.startsWith('bn'));if(bn){const u=new SpeechSynthesisUtterance('আজ আমি একটি গুরুত্বপূর্ণ বিষয় শেয়ার করব।');u.voice=bn;u.pitch=cfg.pitch;u.rate=cfg.rate;speechSynthesis.speak(u);}}
 }
 
-// Body & Mascot Lab
+// Body & Mascot
 function setPosture(p){
   document.getElementById('postureConfident').style.display=p==='good'?'block':'none';
   document.getElementById('postureWeak').style.display=p==='weak'?'block':'none';
   document.getElementById('btnPosGood').classList.toggle('active',p==='good');
   document.getElementById('btnPosWeak').classList.toggle('active',p==='weak');
-  const lbl=document.getElementById('postureLabel');
-  lbl.textContent=p==='good'?'✅ সোজা মেরুদণ্ড ও খোলা হাতের ভঙ্গি (আত্মবিশ্বাসী)':'❌ কুঁজো হয়ে বসা ও হাত গুটিয়ে রাখা (দুর্বল উপস্থাপনা)';
-  lbl.style.color=p==='good'?'var(--good)':'var(--bad)';
+  const l=document.getElementById('postureLabel');l.textContent=p==='good'?'✅ সোজা মেরুদণ্ড ও খোলা হাতের ভঙ্গি':'❌ কুঁজো হয়ে বসা ও হাত গুটিয়ে রাখা';l.style.color=p==='good'?'var(--good)':'var(--bad)';
 }
-let curMascot='cat',isTalking=false;
-function setMascot(m){
-  curMascot=m;
-  document.getElementById('mascotCat').style.display=m==='cat'?'block':'none';
-  document.getElementById('mascotBird').style.display=m==='bird'?'block':'none';
-  document.getElementById('mCatBtn').classList.toggle('active',m==='cat');
-  document.getElementById('mBirdBtn').classList.toggle('active',m==='bird');
-}
+let isTalking=false;
+function setMascot(m){document.getElementById('mascotCat').style.display=m==='cat'?'block':'none';document.getElementById('mascotBird').style.display=m==='bird'?'block':'none';document.getElementById('mCatBtn').classList.toggle('active',m==='cat');document.getElementById('mBirdBtn').classList.toggle('active',m==='bird');}
 function setExpr(e){
-  const cm=document.getElementById('catMouth'),cbl=document.getElementById('catBrowL'),cbr=document.getElementById('catBrowR');
-  const bbl=document.getElementById('birdBrowL'),bbr=document.getElementById('birdBrowR');
+  const cm=document.getElementById('catMouth'),cbl=document.getElementById('catBrowL'),cbr=document.getElementById('catBrowR'),bbl=document.getElementById('birdBrowL'),bbr=document.getElementById('birdBrowR');
   if(e==='smile'){cm.setAttribute('d','M96 116 Q110 132 124 116');cbl.setAttribute('d','M72 78 Q84 72 94 78');cbr.setAttribute('d','M126 78 Q136 72 148 78');bbl.setAttribute('d','M78 78 Q88 72 96 78');bbr.setAttribute('d','M124 78 Q132 72 142 78');}
   if(e==='serious'){cm.setAttribute('d','M98 122 L122 122');cbl.setAttribute('d','M72 76 L94 84');cbr.setAttribute('d','M148 76 L126 84');bbl.setAttribute('d','M78 76 L96 84');bbr.setAttribute('d','M142 76 L124 84');}
   if(e==='curious'){cm.setAttribute('d','M102 120 Q110 126 118 120');cbl.setAttribute('d','M72 72 Q84 64 94 74');cbr.setAttribute('d','M126 80 Q136 78 148 80');bbl.setAttribute('d','M78 70 Q88 64 96 74');bbr.setAttribute('d','M124 80 Q132 78 142 80');}
   if(e==='calm'){cm.setAttribute('d','M100 119 Q110 125 120 119');cbl.setAttribute('d','M72 80 Q84 77 94 80');cbr.setAttribute('d','M126 80 Q136 77 148 80');bbl.setAttribute('d','M78 80 Q88 77 96 80');bbr.setAttribute('d','M124 80 Q132 77 142 80');}
 }
-const mascotLines=['হ্যালো! আজ আমরা দারুণ কিছু শিখব!','স্পষ্ট করে কথা বলুন ও হাসুন!','এক সেকেন্ড থেমে আবার বলুন!'];
+const mLines=['হ্যালো! আজ আমরা দারুণ কিছু শিখব!','স্পষ্ট করে কথা বলুন ও হাসুন!','এক সেকেন্ড থেমে আবার বলুন!'];
 function toggleMascotTalk(){
-  isTalking=!isTalking;
-  document.getElementById('mascotBubble').style.display=isTalking?'block':'none';
-  if(isTalking)document.getElementById('mascotBubble').textContent=mascotLines[Math.floor(Math.random()*mascotLines.length)];
-  document.getElementById('catTalk').style.display=isTalking?'block':'none';
-  document.getElementById('birdTalk').style.display=isTalking?'block':'none';
-  document.getElementById('catTalk').classList.toggle('talking-mouth',isTalking);
-  document.getElementById('birdTalk').classList.toggle('talking-mouth',isTalking);
-  document.getElementById('talkBtn').textContent=isTalking?'⏹️ থামুন':'🗣️ কথা বলুন';
-  if(isTalking)playTone(440,580,.3,.07);
+  isTalking=!isTalking;document.getElementById('mascotBubble').style.display=isTalking?'block':'none';
+  if(isTalking)document.getElementById('mascotBubble').textContent=mLines[Math.floor(Math.random()*mLines.length)];
+  ['catTalk','birdTalk'].forEach(id=>{const el=document.getElementById(id);el.style.display=isTalking?'block':'none';el.classList.toggle('talking-mouth',isTalking);});
+  document.getElementById('talkBtn').textContent=isTalking?'⏹️ থামুন':'🗣️ কথা বলুন';if(isTalking)playTone(440,580,.3,.07);
 }
 
-// Eye Contact Lab (Front & Side, Eyeless Human with Glasses OR Bird)
+// Eye Contact
 let eyeView='front',eyeChar='human',eyeDir='lens';
-function setEyeView(v){
-  eyeView=v;
-  document.getElementById('vFrontBtn').classList.toggle('active',v==='front');
-  document.getElementById('vSideBtn').classList.toggle('active',v==='side');
-  renderEyeSvg();
-}
-function setEyeChar(c){
-  eyeChar=c;
-  document.getElementById('cHumanBtn').classList.toggle('active',c==='human');
-  document.getElementById('cBirdBtn').classList.toggle('active',c==='bird');
-  renderEyeSvg();
-}
-function setEyeDir(d,btn){
-  eyeDir=d;
-  btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  renderEyeSvg();
-}
+function setEyeView(v){eyeView=v;document.getElementById('vFrontBtn').classList.toggle('active',v==='front');document.getElementById('vSideBtn').classList.toggle('active',v==='side');renderEyeSvg();}
+function setEyeChar(c){eyeChar=c;document.getElementById('cHumanBtn').classList.toggle('active',c==='human');document.getElementById('cBirdBtn').classList.toggle('active',c==='bird');renderEyeSvg();}
+function setEyeDir(d,btn){eyeDir=d;btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderEyeSvg();}
 function renderEyeSvg(){
-  const svg=document.getElementById('eyeSvg'),fb=document.getElementById('eyeFeedback');
-  const good=eyeDir==='lens',col=good?'#10b981':'#ef4444';
-  const msgs={
-    lens:'✅ একদম সঠিক! সরাসরি ক্যামেরা লেন্স বরাবর দৃষ্টি (দর্শক সংযোগ অনুভব করছে)।',
-    down:'⚠️ নিচে তাকিয়ে পড়লে দর্শক ভাববে আপনি মুখস্থ বা নোট দেখে বলছেন!',
-    up:'⚠️ ওপরে তাকালে মনোযোগ বিচ্ছিন্ন মনে হয়।',
-    side:'⚠️ স্ক্রিন বা সাইডে তাকালে দর্শকের সাথে আই-কন্ট্যাক্ট ভেঙে যায়!'
-  };
+  const svg=document.getElementById('eyeSvg'),fb=document.getElementById('eyeFeedback'),good=eyeDir==='lens',col=good?'#10b981':'#ef4444';
+  const msgs={lens:'✅ একদম সঠিক! সরাসরি ক্যামেরা লেন্স বরাবর দৃষ্টি।',down:'⚠️ নিচে তাকালে দর্শক ভাববে আপনি মুখস্থ বা নোট দেখে পড়ছেন!',up:'⚠️ ওপরে তাকালে মনোযোগ বিচ্ছিন্ন মনে হয়।',side:'⚠️ স্ক্রিন বা সাইডে তাকালে আই-কন্ট্যাক্ট ভেঙে যায়!'};
   fb.textContent=msgs[eyeDir];fb.style.background=good?'var(--good)':'var(--bad)';
   if(eyeView==='front'){
     const dx=eyeDir==='side'?38:0,dy=eyeDir==='down'?28:(eyeDir==='up'?-28:0);
-    const charSvg=eyeChar==='human'
-      ?`<circle cx="130" cy="100" r="42" fill="#334155" stroke="var(--accent2)" stroke-width="2.5"/>
-        <rect x="98" y="${84+dy/3}" width="26" height="16" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" transform="translate(${dx/3},0)"/>
-        <rect x="136" y="${84+dy/3}" width="26" height="16" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" transform="translate(${dx/3},0)"/>
-        <line x1="124" y1="${92+dy/3}" x2="136" y2="${92+dy/3}" stroke="#38bdf8" stroke-width="2.5" transform="translate(${dx/3},0)"/>
-        <path d="M116 122 Q130 130 144 122" stroke="#f8fafc" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
-      :`<ellipse cx="130" cy="104" rx="40" ry="38" fill="#38bdf8"/>
-        <circle cx="${116+dx/4}" cy="${94+dy/4}" r="6" fill="#0f172a"/><circle cx="${144+dx/4}" cy="${94+dy/4}" r="6" fill="#0f172a"/>
-        <polygon points="${123+dx/3},${104+dy/3} ${137+dx/3},${104+dy/3} ${130+dx/2},${116+dy/2}" fill="#f59e0b"/>`;
-    svg.innerHTML=`
-      <text x="130" y="24" text-anchor="middle" fill="var(--muted)" font-size="12">উপস্থাপক (Front View)</text>
-      ${charSvg}
-      <line x1="${130+dx/3}" y1="${92+dy/3}" x2="${290+dx}" y2="${100+dy*1.4}" stroke="${col}" stroke-width="4" stroke-dasharray="6 4"/>
-      <rect x="275" y="70" width="60" height="60" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-      <circle cx="305" cy="100" r="18" fill="#090d16" stroke="${col}" stroke-width="3"/>
-      <circle cx="305" cy="100" r="7" fill="${col}"/>
-      <text x="305" y="150" text-anchor="middle" fill="var(--muted)" font-size="12">ক্যামেরা লেন্স</text>`;
+    const ch=eyeChar==='human'?`<circle cx="130" cy="100" r="42" fill="#334155" stroke="var(--accent2)" stroke-width="2.5"/><rect x="98" y="${84+dy/3}" width="26" height="16" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" transform="translate(${dx/3},0)"/><rect x="136" y="${84+dy/3}" width="26" height="16" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" transform="translate(${dx/3},0)"/><line x1="124" y1="${92+dy/3}" x2="136" y2="${92+dy/3}" stroke="#38bdf8" stroke-width="2.5" transform="translate(${dx/3},0)"/><path d="M116 122 Q130 130 144 122" stroke="#f8fafc" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:`<ellipse cx="130" cy="104" rx="40" ry="38" fill="#38bdf8"/><circle cx="${116+dx/4}" cy="${94+dy/4}" r="6" fill="#0f172a"/><circle cx="${144+dx/4}" cy="${94+dy/4}" r="6" fill="#0f172a"/><polygon points="${123+dx/3},${104+dy/3} ${137+dx/3},${104+dy/3} ${130+dx/2},${116+dy/2}" fill="#f59e0b"/>`;
+    svg.innerHTML=`<text x="130" y="24" text-anchor="middle" fill="var(--muted)" font-size="12">উপস্থাপক (Front View)</text>${ch}<line x1="${130+dx/3}" y1="${92+dy/3}" x2="${290+dx}" y2="${100+dy*1.4}" stroke="${col}" stroke-width="4" stroke-dasharray="6 4"/><rect x="275" y="70" width="60" height="60" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><circle cx="305" cy="100" r="18" fill="#090d16" stroke="${col}" stroke-width="3"/><circle cx="305" cy="100" r="7" fill="${col}"/><text x="305" y="150" text-anchor="middle" fill="var(--muted)" font-size="12">ক্যামেরা লেন্স</text>`;
   }else{
-    const ty=eyeDir==='down'?155:(eyeDir==='up'?35:(eyeDir==='side'?125:92));
-    const tx=eyeDir==='side'?260:320;
-    const headRot=eyeDir==='down'?16:(eyeDir==='up'?-16:0);
-    const charSide=eyeChar==='human'
-      ?`<g transform="rotate(${headRot} 95 92)">
-          <circle cx="95" cy="92" r="32" fill="#334155" stroke="var(--accent2)" stroke-width="2.5"/>
-          <rect x="108" y="80" width="22" height="14" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
-        </g>`
-      :`<g transform="rotate(${headRot} 95 92)">
-          <ellipse cx="92" cy="96" rx="32" ry="30" fill="#38bdf8"/>
-          <circle cx="106" cy="88" r="5" fill="#0f172a"/>
-          <polygon points="120,90 138,96 120,102" fill="#f59e0b"/>
-        </g>`;
-    svg.innerHTML=`
-      <text x="95" y="24" text-anchor="middle" fill="var(--muted)" font-size="12">পাশ থেকে (Side View)</text>
-      ${charSide}
-      <path d="M75 124 L115 124 L120 185 L70 185 Z" fill="var(--accent)" opacity=".75"/>
-      <line x1="126" y1="88" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="4" stroke-dasharray="7 4"/>
-      <circle cx="${tx}" cy="${ty}" r="6" fill="${col}"/>
-      <rect x="320" y="72" width="44" height="36" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-      <polygon points="320,82 308,76 308,104 320,98" fill="${good?col:'#64748b'}"/>
-      <line x1="342" y1="108" x2="325" y2="185" stroke="#64748b" stroke-width="3"/>
-      <line x1="342" y1="108" x2="359" y2="185" stroke="#64748b" stroke-width="3"/>
-      <text x="342" y="58" text-anchor="middle" fill="var(--muted)" font-size="12">ক্যামেরা</text>`;
+    const ty=eyeDir==='down'?155:(eyeDir==='up'?35:(eyeDir==='side'?125:92)),tx=eyeDir==='side'?260:320,rot=eyeDir==='down'?16:(eyeDir==='up'?-16:0);
+    const ch=eyeChar==='human'?`<g transform="rotate(${rot} 95 92)"><circle cx="95" cy="92" r="32" fill="#334155" stroke="var(--accent2)" stroke-width="2.5"/><rect x="108" y="80" width="22" height="14" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/></g>`:`<g transform="rotate(${rot} 95 92)"><ellipse cx="92" cy="96" rx="32" ry="30" fill="#38bdf8"/><circle cx="106" cy="88" r="5" fill="#0f172a"/><polygon points="120,90 138,96 120,102" fill="#f59e0b"/></g>`;
+    svg.innerHTML=`<text x="95" y="24" text-anchor="middle" fill="var(--muted)" font-size="12">পাশ থেকে (Side View)</text>${ch}<path d="M75 124 L115 124 L120 185 L70 185 Z" fill="var(--accent)" opacity=".75"/><line x1="126" y1="88" x2="${tx}" y2="${ty}" stroke="${col}" stroke-width="4" stroke-dasharray="7 4"/><circle cx="${tx}" cy="${ty}" r="6" fill="${col}"/><rect x="320" y="72" width="44" height="36" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><polygon points="320,82 308,76 308,104 320,98" fill="${good?col:'#64748b'}"/><line x1="342" y1="108" x2="325" y2="185" stroke="#64748b" stroke-width="3"/><line x1="342" y1="108" x2="359" y2="185" stroke="#64748b" stroke-width="3"/><text x="342" y="58" text-anchor="middle" fill="var(--muted)" font-size="12">ক্যামেরা</text>`;
   }
 }
 renderEyeSvg();
 
 // Teleprompter
 let teleOn=false,teleTimer=null,telePos=0;
-function toggleTele(){
-  teleOn=!teleOn;
-  if(teleOn){
-    teleTimer=setInterval(()=>{
-      telePos-=Number(document.getElementById('teleSpeed').value)*0.8;
-      const el=document.getElementById('teleInner');
-      if(Math.abs(telePos)>el.scrollHeight)telePos=140;
-      el.style.top=telePos+'px';
-    },40);
-  }else clearInterval(teleTimer);
-}
+function toggleTele(){teleOn=!teleOn;if(teleOn){teleTimer=setInterval(()=>{telePos-=Number(document.getElementById('teleSpeed').value)*.8;const el=document.getElementById('teleInner');if(Math.abs(telePos)>el.scrollHeight)telePos=140;el.style.top=telePos+'px';},40);}else clearInterval(teleTimer);}
 function resetTele(){teleOn=false;clearInterval(teleTimer);telePos=0;document.getElementById('teleInner').style.top='0px';}
 
-// Random 20 Topics & 60s Timer
-const topics=[
-  'তোমার পছন্দের একটি ভিডিও এডিটিং ট্রিক ব্যাখ্যা করো',
-  'মোবাইল দিয়ে ভালো ভিডিও শুট করার ৩টি উপায়',
-  'কেন প্রতিটি কন্টেন্ট ক্রিয়েটরের স্টোরিটেলিং জানা উচিত?',
-  'একজন ক্লায়েন্টকে নিজের কাজের প্রাইসিং কীভাবে বুঝিয়ে বলবে?',
-  'তোমার দেখা সেরা একটি সিনেমা বা ভিডিওর গল্প সংক্ষেপে বলো',
-  'পানির বোতল—এটিকে ১ মিনিটে বিক্রি করার পিচ দাও',
-  'সকালে ঘুম থেকে উঠে তোমার প্রথম ১ ঘণ্টার রুটিন',
-  'ক্যামেরার ভয় কাটানোর নিজের অভিজ্ঞতা শেয়ার করো',
-  'একজন ভালো ভিডিও এডিটর হতে গেলে কোন ৩টি গুণ সবচেয়ে জরুরি?',
-  'AI কীভাবে ভিডিও এডিটিংকে সহজ করছে?',
-  'তোমার জীবনে পাওয়া সেরা উপদেশটি কী ছিল?',
-  'ইউটিউব শর্টস বনাম লং ভিডিও—কোনটি কেন ভালো?',
-  'একটি হেডফোন বা মাউস নিয়ে ১ মিনিটের প্রোডাক্ট রিভিউ দাও',
-  'ব্যর্থতা থেকে শেখা কোনো গুরুত্বপূর্ণ অভিজ্ঞতা বলো',
-  'অডিও কোয়ালিটি ভিডিওর চেয়েও কেন বেশি গুরুত্বপূর্ণ?',
-  'নতুন শিক্ষার্থীদের জন্য ফ্রিল্যান্সিং শুরুর ৩টি পরামর্শ',
-  'বাংলাদেশে ক্রিয়েটর ইকোনমির ভবিষ্যৎ কেমন দেখছ?',
-  'সময় ব্যবস্থাপনা (Time Management) নিয়ে ১ মিনিটের টিপস',
-  'তুমি কেন ভিডিও এডিটিং শিখছ—তোমার লক্ষ্য কী?',
-  'একটি ভালো থাম্বনেইল ও হুক কীভাবে ভিডিও ভাইরাল করে?'
-];
-function pickTopic(){
-  document.getElementById('topicDisplay').textContent=topics[Math.floor(Math.random()*topics.length)];
-}
+// Practice & Scorecard
+const topics=['তোমার পছন্দের একটি ভিডিও এডিটিং ট্রিক ব্যাখ্যা করো','মোবাইল দিয়ে ভালো ভিডিও শুট করার ৩টি উপায়','কেন প্রতিটি ক্রিয়েটরের স্টোরিটেলিং জানা উচিত?','ক্লায়েন্টকে নিজের কাজের প্রাইসিং কীভাবে বোঝাবে?','তোমার দেখা সেরা ভিডিওর গল্প সংক্ষেপে বলো','একটি পানির বোতল ১ মিনিটে বিক্রি করার পিচ দাও','সকালের প্রথম ১ ঘণ্টার রুটিন','ক্যামেরার ভয় কাটানোর নিজের অভিজ্ঞতা বলো','ভালো ভিডিও এডিটরের ৩টি জরুরি গুণ','AI কীভাবে ভিডিও এডিটিংকে সহজ করছে?','তোমার জীবনে পাওয়া সেরা উপদেশ','শর্টস বনাম লং ভিডিও—কোনটি কেন ভালো?','একটি হেডফোন বা মাউস নিয়ে ১ মিনিটের রিভিউ','ব্যর্থতা থেকে শেখা কোনো গুরুত্বপূর্ণ অভিজ্ঞতা','অডিও কোয়ালিটি ভিডিওর চেয়েও কেন গুরুত্বপূর্ণ?','নতুনদের ফ্রিল্যান্সিং শুরুর ৩টি পরামর্শ','ক্রিয়েটর ইকোনমির ভবিষ্যৎ','সময় ব্যবস্থাপনা নিয়ে ১ মিনিটের টিপস','তুমি কেন ভিডিও এডিটিং শিখছ?','একটি ভালো থাম্বনেইল ও হুক কীভাবে ভিডিও ভাইরাল করে?'];
+function pickTopic(){document.getElementById('topicDisplay').textContent=topics[Math.floor(Math.random()*topics.length)];}
 let s60=60,t60=null,r60=false;
-function toggle60(){
-  if(r60){clearInterval(t60);r60=false;document.getElementById('btn60').textContent='⏱️ ৬০ সেকেন্ড শুরু';return;}
-  r60=true;document.getElementById('btn60').textContent='⏸️ বিরতি';
-  t60=setInterval(()=>{
-    s60--;
-    document.getElementById('sec60').textContent=`00:${String(s60).padStart(2,'0')}`;
-    if(s60<=0){clearInterval(t60);r60=false;document.getElementById('btn60').textContent='✅ সময় শেষ!';playTone(520,780,.5,.1);}
-  },1000);
-}
+function toggle60(){if(r60){clearInterval(t60);r60=false;document.getElementById('btn60').textContent='⏱️ ৬০ সেকেন্ড শুরু';return;}r60=true;document.getElementById('btn60').textContent='⏸️ বিরতি';t60=setInterval(()=>{s60--;document.getElementById('sec60').textContent=`00:${String(s60).padStart(2,'0')}`;if(s60<=0){clearInterval(t60);r60=false;document.getElementById('btn60').textContent='✅ সময় শেষ!';playTone(520,780,.5,.1);}},1000);}
 function reset60(){clearInterval(t60);r60=false;s60=60;document.getElementById('sec60').textContent='01:00';document.getElementById('btn60').textContent='⏱️ ৬০ সেকেন্ড শুরু';}
-function saveChecks(){
-  const vals=[...document.querySelectorAll('.prac-chk')].map(c=>c.checked);
-  localStorage.setItem('pp_chks',JSON.stringify(vals));
-}
+function saveChecks(){localStorage.setItem('pp_chks',JSON.stringify([...document.querySelectorAll('.prac-chk')].map(c=>c.checked)));}
 JSON.parse(localStorage.getItem('pp_chks')||'[]').forEach((v,i)=>{const el=document.querySelectorAll('.prac-chk')[i];if(el)el.checked=v;});
 
-// Smart Scorecard
 const criteria=['কণ্ঠস্বর ও বিরতি (Voice & Pause)','ক্যামেরা আই-কন্ট্যাক্ট (Eye Contact)','পসচার ও হাতের ভঙ্গি (Posture)','ফেসিয়াল এক্সপ্রেশন (Expressions)','আত্মবিশ্বাস ও গল্প বলা (Confidence)'];
 let scores=JSON.parse(localStorage.getItem('pp_scores')||'[0,0,0,0,0]');
 function renderScore(){
-  const list=document.getElementById('scoreList');
-  list.innerHTML=criteria.map((c,idx)=>`
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;background:var(--bg2);border-radius:12px">
-      <span>${c}</span>
-      <div class="star-row">${[1,2,3,4,5].map(n=>`<button class="star ${scores[idx]>=n?'on':''}" onclick="setStar(${idx},${n})">★</button>`).join('')}</div>
-    </div>`).join('');
-  const tot=scores.reduce((a,b)=>a+b,0);
-  document.getElementById('totalScore').textContent=`মোট স্কোর: ${tot} / 25`;
+  document.getElementById('scoreList').innerHTML=criteria.map((c,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;background:var(--bg2);border-radius:12px"><span>${c}</span><div class="star-row">${[1,2,3,4,5].map(n=>`<button class="star ${scores[i]>=n?'on':''}" onclick="setStar(${i},${n})">★</button>`).join('')}</div></div>`).join('');
+  const tot=scores.reduce((a,b)=>a+b,0);document.getElementById('totalScore').textContent=`মোট স্কোর: ${tot} / 25`;
   let fb='স্টার সিলেক্ট করলে অটোমেটিক পরামর্শ দেখাবে।';
-  if(tot>0){
-    const minIdx=scores.indexOf(Math.min(...scores));
-    if(tot>=21)fb='🌟 অসাধারণ! তুমি ক্যামেরার সামনে ও মঞ্চে প্রেজেন্টেশনের জন্য প্রস্তুত।';
-    else if(tot>=14)fb=`👍 ভালো অগ্রগতি! তবে "${criteria[minIdx]}" অংশে আরও কিছুটা প্র্যাকটিস করলে দারুণ হবে।`;
-    else fb=`💪 শুরুটা ভালো হয়েছে! প্রতিদিন ১৫ মিনিট বিশেষ করে "${criteria[minIdx]}" নিয়ে প্র্যাকটিস করো।`;
-  }
+  if(tot>0){const minI=scores.indexOf(Math.min(...scores));fb=tot>=21?'🌟 অসাধারণ! তুমি ক্যামেরার সামনে ও মঞ্চে প্রেজেন্টেশনের জন্য প্রস্তুত।':(tot>=14?`👍 ভালো অগ্রগতি! "${criteria[minI]}" অংশে আরও কিছুটা প্র্যাকটিস করো।`:`💪 শুরুটা ভালো! প্রতিদিন ১৫ মিনিট "${criteria[minI]}" নিয়ে প্র্যাকটিস করো।`);}
   document.getElementById('smartFeedback').textContent=fb;
 }
 function setStar(i,n){scores[i]=n;localStorage.setItem('pp_scores',JSON.stringify(scores));renderScore();}
