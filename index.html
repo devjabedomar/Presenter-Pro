@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRESENTER PRO — The Art of Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       1. MULTI-THEME DESIGN TOKENS
+       ========================================= */
+    :root, [data-theme="dark"] {
+      --bg: #0B0F19;
+      --surface: #141B2D;
+      --elevated: #1C263A;
+      --elevated-hover: #24314A;
+      --panel-inner: #0D1322;
+      --topbar-bg: rgba(20, 27, 45, 0.92);
+      --primary: #8B5CF6;
+      --primary-glow: rgba(139, 92, 246, 0.32);
+      --secondary: #06B6D4;
+      --secondary-glow: rgba(6, 182, 212, 0.28);
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --text: #F1F5F9;
+      --text-strong: #FFFFFF;
+      --text-soft: #CBD5E1;
+      --muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --tag-purple-bg: rgba(139, 92, 246, 0.16);
+      --tag-purple-fg: #C4B5FD;
+      --tag-cyan-bg: rgba(6, 182, 212, 0.15);
+      --tag-cyan-fg: #67E8F9;
+      --tag-green-bg: rgba(34, 197, 94, 0.15);
+      --tag-green-fg: #86EFAC;
+      --tag-amber-bg: rgba(245, 158, 11, 0.15);
+      --tag-amber-fg: #FCD34D;
+      --tag-red-bg: rgba(239, 68, 68, 0.16);
+      --tag-red-fg: #FCA5A5;
+      --cam-bg: radial-gradient(circle at 50% 35%, #23304D, #0D1322 75%);
+    }
+
+    [data-theme="light"] {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --elevated: #F8FAFC;
+      --elevated-hover: #E2E8F0;
+      --panel-inner: #EEF2FF;
+      --topbar-bg: rgba(255, 255, 255, 0.94);
+      --primary: #6D28D9;
+      --primary-glow: rgba(109, 40, 217, 0.22);
+      --secondary: #0284C7;
+      --secondary-glow: rgba(2, 132, 199, 0.2);
+      --success: #16A34A;
+      --warning: #D97706;
+      --danger: #DC2626;
+      --text: #1E293B;
+      --text-strong: #0F172A;
+      --text-soft: #334155;
+      --muted: #64748B;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --tag-purple-bg: rgba(109, 40, 217, 0.11);
+      --tag-purple-fg: #5B21B6;
+      --tag-cyan-bg: rgba(2, 132, 199, 0.12);
+      --tag-cyan-fg: #0369A1;
+      --tag-green-bg: rgba(22, 163, 74, 0.12);
+      --tag-green-fg: #15803D;
+      --tag-amber-bg: rgba(217, 119, 6, 0.12);
+      --tag-amber-fg: #B45309;
+      --tag-red-bg: rgba(220, 38, 38, 0.12);
+      --tag-red-fg: #B91C1C;
+      --cam-bg: radial-gradient(circle at 50% 35%, #1E293B, #0F172A 80%);
+    }
+
+    [data-theme="emerald"] {
+      --bg: #051412;
+      --surface: #0B211E;
+      --elevated: #122E2A;
+      --elevated-hover: #193E39;
+      --panel-inner: #071916;
+      --topbar-bg: rgba(11, 33, 30, 0.92);
+      --primary: #10B981;
+      --primary-glow: rgba(16, 185, 129, 0.3);
+      --secondary: #06B6D4;
+      --secondary-glow: rgba(6, 182, 212, 0.28);
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --text: #ECFDF5;
+      --text-strong: #FFFFFF;
+      --text-soft: #A7F3D0;
+      --muted: #6EE7B7;
+      --border: rgba(110, 231, 183, 0.16);
+      --border-strong: rgba(110, 231, 183, 0.3);
+      --tag-purple-bg: rgba(16, 185, 129, 0.18);
+      --tag-purple-fg: #6EE7B7;
+      --tag-cyan-bg: rgba(6, 182, 212, 0.18);
+      --tag-cyan-fg: #67E8F9;
+      --tag-green-bg: rgba(34, 197, 94, 0.18);
+      --tag-green-fg: #86EFAC;
+      --tag-amber-bg: rgba(245, 158, 11, 0.18);
+      --tag-amber-fg: #FCD34D;
+      --tag-red-bg: rgba(239, 68, 68, 0.18);
+      --tag-red-fg: #FCA5A5;
+      --cam-bg: radial-gradient(circle at 50% 35%, #163C36, #071715 78%);
+    }
+
+    [data-theme="cinema"] {
+      --bg: #110E1B;
+      --surface: #1B162B;
+      --elevated: #261F3D;
+      --elevated-hover: #332A52;
+      --panel-inner: #141022;
+      --topbar-bg: rgba(27, 22, 43, 0.92);
+      --primary: #F59E0B;
+      --primary-glow: rgba(245, 158, 11, 0.32);
+      --secondary: #EC4899;
+      --secondary-glow: rgba(236, 72, 153, 0.28);
+      --success: #22C55E;
+      --warning: #FBBF24;
+      --danger: #EF4444;
+      --text: #FAF5FF;
+      --text-strong: #FFFFFF;
+      --text-soft: #E9D5FF;
+      --muted: #C4B5FD;
+      --border: rgba(196, 181, 253, 0.16);
+      --border-strong: rgba(196, 181, 253, 0.3);
+      --tag-purple-bg: rgba(245, 158, 11, 0.18);
+      --tag-purple-fg: #FDE68A;
+      --tag-cyan-bg: rgba(236, 72, 153, 0.18);
+      --tag-cyan-fg: #F9A8D4;
+      --tag-green-bg: rgba(34, 197, 94, 0.18);
+      --tag-green-fg: #86EFAC;
+      --tag-amber-bg: rgba(245, 158, 11, 0.18);
+      --tag-amber-fg: #FCD34D;
+      --tag-red-bg: rgba(239, 68, 68, 0.18);
+      --tag-red-fg: #FCA5A5;
+      --cam-bg: radial-gradient(circle at 50% 35%, #2E244D, #120E1E 78%);
+    }
+
+    :root {
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-bn: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      --font-en: 'Inter', system-ui, -apple-system, sans-serif;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --base-scale: 1;
+    }
+
+    body.projector-mode {
+      --base-scale: 1.12;
+    }
+    body.is-resizing {
+      user-select: none;
+      cursor: col-resize;
+    }
+
+    /* =========================================
+       2. RESET & BASE STYLES
+       ========================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-bn);
+      font-size: calc(16px * var(--base-scale));
+      line-height: 1.65;
+      overflow: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 2px;
+    }
+    .en { font-family: var(--font-en); }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
+
+    /* =========================================
+       3. APP SHELL & RESIZABLE WORKSPACE
+       ========================================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .col-resizer {
+      width: 8px;
+      flex-shrink: 0;
+      cursor: col-resize;
+      position: relative;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .col-resizer::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 3px; width: 2px;
+      background: var(--border);
+      transition: background 0.2s ease, width 0.2s ease;
+    }
+    .col-resizer::after {
+      content: "⋮";
+      font-family: var(--font-en);
+      font-size: 13px;
+      line-height: 1;
+      color: var(--muted);
+      background: var(--elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 6px 2px;
+      opacity: 0.55;
+      transition: 0.2s ease;
+    }
+    .col-resizer:hover::before, .col-resizer.active::before { background: var(--secondary); width: 3px; }
+    .col-resizer:hover::after, .col-resizer.active::after { opacity: 1; color: var(--secondary); border-color: var(--secondary); }
+
+    /* =========================================
+       4. HEADER BAR
+       ========================================= */
+    .topbar {
+      height: 64px;
+      flex-shrink: 0;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 30;
+      gap: 10px;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .icon-btn:hover { background: var(--elevated-hover); border-color: var(--primary); transform: translateY(-1px); }
+
+    .brand-logo { display: flex; align-items: center; gap: 10px; }
+    .logo-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+    .brand-title {
+      font-family: var(--font-en);
+      font-weight: 800; font-size: 1.04rem; letter-spacing: 0.04em;
+      color: var(--text-strong);
+    }
+    .brand-sub {
+      font-family: var(--font-en);
+      font-size: 0.69rem; color: var(--muted); display: block; margin-top: -4px;
+    }
+
+    .topbar-center { display: flex; align-items: center; gap: 12px; }
+    .module-pill {
+      font-family: var(--font-en); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em;
+      padding: 6px 13px; border-radius: 99px;
+      background: var(--elevated); border: 1px solid var(--border-strong); color: var(--secondary);
+    }
+    .top-progress-wrap {
+      width: 150px; height: 8px;
+      background: var(--elevated); border-radius: 99px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .top-progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 99px; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-pct { font-family: var(--font-en); font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: var(--radius-sm);
+      font-size: 0.82rem; font-weight: 600;
+      background: var(--elevated); border: 1px solid var(--border);
+      color: var(--text);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .pill-btn:hover { background: var(--elevated-hover); border-color: var(--secondary); transform: translateY(-1px); }
+    .pill-btn.active { background: var(--tag-cyan-bg); border-color: var(--secondary); color: var(--tag-cyan-fg); }
+
+    /* =========================================
+       5. LEFT SIDEBAR
+       ========================================= */
+    .sidebar {
+      width: 320px; min-width: 210px; max-width: 500px; flex-shrink: 0;
+      background: var(--surface); display: flex; flex-direction: column; overflow: hidden;
+      transition: width 0.25s ease, opacity 0.2s ease;
+    }
+    body.is-resizing .sidebar, body.is-resizing .right-panel { transition: none !important; }
+    .app-shell.hide-sidebar .sidebar { width: 0 !important; min-width: 0 !important; opacity: 0; pointer-events: none; }
+    .app-shell.hide-sidebar #leftResizer { display: none; }
+
+    .sidebar-header {
+      padding: 13px 16px 11px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .sidebar-title {
+      font-family: var(--font-en); font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted);
+    }
+    .sidebar-tools { display: flex; align-items: center; gap: 8px; }
+    .mini-tool-btn {
+      font-family: var(--font-en); font-size: 0.7rem; padding: 3px 8px;
+      border-radius: 6px; background: var(--elevated); border: 1px solid var(--border); color: var(--muted);
+    }
+    .mini-tool-btn:hover { color: var(--secondary); border-color: var(--secondary); }
+    .reset-link { font-family: var(--font-en); font-size: 0.72rem; color: var(--muted); text-decoration: underline; }
+    .reset-link:hover { color: var(--danger); }
+
+    .nav-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      width: 100%; display: flex; align-items: center; gap: 11px;
+      padding: 10px 12px; border-radius: var(--radius-sm); text-align: left;
+      border: 1px solid transparent; transition: var(--transition); position: relative;
+    }
+    .nav-item:hover { background: var(--elevated); transform: translateX(2px); }
+    .nav-item.active {
+      background: linear-gradient(90deg, var(--tag-purple-bg), var(--tag-cyan-bg));
+      border-color: var(--primary);
+    }
+    .nav-item.active::before {
+      content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px;
+      border-radius: 99px; background: var(--primary);
+    }
+    .nav-num {
+      font-family: var(--font-en); font-size: 0.72rem; font-weight: 700;
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--elevated); color: var(--muted);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .nav-item.active .nav-num { background: var(--primary); color: #fff; }
+    .nav-item.completed .nav-num { background: var(--tag-green-bg); color: var(--tag-green-fg); border: 1px solid var(--success); }
+
+    .nav-label-wrap { flex: 1; min-width: 0; }
+    .nav-label { display: block; font-size: 0.87rem; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-sub { display: block; font-family: var(--font-en); font-size: 0.69rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-check { color: var(--success); opacity: 0; transform: scale(0.6); transition: var(--spring); flex-shrink: 0; }
+    .nav-item.completed .nav-check { opacity: 1; transform: scale(1); }
+
+    /* =========================================
+       6. MAIN PRESENTATION AREA
+       ========================================= */
+    .main-area {
+      flex: 1; min-width: 0; overflow-y: auto;
+      padding: 28px 34px 48px;
+      background:
+        radial-gradient(circle at 85% 10%, var(--primary-glow), transparent 34%),
+        radial-gradient(circle at 12% 85%, var(--secondary-glow), transparent 36%),
+        var(--bg);
+      scroll-behavior: smooth;
+    }
+    .module-stage { max-width: 960px; margin: 0 auto; animation: stageIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-hero { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+    .tag {
+      font-family: var(--font-en); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      padding: 4px 10px; border-radius: 99px;
+      background: var(--tag-purple-bg); color: var(--tag-purple-fg); border: 1px solid var(--border-strong);
+    }
+    .tag.cyan { background: var(--tag-cyan-bg); color: var(--tag-cyan-fg); }
+    .tag.green { background: var(--tag-green-bg); color: var(--tag-green-fg); }
+    .tag.amber { background: var(--tag-amber-bg); color: var(--tag-amber-fg); }
+    .tag.danger { background: var(--tag-red-bg); color: var(--tag-red-fg); }
+
+    .module-title {
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      font-weight: 700; line-height: 1.25; margin-bottom: 8px;
+      color: var(--text-strong);
+    }
+    .module-lead { font-size: 1.03rem; color: var(--muted); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 22px; margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      transition: var(--transition);
+    }
+    .card-title {
+      font-size: 1.14rem; font-weight: 700; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px; color: var(--text-strong);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+
+    .mini-card {
+      background: var(--elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 16px; transition: var(--transition);
+    }
+    .mini-card:hover { border-color: var(--secondary); transform: translateY(-2px); }
+    .mini-card h4 { font-size: 0.98rem; margin-bottom: 6px; color: var(--text-strong); }
+    .mini-card p { font-size: 0.88rem; color: var(--text-soft); }
+
+    .callout {
+      background: var(--tag-purple-bg);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 20px;
+      color: var(--text);
+    }
+    .callout.cyan { background: var(--tag-cyan-bg); border-left-color: var(--secondary); }
+    .callout.amber { background: var(--tag-amber-bg); border-left-color: var(--warning); }
+    .callout.green { background: var(--tag-green-bg); border-left-color: var(--success); }
+    .callout-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; color: var(--text-strong); }
+
+    .inner-box {
+      background: var(--panel-inner);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { background: var(--elevated); text-align: left; padding: 12px 14px; font-weight: 700; color: var(--text-strong); border-bottom: 1px solid var(--border-strong); }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--text-soft); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .clean-list li { position: relative; padding-left: 22px; color: var(--text-soft); font-size: 0.94rem; }
+    .clean-list li::before { content: "✦"; position: absolute; left: 0; top: 0; color: var(--secondary); font-size: 0.85rem; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem;
+      background: var(--elevated); border: 1px solid var(--border-strong); color: var(--text);
+      transition: var(--transition);
+    }
+    .btn:hover { background: var(--elevated-hover); transform: translateY(-1px); border-color: var(--primary); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-color: transparent; color: #fff; box-shadow: 0 6px 20px var(--primary-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--secondary), #0284C7);
+      border-color: transparent; color: #fff; box-shadow: 0 6px 18px var(--secondary-glow);
+    }
+    .btn-success { background: var(--tag-green-bg); border-color: var(--success); color: var(--tag-green-fg); }
+    .btn.selected { background: var(--primary); border-color: transparent; color: #fff; box-shadow: 0 0 18px var(--primary-glow); }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+
+    /* =========================================
+       7. RIGHT STUDENT GUIDE PANEL
+       ========================================= */
+    .right-panel {
+      width: 300px; min-width: 220px; max-width: 440px; flex-shrink: 0;
+      background: var(--surface); padding: 18px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: width 0.25s ease, opacity 0.2s ease;
+    }
+    .app-shell.hide-right .right-panel { width: 0 !important; min-width: 0 !important; padding: 0; opacity: 0; pointer-events: none; overflow: hidden; }
+    .app-shell.hide-right #rightResizer { display: none; }
+
+    .panel-box { background: var(--elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
+    .panel-heading {
+      font-family: var(--font-en); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);
+      margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .panel-text { font-size: 0.87rem; color: var(--text-soft); line-height: 1.55; }
+    .quick-timer-display { font-family: var(--font-en); font-size: 2rem; font-weight: 800; text-align: center; color: var(--text-strong); margin: 6px 0 10px; }
+
+    /* =========================================
+       8. FOOTER BAR
+       ========================================= */
+    .footerbar {
+      height: 64px; flex-shrink: 0;
+      background: var(--topbar-bg); border-top: 1px solid var(--border);
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between; z-index: 20;
+    }
+    .kbd-hint { font-family: var(--font-en); font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+    kbd { background: var(--elevated); border: 1px solid var(--border-strong); border-radius: 5px; padding: 2px 7px; font-family: var(--font-en); font-size: 0.72rem; color: var(--text); }
+
+    /* =========================================
+       9. INTERACTIVE LABS & WIDGETS
+       ========================================= */
+    .lab-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); padding: 24px; margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+    .lab-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .lab-header h3 { color: var(--text-strong); }
+
+    .avatar-switch {
+      display: inline-flex; background: var(--panel-inner); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--border-strong); gap: 4px;
+    }
+    .switch-opt {
+      padding: 7px 14px; border-radius: 9px; font-size: 0.86rem; font-weight: 600;
+      color: var(--muted); transition: var(--transition); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .switch-opt.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; }
+
+    .expression-stage { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: center; }
+    .camera-frame {
+      position: relative; background: var(--cam-bg);
+      border: 2px solid var(--border-strong); border-radius: var(--radius-md); padding: 16px;
+      aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .rec-badge {
+      position: absolute; top: 12px; left: 12px; font-family: var(--font-en); font-size: 0.68rem; font-weight: 700;
+      display: flex; align-items: center; gap: 6px; background: rgba(11, 15, 25, 0.78);
+      padding: 4px 9px; border-radius: 99px; border: 1px solid rgba(239, 68, 68, 0.45); color: #FCA5A5;
+    }
+    .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--danger); animation: pulseRec 1.2s infinite; }
+    @keyframes pulseRec { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .cam-label {
+      position: absolute; bottom: 10px; right: 12px; font-family: var(--font-en); font-size: 0.68rem;
+      color: #CBD5E1; background: rgba(11, 15, 25, 0.75); padding: 3px 8px; border-radius: 6px;
+    }
+    .cam-corner { position: absolute; width: 14px; height: 14px; border-color: rgba(6, 182, 212, 0.65); border-style: solid; pointer-events: none; }
+    .cam-corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; }
+    .cam-corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; }
+    .cam-corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; }
+    .cam-corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; }
+
+    #faceSvg * { transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .talking-head { animation: headBob 1.1s ease-in-out infinite; }
+    @keyframes headBob { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-2.5px) rotate(0.7deg); } }
+    .nervous-shake { animation: nervousJitter 0.24s infinite; }
+    @keyframes nervousJitter { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-1.2px, 0.8px); } 75% { transform: translate(1.2px, -0.8px); } }
+
+    /* Teleprompter */
+    .teleprompter-box {
+      background: #090D16;
+      border: 2px solid var(--secondary);
+      border-radius: var(--radius-md);
+      height: 170px;
+      overflow: hidden;
+      position: relative;
+      padding: 16px 24px;
+    }
+    .teleprompter-guide {
+      position: absolute; left: 0; right: 0; top: 50%; height: 42px; transform: translateY(-50%);
+      border-top: 1px dashed rgba(6, 182, 212, 0.45);
+      border-bottom: 1px dashed rgba(6, 182, 212, 0.45);
+      background: rgba(6, 182, 212, 0.06);
+      pointer-events: none;
+    }
+    .teleprompter-track {
+      color: #F8FAFC;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.9;
+      text-align: center;
+      padding-top: 56px;
+      padding-bottom: 90px;
+      transition: transform 0.1s linear;
+    }
+
+    /* Breathing Circle */
+    .breathing-wrap { display: flex; flex-direction: column; align-items: center; padding: 20px 10px; text-align: center; }
+    .breath-circle-outer {
+      width: 190px; height: 190px; border-radius: 50%;
+      background: var(--tag-cyan-bg); border: 2px dashed var(--secondary);
+      display: flex; align-items: center; justify-content: center; margin: 14px 0 18px;
+    }
+    .breath-circle {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 32px var(--secondary-glow);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; transition: transform 1s ease-in-out;
+    }
+
+    .wave-bars { display: flex; align-items: center; gap: 5px; height: 36px; margin: 12px 0; }
+    .wave-bar { width: 5px; height: 10px; border-radius: 99px; background: var(--secondary); }
+    .wave-bars.playing .wave-bar { animation: waveBounce 0.7s infinite ease-in-out; }
+    .wave-bars.playing .wave-bar:nth-child(2n) { animation-delay: 0.15s; background: var(--primary); }
+    .wave-bars.playing .wave-bar:nth-child(3n) { animation-delay: 0.3s; }
+    @keyframes waveBounce { 0%, 100% { height: 8px; } 50% { height: 32px; } }
+
+    .flip-card {
+      background: var(--elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 18px; cursor: pointer; transition: var(--transition);
+    }
+    .flip-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .flip-card.revealed { background: var(--tag-green-bg); border-color: var(--success); }
+    .flip-card h4 { color: var(--text-strong); }
+
+    .story-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .story-step-btn {
+      flex: 1; min-width: 110px; padding: 12px 10px; border-radius: var(--radius-sm);
+      background: var(--elevated); border: 1px solid var(--border);
+      text-align: center; font-family: var(--font-en); font-weight: 700; font-size: 0.82rem;
+      color: var(--text); transition: var(--transition);
+    }
+    .story-step-btn.active { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; }
+
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 13px 16px; border-radius: var(--radius-sm);
+      background: var(--elevated); border: 1px solid var(--border); margin-bottom: 10px;
+      color: var(--text); transition: var(--transition); display: flex; align-items: center; gap: 12px;
+    }
+    .quiz-opt:hover { border-color: var(--secondary); background: var(--elevated-hover); }
+    .quiz-opt.correct { background: var(--tag-green-bg); border-color: var(--success); color: var(--text-strong); }
+    .quiz-opt.wrong { background: var(--tag-red-bg); border-color: var(--danger); color: var(--text-strong); }
+
+    .score-row { display: grid; grid-template-columns: 190px 1fr 48px; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+      background: var(--elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); margin-bottom: 10px; cursor: pointer; transition: var(--transition);
+    }
+    .check-item.checked { border-color: var(--success); background: var(--tag-green-bg); }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed; bottom: 80px; right: 24px;
+      background: var(--surface); color: var(--text-strong);
+      border: 1px solid var(--secondary); border-left: 4px solid var(--secondary);
+      padding: 12px 18px; border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      opacity: 0; transform: translateY(14px); pointer-events: none;
+      transition: 0.3s ease; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* =========================================
+       10. RESPONSIVE & ACCESSIBILITY
+       ========================================= */
+    @media (max-width: 1180px) { .right-panel, #rightResizer { display: none; } }
+    @media (max-width: 860px) {
+      #leftResizer { display: none; }
+      .sidebar {
+        position: fixed; top: 64px; bottom: 64px; left: 0; width: 280px !important; z-index: 40;
+        transform: translateX(-100%); box-shadow: 8px 0 30px rgba(0,0,0,0.3);
+      }
+      .app-shell.mobile-sidebar-open .sidebar { transform: translateX(0); opacity: 1; pointer-events: auto; }
+      .main-area { padding: 20px 16px 40px; }
+      .expression-stage { grid-template-columns: 1fr; }
+      .camera-frame { max-width: 280px; margin: 0 auto; width: 100%; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .topbar-center, .kbd-hint { display: none; }
+      .score-row { grid-template-columns: 1fr 48px; }
+      .score-row label { grid-column: 1 / -1; }
+      .pill-btn span.hide-sm { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand-wrap">
+        <button class="icon-btn" id="toggleSidebarBtn" title="Toggle Sidebar" aria-label="Toggle Sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand-logo">
+          <div class="logo-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+          <div>
+            <span class="brand-title">PRESENTER PRO</span>
+            <span class="brand-sub">Master Your Voice. Own the Camera.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <span class="module-pill" id="moduleCounterPill">MODULE 01 / 12</span>
+        <div class="top-progress-wrap" title="Learning Progress">
+          <div class="top-progress-fill" id="topProgressFill"></div>
+        </div>
+        <span class="progress-pct" id="progressPctText">0%</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="pill-btn" id="themeSwitchBtn" title="Switch Theme (Dark / Light / Emerald / Cinema)">
+          <span>🎨</span>
+          <span id="themeNameLabel" class="en hide-sm">Dark</span>
+        </button>
+        <button class="pill-btn" id="projectorModeBtn" title="Larger text for classroom screen">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span class="hide-sm">Projector</span>
+        </button>
+        <button class="pill-btn active" id="toggleRightBtn" title="Toggle Study Guide Panel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="hide-sm">Guide</span>
+        </button>
+        <button class="pill-btn" id="shareLinkBtn" title="Copy Presentation Link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="hide-sm">Share</span>
+        </button>
+        <button class="icon-btn" id="fullscreenBtn" title="Fullscreen (F)" aria-label="Fullscreen">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- WORKSPACE ROW -->
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Course Modules</span>
+          <div class="sidebar-tools">
+            <button class="mini-tool-btn" id="fitSidebarBtn" title="Auto-fit full names">Fit ↔</button>
+            <button class="reset-link" id="resetProgressBtn">Reset</button>
+          </div>
+        </div>
+        <nav class="nav-list" id="navList" aria-label="Modules Navigation"></nav>
+      </aside>
+
+      <div class="col-resizer" id="leftResizer" title="টেনে ছোট-বড় করুন (Double click to reset)"></div>
+
+      <main class="main-area" id="mainArea" tabindex="-1">
+        <div class="module-stage" id="moduleStage"></div>
+      </main>
+
+      <div class="col-resizer" id="rightResizer" title="টেনে ছোট-বড় করুন (Double click to reset)"></div>
+
+      <aside class="right-panel" id="rightPanel">
+        <div class="panel-box">
+          <div class="panel-heading">
+            <span>Today's Focus (মূল লক্ষ্য)</span>
+            <span class="en" id="teachingStepTag">MODULE 01</span>
+          </div>
+          <p class="panel-text" id="studentFocusText"></p>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-heading">
+            <span>Practice Action (আপনার কাজ)</span>
+          </div>
+          <p class="panel-text" id="studentActionText"></p>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-heading">
+            <span>Practice Timer</span>
+            <span class="en">60s / 180s</span>
+          </div>
+          <div class="quick-timer-display" id="quickTimerDisplay">01:00</div>
+          <div class="btn-group" style="justify-content:center; margin-bottom:0;">
+            <button class="btn" style="padding:6px 10px; font-size:0.78rem;" onclick="quickTimerSet(60)">1m</button>
+            <button class="btn" style="padding:6px 10px; font-size:0.78rem;" onclick="quickTimerSet(180)">3m</button>
+            <button class="btn btn-primary" style="padding:6px 12px; font-size:0.78rem;" id="quickTimerToggleBtn" onclick="quickTimerToggle()">Start</button>
+            <button class="btn" style="padding:6px 10px; font-size:0.78rem;" onclick="quickTimerReset()">Reset</button>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-heading">
+            <span>Key Takeaways</span>
+          </div>
+          <ul class="clean-list" id="takeawayList" style="font-size:0.84rem;"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- FOOTER BAR -->
+    <footer class="footerbar">
+      <button class="btn" id="prevBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Previous</span>
+      </button>
+
+      <div class="kbd-hint">
+        <span><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+        <span><kbd>F</kbd> Fullscreen</span>
+        <span><kbd>T</kbd> Theme</span>
+        <span>↔ Drag borders to resize</span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn" id="completeBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="completeBtnLabel">Mark Completed</span>
+        </button>
+        <button class="btn btn-primary" id="nextBtn">
+          <span>Next</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    /* =====================================================================
+       PRESENTER PRO — STATE & THEME CONFIG
+       ===================================================================== */
+    const STORAGE_KEY = 'presenter_pro_student_progress_v2';
+    const WIDTH_KEY = 'presenter_pro_layout_widths_v2';
+    const THEME_KEY = 'presenter_pro_theme_v2';
+
+    const THEMES = [
+      { id: 'dark', label: 'Dark' },
+      { id: 'light', label: 'Light' },
+      { id: 'emerald', label: 'Emerald' },
+      { id: 'cinema', label: 'Cinema' }
+    ];
+
+    let state = {
+      currentIndex: 0,
+      completed: JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'),
+      theme: localStorage.getItem(THEME_KEY) || 'dark',
+      avatarType: 'human',
+      currentExpression: 'confident',
+      isTalking: false,
+      currentVoiceTone: 'normal',
+      currentEyeTarget: 'lens',
+      currentBodyPose: 'good',
+      currentStoryStep: 0,
+      currentMistakeIdx: 0,
+      cameraChallengeDone: [],
+      scores: { intro: 4, voice: 4, eye: 4, body: 4, face: 4, story: 4, conclusion: 4 }
+    };
+
+    /* =====================================================================
+       12 MODULES WITH PRACTICAL STUDENT ADVICE
+       ===================================================================== */
+    const MODULES = [
+      {
+        id: 'dashboard',
+        num: '01',
+        title: 'স্বাগতম ও কোর্স ওভারভিউ',
+        enTitle: 'Dashboard & Introduction',
+        badge: 'Complete Presenter System',
+        lead: 'Don\'t Just Speak. Communicate, Connect & Influence. — ভিডিও এডিটর ও কন্টেন্ট ক্রিয়েটরদের জন্য প্রেজেন্টেশন দক্ষতা উন্নয়নের পূর্ণাঙ্গ গাইড।',
+        focus: 'আজকের সেশনটি শুধু কথা বলার নিয়ম নয়, বরং ক্যামেরা, মাইক্রোফোন, বডি ল্যাঙ্গুয়েজ ও দর্শকের মনস্তত্ত্ব একসাথে আয়ত্ত করার একটি কমপ্লিট সিস্টেম।',
+        action: 'ভেবে বের করুন—ক্যামেরার সামনে বা মানুষের সামনে কথা বলতে গিয়ে আপনার সবচেয়ে বড় জড়তা কোন জায়গায় হয়? তারপর নিচের কুইক ল্যাবে ক্লিক করে ঘুরে দেখুন।',
+        takeaways: [
+          'Presentation = Content + Delivery + Connection + Confidence',
+          'Editing ভিডিও সুন্দর করে, কিন্তু Presentation Skill-এর বিকল্প নয়।',
+          'শেখার ৪টি ধাপ: Understand → Observe → Practice → Evaluate'
+        ],
+        render: () => `
+          <div class="callout">
+            <div class="callout-title">মূল দর্শন (Core Philosophy)</div>
+            <p style="font-size:1.1rem; font-weight:700; color:var(--text-strong);">“Don't Just Speak. Communicate, Connect & Influence.”</p>
+            <p style="color:var(--text-soft); margin-top:6px;">একজন দক্ষ Presenter শুধু তথ্য দেন না; তিনি কণ্ঠস্বর, বডি ল্যাঙ্গুয়েজ ও গল্পের মাধ্যমে দর্শকের মনে স্থায়ী ছাপ ফেলেন।</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">প্রেজেন্টেশনের মূল সমীকরণ (The Winning Formula)</div>
+            <div class="grid-4" style="margin-bottom:0;">
+              <div class="mini-card">
+                <span class="tag">01. Content</span>
+                <h4 style="margin-top:8px;">আপনি কী বলছেন?</h4>
+                <p>তথ্য, ধারণা এবং স্পষ্ট বার্তা।</p>
+              </div>
+              <div class="mini-card">
+                <span class="tag cyan">02. Delivery</span>
+                <h4 style="margin-top:8px;">কীভাবে বলছেন?</h4>
+                <p>কণ্ঠস্বর, গতি, বিরতি এবং ভঙ্গি।</p>
+              </div>
+              <div class="mini-card">
+                <span class="tag green">03. Connection</span>
+                <h4 style="margin-top:8px;">সংযোগ তৈরি</h4>
+                <p>আই-কন্ট্যাক্ট, হাসি এবং গল্প বলা।</p>
+              </div>
+              <div class="mini-card">
+                <span class="tag amber">04. Confidence</span>
+                <h4 style="margin-top:8px;">আত্মবিশ্বাস</h4>
+                <p>মানসিক প্রস্তুতি এবং ক্যামেরা স্বাচ্ছন্দ্য।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">দক্ষ হওয়ার ৪টি ধাপ (Learning Flow)</div>
+            <div class="grid-4" style="margin-bottom:0;">
+              <div class="mini-card"><h4>01. UNDERSTAND</h4><p>প্রতিটি দক্ষতার মূল তত্ত্ব ও কারণ বোঝা।</p></div>
+              <div class="mini-card"><h4>02. OBSERVE</h4><p>Human ও Cat সিমুলেটর দিয়ে ভিজ্যুয়াল পার্থক্য দেখা।</p></div>
+              <div class="mini-card"><h4>03. PRACTICE</h4><p>৬০ সেকেন্ডের অনুশীলন ও ব্রিদিং ড্রিল করা।</p></div>
+              <div class="mini-card"><h4>04. EVALUATE</h4><p>নিজের ভিডিও রিভিউ করে উন্নতি যাচাই করা।</p></div>
+            </div>
+          </div>
+
+          <div class="callout green">
+            <div class="callout-title">💡 শিক্ষার্থীদের জন্য ৩টি গোল্ডেন পরামর্শ</div>
+            <ul class="clean-list" style="margin-top:6px;">
+              <li><strong>লজ্জা নয়, প্র্যাকটিস:</strong> প্রথম ৫টি ভিডিও কারো সাথে শেয়ার না করে শুধু নিজের শেখার জন্য রেকর্ড করুন।</li>
+              <li><strong>এক সাথে সব নয়:</strong> প্রথম সপ্তাহে শুধু Eye Contact, পরের সপ্তাহে Voice—এভাবে একটি করে দক্ষতা উন্নত করুন।</li>
+              <li><strong>এডিটরদের সুবিধা:</strong> আপনি নিজেই এডিটর! তাই ক্যামেরায় ভুল হলে ভয় পাবেন না—২ সেকেন্ড থেমে আবার বলুন।</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">ইন্টারেক্টিভ ল্যাবে সরাসরি যান (Quick Launch)</div>
+            <div class="btn-group" style="margin-bottom:0;">
+              <button class="btn btn-primary" onclick="goToModule(5)">🎭 Human & Cat Expression Lab</button>
+              <button class="btn btn-secondary" onclick="goToModule(3)">🎙️ Voice & Breathing Studio</button>
+              <button class="btn" onclick="goToModule(4)">🧍 Body Language Simulator</button>
+              <button class="btn" onclick="goToModule(6)">📷 Eye Contact Lab</button>
+              <button class="btn" onclick="goToModule(7)">📜 Teleprompter Lab</button>
+              <button class="btn" onclick="goToModule(10)">⏱️ 60s Speaking Challenge</button>
+            </div>
+          </div>
+        `
+      },
+
+      {
+        id: 'understanding',
+        num: '02',
+        title: 'Module 01: প্রেজেন্টেশন আসলে কী?',
+        enTitle: 'Understanding Presentation',
+        badge: 'Foundation',
+        lead: 'একটি কার্যকর প্রেজেন্টেশনের ৫টি উদ্দেশ্য এবং On-Camera ও Live Stage প্রেজেন্টেশনের মৌলিক পার্থক্য।',
+        focus: 'ক্যামেরার সামনে কথা বলা মানে কোনো যন্ত্রের সাথে নয়, বরং লেন্সের ওপাশে থাকা একজন মানুষের সাথে কথা বলা।',
+        action: 'একই বাক্য (যেমন: "আজ আমরা ভিডিও এডিটিং শিখব") প্রথমে ক্যামেরার উদ্দেশ্যে শান্তভাবে এবং পরে বড় মঞ্চের দর্শকদের উদ্দেশ্যে জোরালোভাবে বলুন।',
+        takeaways: [
+          'প্রেজেন্টেশনের ৫টি উদ্দেশ্য: Inform, Educate, Persuade, Inspire, Entertain',
+          'ক্যামেরায় এনার্জি নিয়ন্ত্রিত ও ক্লোজ-আপ এক্সপ্রেশন বেশি জরুরি।',
+          'মঞ্চে পুরো শরীর ও রুম জুড়ে এনার্জি ছড়িয়ে দিতে হয়।'
+        ],
+        render: () => `
+          <div class="card">
+            <div class="card-title">প্রেজেন্টেশন আসলে কী?</div>
+            <p style="color:var(--text-soft); margin-bottom:16px;">
+              Presentation হচ্ছে এমন একটি <strong>Communication Process</strong>, যেখানে একজন ব্যক্তি নির্দিষ্ট কোনো বিষয় সম্পর্কে তথ্য, ধারণা, অভিজ্ঞতা বা গল্প অন্যদের কাছে এমনভাবে উপস্থাপন করেন, যাতে তারা বিষয়টি বুঝতে পারেন, আগ্রহী হন এবং প্রয়োজন অনুযায়ী সিদ্ধান্ত নিতে পারেন।
+            </p>
+            <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom:0;">
+              <div class="mini-card"><h4>1. Inform</h4><p>কোনো বিষয় সম্পর্কে তথ্য জানানো।</p></div>
+              <div class="mini-card"><h4>2. Educate</h4><p>কাউকে নতুন কোনো দক্ষতা শেখানো।</p></div>
+              <div class="mini-card"><h4>3. Persuade</h4><p>ক্লায়েন্ট বা দর্শককে রাজি করানো।</p></div>
+              <div class="mini-card"><h4>4. Inspire</h4><p>কথা দিয়ে মানুষকে অনুপ্রাণিত করা।</p></div>
+              <div class="mini-card"><h4>5. Entertain</h4><p>আনন্দদায়কভাবে বিষয় উপস্থাপন।</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">On-Camera বনাম Live Stage Presentation</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>বিষয়</th><th>On-Camera Presentation</th><th>Live Stage Presentation</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Audience</strong></td><td>Camera-এর অপর পাশে থাকা দর্শক</td><td>সামনে উপস্থিত মানুষ</td></tr>
+                  <tr><td><strong>Eye Contact</strong></td><td>সরাসরি Camera Lens</td><td>উপস্থিত Audience</td></tr>
+                  <tr><td><strong>Body Language</strong></td><td>Frame-এর মধ্যে সীমাবদ্ধ</td><td>পুরো শরীর ব্যবহার করা যায়</td></tr>
+                  <tr><td><strong>Voice</strong></td><td>Microphone নির্ভর</td><td>Room acoustics ও microphone নির্ভর</td></tr>
+                  <tr><td><strong>Facial Expression</strong></td><td>Close-up-এ অত্যন্ত গুরুত্বপূর্ণ</td><td>দূর থেকেও বোঝা যায় এমন হতে হবে</td></tr>
+                  <tr><td><strong>Mistakes</strong></td><td>Retake / Edit করা যায়</td><td>তাৎক্ষণিকভাবে সামলাতে হয়</td></tr>
+                  <tr><td><strong>Energy</strong></td><td>Camera অনুযায়ী নিয়ন্ত্রিত</td><td>পুরো Audience-এর কাছে পৌঁছাতে হয়</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout cyan" style="margin-bottom:0;">
+              <div class="callout-title">বিশেষ শিক্ষা (Golden Rule)</div>
+              <p>Camera-এর সামনে এমনভাবে কথা বলুন যেন আপনি <strong>একজন মানুষের</strong> সঙ্গে কথা বলছেন। আর Stage-এ এমনভাবে বলুন যেন পুরো Audience আপনার সঙ্গে যুক্ত রয়েছে।</p>
+            </div>
+          </div>
+        `
+      },
+
+      {
+        id: 'mental',
+        num: '03',
+        title: 'Module 02: মানসিক প্রস্তুতি ও সাইকোলজি',
+        enTitle: 'Mental Preparation & Psychology',
+        badge: 'Mindset Shift',
+        lead: 'ভালো কথা বলার সবচেয়ে বড় বাধা Speaking Skill নয়, বরং Evaluation Anxiety। কীভাবে মনকে শান্ত ও আত্মবিশ্বাসী করবেন?',
+        focus: 'যখন আপনি "আমি কেমন বলছি" চিন্তা বাদ দিয়ে "দর্শক কী শিখছে" সেদিকে মন দেবেন, তখন নার্ভাসনেস অর্ধেক কমে যাবে।',
+        action: 'নিচের Flip Card-গুলোতে ক্লিক করে পুরনো ভয় বদলে নতুন মানসিকতা অনুশীলন করুন এবং ১ মিনিট সোজা হয়ে Power Pose দিন।',
+        takeaways: [
+          'Focus নিজের থেকে সরিয়ে Audience-এর উপকারিতার দিকে নিন।',
+          'সম্পূর্ণ মুখস্থ নয়, Key Points মনে রাখুন।',
+          'Power Pose ও Visualization মনকে স্থির হতে সাহায্য করে।'
+        ],
+        render: () => `
+          <div class="card">
+            <div class="card-title">কেন ভয় কাজ করে? (Performance Anxiety)</div>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div class="mini-card">
+                <h4>সাধারণ মনের ভয়</h4>
+                <ul class="clean-list" style="margin-top:8px;">
+                  <li>মানুষ কী ভাববে?</li>
+                  <li>ভুল হলে বা কথা আটকে গেলে কী হবে?</li>
+                  <li>সবাই যদি হাসাহাসি করে?</li>
+                  <li>আমার Voice বা চেহারা ভালো না হলে?</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <h4>বাস্তব সমাধান: পরিচিতিই আত্মবিশ্বাস</h4>
+                <ul class="clean-list" style="margin-top:8px;">
+                  <li>বিষয়টি আগে ভালোভাবে বুঝুন।</li>
+                  <li>নিজের সহজ ভাষায় ব্যাখ্যা করার চেষ্টা করুন।</li>
+                  <li>কঠিন অংশগুলো আলাদাভাবে অনুশীলন করুন।</li>
+                  <li>পুরো স্ক্রিপ্ট মুখস্থ না করে Key Points মনে রাখুন।</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">ইন্টারেক্টিভ Mindset Shift (কার্ডে ক্লিক করে সমাধান দেখুন)</div>
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="flip-card" onclick="toggleFlip(this, 'নতুন চিন্তা: &quot;আমার কথা থেকে Audience আজ নতুন কী শিখছে?&quot; — ফোকাস নিজের থেকে শ্রোতার উপকারের দিকে নিলে নার্ভাসনেস অর্ধেক কমে যায়।')">
+                <span class="tag amber">Click to Shift Mindset</span>
+                <h4 style="margin-top:10px;">পুরনো ভয়: “আমি কেমন কথা বলছি? সবাই কী ভাববে?”</h4>
+                <p class="flip-answer" style="margin-top:8px; color:var(--muted);">সমাধান দেখতে এখানে ক্লিক করুন...</p>
+              </div>
+              <div class="flip-card" onclick="toggleFlip(this, 'নতুন চিন্তা: &quot;ভুল হলে আমি ২ সেকেন্ড থেমে আবার শুরু করব—আমিই তো এডিটর!&quot; — পারফেক্ট হওয়ার চাপ ছাড়লে কথা সাবলীল হয়।')">
+                <span class="tag amber">Click to Shift Mindset</span>
+                <h4 style="margin-top:10px;">পুরনো ভয়: “ক্যামেরায় একদম পারফেক্ট হতে হবে, ভুল করা যাবে না!”</h4>
+                <p class="flip-answer" style="margin-top:8px; color:var(--muted);">সমাধান দেখতে এখানে ক্লিক করুন...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="callout">
+              <div class="callout-title">Secret Tip: Power Pose (১–২ মিনিট)</div>
+              <p>প্রেজেন্টেশনের আগে সোজা হয়ে দাঁড়ান, কাঁধ স্বাভাবিকভাবে পেছনে রাখুন, মাথা সোজা ও দুই পা স্থির রেখে শ্বাস নিন। এটি শরীরকে স্থিতিশীল রাখতে সাহায্য করে।</p>
+            </div>
+            <div class="callout cyan">
+              <div class="callout-title">Secret Tip: Visualization Technique</div>
+              <p>চোখ বন্ধ করে কল্পনা করুন—আপনি আত্মবিশ্বাসের সাথে কথা বলছেন, গুরুত্বপূর্ণ পয়েন্টে থামছেন এবং দর্শক মনোযোগ দিয়ে শুনছে।</p>
+            </div>
+          </div>
+        `
+      },
+
+      {
+        id: 'voice',
+        num: '04',
+        title: 'Module 03: শ্বাস-প্রশ্বাস ও Voice Modulation',
+        enTitle: 'Breathing & Voice Modulation',
+        badge: 'Interactive Studio',
+        lead: 'একজন Presenter-এর সবচেয়ে শক্তিশালী যন্ত্র হলো তাঁর কণ্ঠস্বর। একই বাক্য ৫ভাবে বলার কৌশল ও ৪-২-৬ ব্রিদিং ব্যায়াম।',
+        focus: 'একঘেয়ে সুরে কথা বললে দর্শক দ্রুত মনোযোগ হারান। কণ্ঠের Pitch, Pace ও Pause পরিবর্তন করে বক্তব্যকে জীবন্ত করুন।',
+        action: 'নিচের Voice Studio-তে প্রতিটি বাটনে ক্লিক করে গাইডলাইন পড়ুন, তারপর নিজে একই বাক্য ৫টি আলাদা আবেগে বলার চেষ্টা করুন এবং ৪-২-৬ ব্রিদিং অনুশীলন করুন।',
+        takeaways: [
+          'Pitch, Tone, Volume, Pace ও Pause—এই ৫টি Voice-এর প্রাণ।',
+          'ব্রিদিং হলো ৪-২-৬ নিয়মে (৪সে. শ্বাস, ২সে. ধরে রাখা, ৬সে. ছাড়া)।',
+          'Tongue Twister-এ গতির আগে স্পষ্টতা (Clarity) বেশি জরুরি।'
+        ],
+        render: () => `
+          <div class="lab-box">
+            <div class="lab-header">
+              <div>
+                <span class="tag cyan">Feature 03 • Interactive Lab</span>
+                <h3 style="margin-top:6px;">Voice Modulation Studio</h3>
+              </div>
+              <button class="btn btn-secondary" onclick="speakDemoSentence()">🔊 ডেমো ভয়েস শুনুন</button>
+            </div>
+
+            <div class="inner-box" style="margin-bottom:16px;">
+              <div style="font-size:0.78rem; color:var(--muted); margin-bottom:4px;">নমুনা বাক্য (একই বাক্য ৫ভাবে বলুন):</div>
+              <div style="font-size:1.25rem; font-weight:700; color:var(--text-strong);">“আজ আমি আপনাদের একটি গুরুত্বপূর্ণ বিষয় শেখাব।”</div>
+              <div class="wave-bars" id="voiceWaveBars">
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+              </div>
+            </div>
+
+            <div class="btn-group" id="voiceToneBtns">
+              <button class="btn selected" data-tone="normal" onclick="setVoiceTone('normal', this)">Normal</button>
+              <button class="btn" data-tone="excited" onclick="setVoiceTone('excited', this)">Excited</button>
+              <button class="btn" data-tone="serious" onclick="setVoiceTone('serious', this)">Serious</button>
+              <button class="btn" data-tone="curious" onclick="setVoiceTone('curious', this)">Curious</button>
+              <button class="btn" data-tone="inspirational" onclick="setVoiceTone('inspirational', this)">Inspirational</button>
+            </div>
+
+            <div class="callout cyan" id="voiceToneOutput" style="margin-bottom:0;">
+              <div class="callout-title">Normal Delivery (স্বাভাবিক ভঙ্গি)</div>
+              <p>স্বাভাবিক Pitch ও মাঝারি গতিতে বলুন। প্রতিটি শব্দ পরিষ্কার রাখুন।</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="lab-box" style="margin-bottom:0;">
+              <span class="tag green">Feature 06 • 4-2-6 Breathing</span>
+              <h3 style="margin-top:6px;">Animated Breathing Widget</h3>
+              <div class="breathing-wrap">
+                <div class="breath-circle-outer">
+                  <div class="breath-circle" id="breathCircle">
+                    <span id="breathPhaseText" style="font-size:1rem;">Ready</span>
+                    <span id="breathSecText" class="en" style="font-size:0.85rem; opacity:0.9;">4-2-6</span>
+                  </div>
+                </div>
+                <p id="breathHint" style="color:var(--muted); font-size:0.88rem; margin-bottom:14px;">৪ সেকেন্ড শ্বাস নিন → ২ সেকেন্ড রাখুন → ৬ সেকেন্ডে ছাড়ুন</p>
+                <div class="btn-group" style="justify-content:center; margin-bottom:0;">
+                  <button class="btn btn-primary" id="breathToggleBtn" onclick="toggleBreathing()">Start Breathing</button>
+                  <button class="btn" onclick="resetBreathing()">Reset</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title">Vocal Warm-up ও Tongue Twister</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ব্যায়াম</th><th>কী করবেন</th><th>সময়</th></tr></thead>
+                  <tbody>
+                    <tr><td>Humming</td><td>মুখ বন্ধ করে Mmmm শব্দ</td><td>৩০ সে.</td></tr>
+                    <tr><td>Lip Trill</td><td>ঠোঁট কাঁপিয়ে Brrrr শব্দ</td><td>৩০ সে.</td></tr>
+                    <tr><td>Pitch Variation</td><td>উঁচু ও নিচু স্বরে কথা বলা</td><td>১ মি.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout" style="margin-bottom:0;">
+                <div class="callout-title">Tongue Twister অনুশীলন (Clarity First)</div>
+                <p style="font-size:0.9rem;">• কাঁচা পাকা আম।<br>• রাজার রাজত্বে রাজা রাজত্ব করে।<br>• <span class="en">Red Lorry, Yellow Lorry.</span><br>• <span class="en">She sells seashells by the seashore.</span></p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      {
+        id: 'body',
+        num: '05',
+        title: 'Module 04: বডি ল্যাঙ্গুয়েজ ও পসচার',
+        enTitle: 'Body Language & Posture',
+        badge: 'Interactive SVG',
+        lead: 'আপনার শরীর যদি অস্থির থাকে, দর্শক আপনার কথায় বিশ্বাস পাবেন না। শিখুন সঠিক পসচার ও Hand Gestures।',
+        focus: 'মুখের কথার চেয়েও আপনার দাঁড়ানো বা বসার ভঙ্গি ও হাতের নড়াচড়া দর্শকের মনে প্রথম ইমপ্রেশন তৈরি করে।',
+        action: 'Body Language Simulator-এ ৫টি পজিশন পরীক্ষা করুন এবং নিজে "Open Gestures" ভঙ্গিতে ২টি বাক্য বলে দেখুন।',
+        takeaways: [
+          'Open Palm উন্মুক্ততা ও বিশ্বাসের প্রতীক।',
+          'পকেটে হাত, কলম নিয়ে খেলা বা বারবার মুখ স্পর্শ করা এড়িয়ে চলুন।',
+          'Secret Tip: Gesture Before the Word.'
+        ],
+        render: () => `
+          <div class="lab-box">
+            <div class="lab-header">
+              <div>
+                <span class="tag">Feature 05 • Interactive Simulator</span>
+                <h3 style="margin-top:6px;">Body Language & Posture Simulator</h3>
+              </div>
+            </div>
+
+            <div class="expression-stage">
+              <div class="camera-frame">
+                <svg id="bodySvg" viewBox="0 0 240 280" width="230" height="260" aria-label="Body Language Character">
+                  <ellipse cx="120" cy="260" rx="58" ry="10" fill="rgba(0,0,0,0.45)" />
+                  <path id="bodyLegs" d="M100 175 L94 252 M140 175 L146 252" stroke="#64748B" stroke-width="14" stroke-linecap="round" />
+                  <path id="bodyTorso" d="M84 96 Q120 88 156 96 L146 182 Q120 186 94 182 Z" fill="#8B5CF6" />
+                  <path d="M104 94 L120 112 L136 94" fill="none" stroke="#E2E8F0" stroke-width="3" stroke-linejoin="round" />
+                  <g id="bodyHeadGroup">
+                    <circle cx="120" cy="60" r="26" fill="#FDBA74" />
+                    <path d="M95 54 Q120 26 145 54 Q142 36 120 34 Q98 36 95 54 Z" fill="#1E293B" />
+                    <circle cx="111" cy="60" r="2.8" fill="#0F172A" />
+                    <circle cx="129" cy="60" r="2.8" fill="#0F172A" />
+                    <path id="bodyMouth" d="M112 72 Q120 78 128 72" fill="none" stroke="#7C2D12" stroke-width="2.5" stroke-linecap="round" />
+                  </g>
+                  <path id="leftArm" d="M86 102 Q66 135 76 168" fill="none" stroke="#FDBA74" stroke-width="11" stroke-linecap="round" />
+                  <path id="rightArm" d="M154 102 Q174 135 164 168" fill="none" stroke="#FDBA74" stroke-width="11" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <div>
+                <div class="btn-group" id="bodyPoseBtns">
+                  <button class="btn selected" onclick="setBodyPose('good', this)">Good Posture</button>
+                  <button class="btn" onclick="setBodyPose('slouch', this)">Slouching</button>
+                  <button class="btn" onclick="setBodyPose('crossed', this)">Crossed Arms</button>
+                  <button class="btn" onclick="setBodyPose('open', this)">Open Gestures</button>
+                  <button class="btn" onclick="setBodyPose('pocket', this)">Hands in Pocket</button>
+                </div>
+                <div class="callout green" id="bodyPoseFeedback" style="margin-bottom:0;">
+                  <div class="callout-title">✅ Good Posture (আদর্শ অবস্থান)</div>
+                  <p>মাথা ও মেরুদণ্ড সোজা, কাঁধ রিল্যাক্সড এবং দুই পায়ের মধ্যে স্বাভাবিক দূরত্ব। এটি তাৎক্ষণিকভাবে আত্মবিশ্বাস ও পেশাদারিত্ব প্রকাশ করে।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title">✅ কী করবেন (DO)</div>
+              <ul class="clean-list">
+                <li>হাতের তালু খোলা রেখে (Open Palm) গুরুত্বপূর্ণ পয়েন্ট বোঝান।</li>
+                <li>বুক ও কাঁধের মাঝের অংশে (Strike Zone) হাত নড়াচড়া করুন।</li>
+                <li><strong>Gesture Before the Word:</strong> কথার ঠিক আগে হাতের ইশারা শুরু করুন।</li>
+              </ul>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title">❌ কী করবেন না (DON'T)</div>
+              <ul class="clean-list">
+                <li>বারবার পকেটে হাত রাখা বা কলম নিয়ে অস্থিরভাবে খেলা।</li>
+                <li>দুই হাত শক্ত করে বুকে আটকে রাখা (Defensive posture)।</li>
+                <li>কথা বলার সময় বারবার মুখ, নাক বা চুল স্পর্শ করা।</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      {
+        id: 'facial',
+        num: '06',
+        title: 'Module 05: মুখের অভিব্যক্তি (Human & Cat Lab)',
+        enTitle: 'Facial Expressions Simulator',
+        badge: 'Star Interactive Lab',
+        lead: 'ক্যামেরার সামনে মুখের অভিব্যক্তি দর্শকের সাথে আবেগের সেতু তৈরি করে। মানুষ অথবা বিড়াল—দুভাবেই এক্সপ্রেশন পরিবর্তন দেখে নিন!',
+        focus: 'ক্যামেরার ক্লোজ-আপে আপনার ভ্রু, চোখ ও ঠোঁটের সামান্য পরিবর্তনও স্পষ্ট ধরা পড়ে। তাই কথার আবেগের সাথে মুখের এক্সপ্রেশন মিল রাখা জরুরি।',
+        action: 'উপরের সুইচ দিয়ে "মানুষ" ও "বিড়াল" বদলে ৬টি এক্সপ্রেশন দেখুন। এরপর আয়না বা ক্যামেরার সামনে প্রতিটি এক্সপ্রেশন ৫ সেকেন্ড করে ধরে রাখুন।',
+        takeaways: [
+          'ক্যামেরায় Close-up-এর কারণে সামান্য এক্সপ্রেশনও স্পষ্ট দেখা যায়।',
+          'বক্তব্যের আবেগের সাথে মুখের অভিব্যক্তি মিল থাকতে হবে।',
+          'হাসি যেন কৃত্রিম না হয়ে স্বাভাবিক (Warm Smile) হয়।'
+        ],
+        render: () => `
+          <div class="lab-box">
+            <div class="lab-header">
+              <div>
+                <span class="tag">Feature 02 • Camera Expression Lab</span>
+                <h3 style="margin-top:6px;">SVG Facial Expression Simulator (মানুষ ↔ বিড়াল)</h3>
+              </div>
+
+              <div class="avatar-switch" role="group" aria-label="Character Switch">
+                <button class="switch-opt ${state.avatarType === 'human' ? 'active' : ''}" id="switchHumanBtn" onclick="setAvatarType('human')">
+                  <span>🧑 মানুষ (Human)</span>
+                </button>
+                <button class="switch-opt ${state.avatarType === 'cat' ? 'active' : ''}" id="switchCatBtn" onclick="setAvatarType('cat')">
+                  <span>🐱 বিড়াল (Cat)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="expression-stage">
+              <div class="camera-frame" id="faceCameraFrame">
+                <div class="cam-corner tl"></div><div class="cam-corner tr"></div>
+                <div class="cam-corner bl"></div><div class="cam-corner br"></div>
+                <div class="rec-badge"><span class="rec-dot"></span><span>CAM 01 • LIVE</span></div>
+                <div class="cam-label" id="camAvatarLabel">${state.avatarType === 'human' ? 'HUMAN PRESENTER' : 'CAT PRESENTER'}</div>
+
+                <svg id="faceSvg" viewBox="0 0 260 260" width="250" height="250" aria-label="Interactive Presenter Face"></svg>
+              </div>
+
+              <div>
+                <div class="btn-group" id="expressionBtns">
+                  <button class="btn ${state.currentExpression === 'confident' ? 'selected' : ''}" onclick="setExpression('confident')">Confident (আত্মবিশ্বাসী)</button>
+                  <button class="btn ${state.currentExpression === 'enthusiastic' ? 'selected' : ''}" onclick="setExpression('enthusiastic')">Enthusiastic (উচ্ছ্বসিত)</button>
+                  <button class="btn ${state.currentExpression === 'serious' ? 'selected' : ''}" onclick="setExpression('serious')">Serious (গম্ভীর)</button>
+                  <button class="btn ${state.currentExpression === 'warm' ? 'selected' : ''}" onclick="setExpression('warm')">Warm Smile (হাসিমুখ)</button>
+                  <button class="btn ${state.currentExpression === 'nervous' ? 'selected' : ''}" onclick="setExpression('nervous')">Nervous (উদ্বিগ্ন)</button>
+                  <button class="btn ${state.currentExpression === 'calm' ? 'selected' : ''}" onclick="setExpression('calm')">Calm (শান্ত)</button>
+                </div>
+
+                <div class="btn-group">
+                  <button class="btn btn-primary" onclick="animateNervousToCalm()">✨ Nervous → Calm রূপান্তর</button>
+                  <button class="btn btn-secondary ${state.isTalking ? 'selected' : ''}" id="talkToggleBtn" onclick="toggleTalkingMode()">
+                    ${state.isTalking ? '🔇 কথা বলা থামান' : '🗣️ ক্যামেরায় কথা বলার মোড'}
+                  </button>
+                </div>
+
+                <div class="callout cyan" id="expressionInfoBox" style="margin-bottom:0;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">ফেসিয়াল এক্সপ্রেশন প্র্যাকটিস চেকলিস্ট (নিজের ভিডিও দেখে যাচাই করুন)</div>
+            <div class="grid-4" style="margin-bottom:0;">
+              <div class="mini-card"><h4>চোখের স্বাভাবিকতা</h4><p>চোখ কি অতিরিক্ত বড় বা ভীত দেখাচ্ছে, নাকি স্বাভাবিক?</p></div>
+              <div class="mini-card"><h4>কপালের চাপ</h4><p>কথা বলার সময় কপালে অপ্রয়োজনীয় ভাঁজ পড়ছে কি না?</p></div>
+              <div class="mini-card"><h4>ন্যাচারাল হাসি</h4><p>শুরুতে ও শেষে হাসি কি আন্তরিক মনে হচ্ছে?</p></div>
+              <div class="mini-card"><h4>কথার সাথে মিল</h4><p>সিরিয়াস কথায় হাসি বা আনন্দের কথায় গম্ভীরতা আসছে না তো?</p></div>
+            </div>
+          </div>
+        `
+      },
+
+      {
+        id: 'eyecontact',
+        num: '07',
+        title: 'Module 06: আই-কন্ট্যাক্ট ও ক্যামেরা লেন্স ট্রিক',
+        enTitle: 'Eye Contact',
+        badge: 'Interactive Camera Lab',
+        lead: 'অধিকাংশ মানুষ ক্যামেরায় নিজের চেহারার দিকে তাকিয়ে কথা বলেন, ফলে দর্শকের সাথে আই-কন্ট্যাক্ট নষ্ট হয়। সঠিক লক্ষ্য চিনে নিন।',
+        focus: 'দর্শক আপনার চোখের দৃষ্টি থেকেই বুঝে নেন আপনি কতটা সৎ ও আত্মবিশ্বাসী। ক্যামেরায় নিজের মুখ নয়, লেন্সই আপনার দর্শক।',
+        action: 'Eye Contact Simulator-এ তিনটি টার্গেটে ক্লিক করে পার্থক্য দেখুন এবং ক্যামেরার পাশে "Talk to ONE person" নোট লাগিয়ে অনুশীলন করুন।',
+        takeaways: [
+          'সব সময় ফোনের স্ক্রিনে নয়, সরাসরি Camera Lens-এ তাকান।',
+          'Live Stage-এ দর্শকদের Left, Center, Right—৩ ভাগে ভাগ করে চোখ ঘোরান।',
+          'Sticky Note Tip: লেন্সের পাশে লিখুন "Talk to ONE person".'
+        ],
+        render: () => `
+          <div class="lab-box">
+            <div class="lab-header">
+              <div>
+                <span class="tag cyan">Feature 04 • Eye Contact Simulator</span>
+                <h3 style="margin-top:6px;">কোথায় তাকাবেন? টার্গেটে ক্লিক করুন</h3>
+              </div>
+            </div>
+
+            <div class="expression-stage">
+              <div class="camera-frame" style="aspect-ratio:auto; min-height:240px;">
+                <svg id="eyeSimSvg" viewBox="0 0 280 220" width="100%" height="215">
+                  <circle cx="54" cy="105" r="24" fill="#FDBA74" />
+                  <path d="M32 100 Q54 74 76 100" fill="#1E293B" />
+                  <path d="M26 175 Q54 132 82 175" fill="#8B5CF6" />
+                  <circle cx="64" cy="102" r="4.5" fill="#fff" />
+                  <circle id="simPupil" cx="66" cy="102" r="2.2" fill="#0F172A" />
+                  <line id="sightLine" x1="68" y1="102" x2="210" y2="75" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="5,5" />
+                  <rect x="200" y="60" width="54" height="40" rx="8" fill="#1C263A" stroke="#06B6D4" stroke-width="2" />
+                  <circle cx="195" cy="80" r="11" fill="#0F172A" stroke="#06B6D4" stroke-width="2.5" />
+                  <rect x="206" y="114" width="44" height="28" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.5" />
+                  <text x="228" y="132" text-anchor="middle" fill="#CBD5E1" font-size="8" font-family="Inter">SCREEN</text>
+                  <circle cx="228" cy="176" r="10" fill="rgba(239,68,68,0.2)" stroke="#EF4444" stroke-width="1.5" />
+                  <text x="228" y="198" text-anchor="middle" fill="#FCA5A5" font-size="8" font-family="Inter">NOTES / FLOOR</text>
+                </svg>
+              </div>
+
+              <div>
+                <div class="btn-group">
+                  <button class="btn selected" id="eyeBtn_lens" onclick="setEyeTarget('lens')">📷 Camera Lens</button>
+                  <button class="btn" id="eyeBtn_screen" onclick="setEyeTarget('screen')">📱 Preview Screen</button>
+                  <button class="btn" id="eyeBtn_off" onclick="setEyeTarget('off')">👀 Off-Camera / Notes</button>
+                </div>
+                <div class="callout green" id="eyeFeedbackBox" style="margin-bottom:0;">
+                  <div class="callout-title">✅ Best Practice: Camera Lens</div>
+                  <p>সরাসরি লেন্সে তাকালে দর্শক অনুভব করেন আপনি ঠিক তাঁর চোখের দিকে তাকিয়ে কথা বলছেন। এটিই সর্বোচ্চ বিশ্বাসযোগ্যতা তৈরি করে।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title">Live Stage Eye Contact</div>
+              <p style="color:var(--text-soft);">পুরো দর্শকদের তিনটি ভাগে ভাগ করুন: <strong>Left → Center → Right</strong>। একটি বাক্য একজন বা এক দিকের দর্শকের দিকে তাকিয়ে শেষ করে তারপর অন্য দিকে চোখ সরান।</p>
+            </div>
+            <div class="callout amber" style="margin-bottom:0;">
+              <div class="callout-title">Creative Sticky Note Exercise</div>
+              <p>ক্যামেরার লেন্সের ঠিক পাশে একটি ছোট কাগজে লিখে রাখুন: <strong>“Talk to ONE person.”</strong> — এটি আপনাকে যন্ত্রের বদলে একজন বন্ধুর সাথে কথা বলার অনুভূতি দেবে।</p>
+            </div>
+          </div>
+        `
+      },
+
+      {
+        id: 'camera',
+        num: '08',
+        title: 'Module 07: ক্যামেরা কনফিডেন্স ও Teleprompter',
+        enTitle: 'On-Camera Confidence & Teleprompter',
+        badge: 'Video Editor Special',
+        lead: 'দামি সেটআপ নয়—সঠিক অ্যাঙ্গেল, জানালার আলো ও পরিষ্কার অডিও-ই যথেষ্ট! সাথে থাকছে On-Camera Teleprompter প্র্যাকটিস টুল।',
+        focus: 'ক্যামেরার সাথে বন্ধুত্ব একদিনে হয় না; ছোট ছোট ধাপে এবং টেলিপ্রম্পটারের সাহায্যে চোখ না সরিয়ে কথা বলার অভ্যাস গড়ে তুলুন।',
+        action: 'নিচের Teleprompter-টি চালু করে ক্যামেরার লেন্স বরাবর চোখ রেখে স্ক্রিপ্টটি পড়ার অনুশীলন করুন এবং ৫-লেভেল চেকলিস্ট পূরণ করুন।',
+        takeaways: [
+          'বাজেট সেটআপ: জানালার ৪৫° পাশে দাঁড়ান, বইয়ের স্তূপে ফোন রাখুন, মাইক ১ বিঘত দূরে রাখুন।',
+          'Teleprompter ব্যবহার করলে লাইন ভোলার ভয় থাকে না ও আই-কন্ট্যাক্ট ঠিক থাকে।'
+        ],
+        render: () => `
+          <!-- TELEPROMPTER STUDIO -->
+          <div class="lab-box">
+            <div class="lab-header">
+              <div>
+                <span class="tag cyan">NEW • On-Camera Teleprompter Studio</span>
+                <h3 style="margin-top:6px;">চোখ ক্যামেরার লেন্স বরাবর রেখে পড়ার অনুশীলন</h3>
+              </div>
+              <div class="btn-group" style="margin-bottom:0;">
+                <button class="btn btn-primary" id="tpPlayBtn" onclick="toggleTeleprompter()">▶ Start Scroll</button>
+                <button class="btn" onclick="resetTeleprompter()">↺ Reset</button>
+              </div>
+            </div>
+
+            <div class="teleprompter-box">
+              <div class="teleprompter-guide"></div>
+              <div class="teleprompter-track" id="tpTrack">
+                আসসালামু আলাইকুম! আপনি কি জানেন—একটি দারুণ ভিডিও বানাতে শুধু সফটওয়্যার জানাই যথেষ্ট নয়?<br/><br/>
+                দর্শকের মনোযোগ ধরে রাখতে হলে আপনার কণ্ঠস্বর, চোখের দৃষ্টি এবং আত্মবিশ্বাস—সবকিছুর সমন্বয় দরকার।<br/><br/>
+                তাই আজ থেকেই প্রতিদিন মাত্র ১ মিনিট ক্যামেরার সামনে দাঁড়িয়ে কথা বলার অভ্যাস শুরু করুন!
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:14px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:0.86rem; color:var(--muted);">Scroll Speed:</span>
+                <button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="setTpSpeed(0.6, this)">Slow</button>
+                <button class="btn selected" style="padding:5px 10px; font-size:0.8rem;" onclick="setTpSpeed(1.1, this)">Medium</button>
+                <button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="setTpSpeed(1.8, this)">Fast</button>
+              </div>
+              <span style="font-size:0.82rem; color:var(--secondary);">💡 টিপস: ফোনের লেন্সের ঠিক নিচে এই বক্সটি রেখে পড়ুন।</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">শিক্ষার্থীদের জন্য Zero-Budget হোম সেটআপ গাইড</div>
+            <div class="grid-3" style="margin-bottom:0;">
+              <div class="mini-card">
+                <span class="tag cyan">01. Camera Height</span>
+                <h4 style="margin-top:8px;">বইয়ের স্তূপ ট্রিক</h4>
+                <p>ট্রাইপড না থাকলে টেবিলের ওপর কয়েকটি বই রেখে ফোন ঠিক চোখের উচ্চতায় (Eye Level) বসান।</p>
+              </div>
+              <div class="mini-card">
+                <span class="tag amber">02. Natural Light</span>
+                <h4 style="margin-top:8px;">জানালার ৪৫° আলো</h4>
+                <p>জানালাকে পেছনে না রেখে মুখের সামনে বা ৪৫° কোণে রাখুন—দামি লাইট ছাড়াই মুখ উজ্জ্বল দেখাবে।</p>
+              </div>
+              <div class="mini-card">
+                <span class="tag green">03. Clean Audio</span>
+                <h4 style="margin-top:8px;">১ বিঘত দূরত্ব</h4>
+                <p>ফোন বা মাইক্রোফোন মুখ থেকে ১ বিঘত (১৫-২০ সেমি) দূরে রাখুন এবং ফ্যান বন্ধ করে রেকর্ড করুন।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">5-Level Camera Confidence Challenge (ক্লিক করে সম্পন্ন চিহ্ন দিন)</div>
+            <div id="cameraChallengeList"></div>
+          </div>
+        `
+      },
+
+      {
+        id: 'storytelling',
+        num: '09',
+        title: 'Module 08: স্টোরিটেলিং ও দর্শক সংযোগ',
+        enTitle: 'Storytelling & Audience Engagement',
+        badge: 'Interactive Builder',
+        lead: 'একজন ভালো Presenter তথ্য দেন, আর অসাধারণ Presenter তথ্যের সাথে গল্প যুক্ত করেন। শিখুন ৫-ধাপের Storytelling Framework।',
+        focus: 'সাধারণ তথ্যের চেয়ে মানুষ গল্প বেশি মনে রাখে। তাই আপনার প্রতিটি ভিডিও বা প্রেজেন্টেশনে Hook ও Story থাকা জরুরি।',
+        action: 'Storytelling Builder-এর ৫টি ধাপ ক্লিক করে পড়ুন এবং নিজের একটি বিষয় নিয়ে ১ মিনিটের গল্পের কাঠামো তৈরি করুন।',
+        takeaways: [
+          'Framework: HOOK → PROBLEM → JOURNEY → SOLUTION → MESSAGE',
+          'Curiosity Gap তৈরি করে দর্শককে ভিডিওতে ধরে রাখুন।',
+          'Editing can improve a presentation, but cannot replace presentation skills.'
+        ],
+        render: () => `
+          <div class="lab-box">
+            <div class="lab-header">
+              <div>
+                <span class="tag">Feature 08 • 5-Step Storytelling Builder</span>
+                <h3 style="margin-top:6px;">HOOK → PROBLEM → JOURNEY → SOLUTION → MESSAGE</h3>
+              </div>
+            </div>
+
+            <div class="story-steps" id="storyStepsBar"></div>
+            <div class="callout cyan" id="storyStepOutput" style="margin-bottom:0;"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title">দর্শক যুক্ত রাখার কৌশল (Engagement)</div>
+              <ul class="clean-list">
+                <li><strong>Curiosity Gap:</strong> উত্তরের আগে কৌতূহল জাগানো প্রশ্ন করুন।</li>
+                <li><strong>বাস্তব উদাহরণ:</strong> তত্ত্বের চেয়ে বাস্তব অভিজ্ঞতা বেশি কাজ করে।</li>
+                <li><strong>ভুল বনাম সঠিক:</strong> পাশাপাশি দুটি উদাহরণ দেখিয়ে পার্থক্য বোঝান।</li>
+              </ul>
+            </div>
+            <div class="callout amber" style="margin-bottom:0;">
+              <div class="callout-title">🎬 Editor's Perspective</div>
+              <p style="font-weight:700; color:var(--text-strong); margin-bottom:6px;">“Editing can improve a presentation, but it cannot replace presentation skills.”</p>
+              <p>Jump Cut, B-Roll, Sound Design ও Color Grading ভিডিওকে সুন্দর করে; কিন্তু Presenter-এর অস্পষ্ট উচ্চারণ বা আত্মবিশ্বাসের অভাব শুধু এডিটিং দিয়ে সমাধান করা যায় না।</p>
+            </div>
+          </div>
+        `
+      },
+
+      {
+        id: 'mistakes',
+        num: '10',
+        title: 'Module 09: ভুল সামলানোর স্মার্ট কৌশল',
+        enTitle: 'Handling Mistakes Gracefully',
+        badge: 'Interactive Simulator',
+        lead: 'ভুল হওয়া সমস্যা নয়; ভুলের পর আপনি কীভাবে নিজেকে সামলাচ্ছেন, সেটিই আপনার প্রফেশনালিজম। শিখুন STOP → BREATHE → RESET → CONTINUE।',
+        focus: 'প্রেজেন্টেশনের সময় ভুল হওয়া স্বাভাবিক। আতঙ্কিত না হয়ে শান্তভাবে ভুল সামলালে দর্শকের চোখে আপনার সম্মান আরও বাড়বে।',
+        action: 'নিচের ৪টি বাস্তব পরিস্থিতির কুইজ সমাধান করে দেখুন কোন প্রতিক্রিয়াটি সবচেয়ে পেশাদার।',
+        takeaways: [
+          'Recovery Framework: STOP → BREATHE → RESET → CONTINUE',
+          'রেকর্ডিং চলার সময় ভুল হলে ২ সেকেন্ড থেমে বাক্যটি আবার শুরু করুন (Jump Cut-এর জন্য)।',
+          'ভুল স্বীকার করে আত্মবিশ্বাসের সাথে এগিয়ে চলাই আসল দক্ষতা।'
+        ],
+        render: () => `
+          <div class="card">
+            <div class="card-title">The Recovery Framework</div>
+            <div class="grid-4" style="margin-bottom:0;">
+              <div class="mini-card"><span class="tag danger">1. STOP</span><h4 style="margin-top:8px;">তাড়াহুড়ো নয়</h4><p>ভুল হলেই আতঙ্কিত হয়ে দ্রুত কথা বলবেন না।</p></div>
+              <div class="mini-card"><span class="tag cyan">2. BREATHE</span><h4 style="margin-top:8px;">শ্বাস নিন</h4><p>১-২ সেকেন্ড থেমে একটি স্বাভাবিক শ্বাস নিন।</p></div>
+              <div class="mini-card"><span class="tag amber">3. RESET</span><h4 style="margin-top:8px;">নতুনভাবে শুরু</h4><p>বাক্যটি গুছিয়ে বা সংশোধন করে বলুন।</p></div>
+              <div class="mini-card"><span class="tag green">4. CONTINUE</span><h4 style="margin-top:8px;">এগিয়ে যান</h4><p>পূর্বের আত্মবিশ্বাস নিয়ে কথা চালিয়ে যান।</p></div>
+            </div>
+          </div>
+
+          <div class="lab-box">
+            <div class="lab-header">
+              <div>
+                <span class="tag amber">Feature 09 • Mistake Recovery Simulator</span>
+                <h3 style="margin-top:6px;">বাস্তব পরিস্থিতিতে আপনার প্রতিক্রিয়া কী হবে?</h3>
+              </div>
+            </div>
+            <div class="btn-group" id="mistakeScenarioBtns"></div>
+            <div id="mistakeQuizArea"></div>
+          </div>
+        `
+      },
+
+      {
+        id: 'practice',
+        num: '11',
+        title: 'Module 10: ১৫ মিনিটের দৈনিক অনুশীলন রুটিন',
+        enTitle: 'Daily Practice Routine',
+        badge: '60s Speaking Challenge',
+        lead: 'শুধু ক্লাস করে প্রেজেন্টেশন শেখা যায় না। প্রতিদিন ১৫ মিনিটের রুটিন এবং ৬০ সেকেন্ডের ইমপ্রম্পটু স্পিকিং চ্যালেঞ্জ।',
+        focus: 'প্রতিদিন মাত্র ১৫ মিনিটের নিয়মিত অনুশীলন আপনাকে ২–৩ সপ্তাহের মধ্যেই একজন আত্মবিশ্বাসী স্পিকার হিসেবে গড়ে তুলবে।',
+        action: '"Generate Random Topic"-এ ক্লিক করে টাইমার চালু করুন এবং না থেমে ৬০ সেকেন্ড কথা বলার চ্যালেঞ্জ নিন!',
+        takeaways: [
+          'প্রতিদিন ১৫ মিনিট: ২মি. ব্রিদিং, ২মি. ওয়ার্মআপ, ২মি. টাং টুইস্টার, ৩মি. মিরর, ৩মি. ক্যামেরা, ৩মি. রিভিউ।',
+          'নিজের ভিডিও সাউন্ড মিউট করে বডি ল্যাঙ্গুয়েজ ও চোখ বন্ধ করে অডিও শুনুন।'
+        ],
+        render: () => `
+          <div class="lab-box">
+            <div class="lab-header">
+              <div>
+                <span class="tag green">Feature 07 • Speaking Practice Tool</span>
+                <h3 style="margin-top:6px;">60-Second Impromptu Speaking Challenge</h3>
+              </div>
+              <button class="btn btn-secondary" onclick="generateSpeakingTopic()">🎲 Generate Random Topic</button>
+            </div>
+
+            <div class="grid-2" style="align-items:center; margin-bottom:0;">
+              <div class="inner-box">
+                <div class="en" style="font-size:0.75rem; color:var(--secondary); font-weight:700; letter-spacing:0.06em;">CURRENT TOPIC</div>
+                <div id="randomTopicDisplay" style="font-size:1.22rem; font-weight:700; color:var(--text-strong); margin-top:8px; min-height:58px;">
+                  নিজের পরিচয় ও ভিডিও এডিটিং শেখার কারণ বলুন।
+                </div>
+              </div>
+
+              <div style="text-align:center; background:var(--elevated); border-radius:var(--radius-md); padding:18px; border:1px solid var(--border);">
+                <div class="en" id="challengeTimerDisplay" style="font-size:2.8rem; font-weight:800; color:var(--text-strong); line-height:1;">01:00</div>
+                <div class="btn-group" style="justify-content:center; margin-top:14px; margin-bottom:0;">
+                  <button class="btn btn-primary" id="challengeStartBtn" onclick="toggleChallengeTimer()">Start Challenge</button>
+                  <button class="btn" onclick="resetChallengeTimer()">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title">১৫ মিনিটের Daily Practice Routine</div>
+              <div class="table-wrap" style="margin-bottom:0;">
+                <table>
+                  <thead><tr><th>সময়</th><th>অনুশীলন</th></tr></thead>
+                  <tbody>
+                    <tr><td>২ মিনিট</td><td>Diaphragmatic / 4-2-6 Breathing</td></tr>
+                    <tr><td>২ মিনিট</td><td>Vocal Warm-up (Humming, Lip Trill)</td></tr>
+                    <tr><td>২ মিনিট</td><td>Tongue Twister (বাংলা ও ইংরেজি)</td></tr>
+                    <tr><td>৩ মিনিট</td><td>Mirror Speaking (এক্সপ্রেশন দেখা)</td></tr>
+                    <tr><td>৩ মিনিট</td><td>Camera Speaking (লেন্সের দিকে তাকিয়ে)</td></tr>
+                    <tr><td>৩ মিনিট</td><td>Video Review ও Self-Evaluation</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title">৭ দিনের ১-মিনিট চ্যালেঞ্জ প্ল্যান</div>
+              <ul class="clean-list">
+                <li><strong>Day 01:</strong> নিজের পরিচয় ও কাজের লক্ষ্য।</li>
+                <li><strong>Day 02:</strong> আমার সবচেয়ে প্রিয় শখ বা কাজ।</li>
+                <li><strong>Day 03:</strong> আমি কেন Video Editing শিখছি?</li>
+                <li><strong>Day 04:</strong> জীবনের স্মরণীয় একটি অভিজ্ঞতা।</li>
+                <li><strong>Day 05:</strong> একজন ভালো Presenter-এর ৩টি গুণ।</li>
+                <li><strong>Day 06:</strong> যেকোনো একটি নতুন টিপস শেখানো।</li>
+                <li><strong>Day 07:</strong> কোনো স্ক্রিপ্ট ছাড়া ১ মিনিট গল্প বলা।</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      {
+        id: 'final',
+        num: '12',
+        title: 'Module 11: ফাইনাল প্রেজেন্টার চ্যালেঞ্জ ও স্কোরকার্ড',
+        enTitle: 'Final Presenter Challenge',
+        badge: 'Self-Assessment',
+        lead: '৩ মিনিটের চূড়ান্ত প্রেজেন্টেশন দিন এবং ৭টি মানদণ্ডে নিজের পারফরম্যান্স মূল্যায়ন করুন।',
+        focus: 'নিজেকে মূল্যায়ন করলে বুঝতে পারবেন আপনার কোন জায়গাটি সবচেয়ে শক্তিশালী এবং কোন দিকটিতে আরও কাজ করতে হবে।',
+        action: 'আপনার ৩ মিনিটের প্রেজেন্টেশন শেষে নিচের ৭টি স্লাইডার সেট করে নিজের মোট স্কোর ও গ্রেড দেখে নিন।',
+        takeaways: [
+          '৭টি Criteria: Introduction, Voice, Eye Contact, Body Language, Facial Expression, Storytelling, Conclusion.',
+          'নিজের আগের স্কোরের সাথে তুলনা করে প্রতিদিন ৫% উন্নতি করুন।'
+        ],
+        render: () => `
+          <div class="callout">
+            <div class="callout-title">🏆 Final Challenge Task (৩ মিনিটের প্রেজেন্টেশন)</div>
+            <p>ক্যামেরার সামনে বা সবার সামনে দাঁড়িয়ে <strong>HOOK → PROBLEM → JOURNEY → SOLUTION → MESSAGE</strong> ফ্রেমওয়ার্ক ব্যবহার করে ৩ মিনিটের একটি পূর্ণাঙ্গ প্রেজেন্টেশন দিন এবং নিচের স্কোরকার্ডে মূল্যায়ন করুন।</p>
+          </div>
+
+          <div class="lab-box">
+            <div class="lab-header">
+              <div>
+                <span class="tag cyan">Feature 10 • Interactive Scorecard</span>
+                <h3 style="margin-top:6px;">Presenter Self-Evaluation Dashboard</h3>
+              </div>
+              <button class="btn" onclick="resetScores()">Reset Scores</button>
+            </div>
+
+            <div id="scorecardRows"></div>
+
+            <div class="inner-box" style="margin-top:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+              <div>
+                <div class="en" style="font-size:0.78rem; color:var(--muted); font-weight:700;">TOTAL SCORE</div>
+                <div class="en" id="totalScoreDisplay" style="font-size:2.3rem; font-weight:800; color:var(--text-strong);">28 / 35</div>
+              </div>
+              <div style="flex:1; min-width:220px;">
+                <div id="scoreGradeBadge" class="tag green" style="margin-bottom:6px; display:inline-block;">Confident Presenter</div>
+                <p id="scoreFeedbackText" style="color:var(--text-soft); font-size:0.94rem;"></p>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    /* =====================================================================
+       INTERACTIVE DATA
+       ===================================================================== */
+    const EXPRESSIONS = {
+      confident: { label: 'Confident (আত্মবিশ্বাসী)', desc: '<strong>কখন ব্যবহার করবেন:</strong> নিজের পরিচয় দেওয়া, মূল পয়েন্ট উপস্থাপন বা ক্লায়েন্ট পিচিংয়ের সময়। ভ্রু স্থির, চোখের দৃষ্টি সরাসরি ও ঠোঁটে হালকা আত্মবিশ্বাসী হাসি।' },
+      enthusiastic: { label: 'Enthusiastic (উচ্ছ্বসিত)', desc: '<strong>কখন ব্যবহার করবেন:</strong> ভিডিওর Hook-এ, দারুণ কোনো খবর বা আকর্ষণীয় ফিচার ব্যাখ্যা করার সময়। চোখ কিছুটা বড়, ভ্রু উঁচু এবং উজ্জ্বল হাসি।' },
+      serious: { label: 'Serious (গম্ভীর / মনোযোগী)', desc: '<strong>কখন ব্যবহার করবেন:</strong> গুরুত্বপূর্ণ সতর্কতা, সমস্যা বা সংবেদনশীল বিষয় বোঝানোর সময়। ভ্রু কিছুটা সামনের দিকে ঝুঁকে থাকবে এবং ঠোঁট দৃঢ় থাকবে।' },
+      warm: { label: 'Warm Smile (স্বাভাবিক হাসিমুখ)', desc: '<strong>কখন ব্যবহার করবেন:</strong> শুরুতে দর্শকদের স্বাগত জানাতে (Greeting) এবং শেষে বিদায় নেওয়ার সময়। এটি দর্শকের সাথে মুহূর্তেই বন্ধুত্বপূর্ণ সম্পর্ক গড়ে তোলে।' },
+      nervous: { label: 'Nervous (উদ্বিগ্ন / ভীত)', desc: '<strong>কীভাবে বুঝবেন:</strong> ভ্রু ভেতরের দিকে ওপরে উঠে যাওয়া, অস্থির দৃষ্টি ও চাপা ঠোঁট। <em>"Nervous → Calm"</em> বাটনে ক্লিক করে দেখুন কীভাবে এটি শান্ত অবস্থায় ফিরিয়ে আনতে হয়।' },
+      calm: { label: 'Calm (শান্ত ও স্থির)', desc: '<strong>কখন ব্যবহার করবেন:</strong> কঠিন প্রশ্নের উত্তর দেওয়ার সময় বা কথা আটকে গেলে নিজেকে সামলে নিতে। রিল্যাক্সড ভ্রু, স্থির চোখ ও প্রশান্ত অভিব্যক্তি।' }
+    };
+
+    const VOICE_TONES = {
+      normal: { title: 'Normal Delivery (স্বাভাবিক ভঙ্গি)', text: 'স্বাভাবিক Pitch ও মাঝারি গতিতে বলুন। প্রতিটি শব্দ পরিষ্কার রাখুন।', rate: 1.0, pitch: 1.0 },
+      excited: { title: 'Excited Delivery (উচ্ছ্বসিত ভঙ্গি)', text: 'Pitch কিছুটা উঁচু করুন, শব্দের Energy বাড়ান এবং "গুরুত্বপূর্ণ" শব্দে জোর (Emphasis) দিন।', rate: 1.18, pitch: 1.25 },
+      serious: { title: 'Serious Delivery (গম্ভীর ঘোষণা)', text: 'গতি কিছুটা ধীর করুন (Slow Pace), ভলিউম দৃঢ় রাখুন এবং "আজ" ও "গুরুত্বপূর্ণ" শব্দের পর ছোট Pause নিন।', rate: 0.84, pitch: 0.82 },
+      curious: { title: 'Curious Delivery (কৌতূহল জাগানো)', text: 'এমনভাবে বলুন যেন আপনি একটি গোপন রহস্য উন্মোচন করতে যাচ্ছেন—বাক্যের শেষে Pitch সামান্য ওপরে তুলুন।', rate: 0.95, pitch: 1.14 },
+      inspirational: { title: 'Inspirational Delivery (অনুপ্রেরণামূলক)', text: 'আন্তরিক ও উষ্ণ টোন ব্যবহার করুন। বুকের গভীর থেকে শ্বাস নিয়ে স্পষ্ট ও জোরালোভাবে শেষ করুন।', rate: 0.92, pitch: 1.05 }
+    };
+
+    const STORY_STEPS = [
+      { key: 'HOOK', title: '01. HOOK (প্রথম ৫–১০ সেকেন্ড)', explain: 'শুরুতেই এমন একটি প্রশ্ন বা চমকপ্রদ তথ্য দিন যেন দর্শক স্ক্রল করা থামিয়ে মনোযোগ দেন।', example: '“আপনি কি জানেন, একটি ভালো ভিডিও তৈরি করতে শুধু ভালো Editing Software জানলেই হয় না?”' },
+      { key: 'PROBLEM', title: '02. PROBLEM (সমস্যা চিহ্নিত করা)', explain: 'দর্শক বা শিক্ষার্থীরা বাস্তবে কোন সমস্যার মুখোমুখি হচ্ছেন তা স্পষ্টভাবে তুলে ধরুন।', example: '“অনেকেই Premiere Pro শিখেন, কিন্তু নিজের কাজ অন্যদের সামনে বা ক্লায়েন্টের কাছে সুন্দরভাবে উপস্থাপন করতে পারেন না।”' },
+      { key: 'JOURNEY', title: '03. JOURNEY (অভিজ্ঞতা ও সংগ্রাম)', explain: 'সমস্যার কারণে মানুষ কোথায় আটকে যায় বা কী ভুল করে, সেই বাস্তব গল্পটি বলুন।', example: '“তারা অনেক সময় Camera-এর সামনে কথা বলতে গিয়ে আটকে যান বা নার্ভাস হয়ে ভিডিও ডিলিট করে দেন।”' },
+      { key: 'SOLUTION', title: '04. SOLUTION (সমাধান প্রদান)', explain: 'এবার আপনার আসল সমাধান বা শেখার পথটি সহজভাবে তুলে ধরুন।', example: '“এর জন্য প্রয়োজন Presentation Skill, Voice Control এবং প্রতিদিন ১ মিনিট করে Camera Practice।”' },
+      { key: 'MESSAGE', title: '05. MESSAGE & CTA (মূল বার্তা)', explain: 'সবশেষে এমন একটি স্পষ্ট বার্তা বা কল টু অ্যাকশন দিন যা দর্শক মনে রাখবেন।', example: '“তাই একজন ভালো Video Editor হওয়ার পাশাপাশি আজ থেকেই একজন ভালো Communicator হয়ে উঠুন!”' }
+    ];
+
+    const MISTAKE_SCENARIOS = [
+      {
+        title: 'স্ক্রিপ্ট ভুলে গেছেন',
+        situation: 'প্রেজেন্টেশনের মাঝপথে হঠাৎ পরের পয়েন্টটি মনে পড়ছে না!',
+        options: [
+          { text: '“সরি সরি, আমার সব ভুলে গেছি!” বলে মাথা নিচু করা।', ok: false, feedback: 'এতে দর্শকও অস্বস্তিতে পড়বেন এবং আত্মবিশ্বাস নষ্ট হবে।' },
+          { text: 'STOP → BREATHE → “আচ্ছা, বিষয়টি আরেকটু সহজভাবে বলি...” বলে মূল পয়েন্টে ফেরা।', ok: true, feedback: 'চমৎকার! ২ সেকেন্ডের নীরবতা দর্শকের কাছে চিন্তাশীল বিরতি মনে হয়।' },
+          { text: 'কোনো কথা না বলে ১০ সেকেন্ড তাকিয়ে থাকা।', ok: false, feedback: 'লম্বা নীরবতা অস্বস্তিকর—একটি ব্রিজিং বাক্য ব্যবহার করুন।' }
+        ]
+      },
+      {
+        title: 'মাইক্রোফোন বন্ধ হয়ে গেছে',
+        situation: 'ক্লাস বা ভিডিও রেকর্ডিংয়ে হঠাৎ মাইক্রোফোন কাজ করছে না।',
+        options: [
+          { text: 'ভয় পেয়ে টেকনিক্যাল টিমকে বকাঝকা করা।', ok: false, feedback: 'অপেশাদার আচরণ ইমেজ নষ্ট করে।' },
+          { text: 'হাসিমুখে থেমে মাইক ঠিক করা বা গলা সামান্য উঁচু করে চালিয়ে যাওয়া।', ok: true, feedback: 'সঠিক! শান্ত ও হাসিমুখে পরিস্থিতি সামলানোই প্রফেশনালিজম।' },
+          { text: 'পুরো প্রেজেন্টেশন বাতিল করে দেওয়া।', ok: false, feedback: 'ছোট টেকনিক্যাল সমস্যা সমাধানযোগ্য।' }
+        ]
+      },
+      {
+        title: 'রেকর্ডিংয়ে ভুল শব্দ বলেছেন',
+        situation: 'ক্যামেরা চলছে, আপনি একটি তথ্য বা শব্দ ভুল বলে ফেলেছেন।',
+        options: [
+          { text: 'ভিডিও স্টপ করে আবার প্রথম থেকে শুরু করা।', ok: false, feedback: 'এতে সময় নষ্ট হয় ও এনার্জি কমে যায়।' },
+          { text: '২ সেকেন্ড থেমে, লেন্সে তাকিয়ে ওই বাক্যটি আবার সঠিকভাবে বলা (Jump Cut-এর জন্য)।', ok: true, feedback: 'একদম সঠিক! একজন Video Editor হিসেবে আপনি সহজেই ভুল অংশটুকু কেটে ফেলতে পারবেন।' },
+          { text: 'ভুল রেখেই দ্রুত কথা বলে যাওয়া।', ok: false, feedback: 'ভুল তথ্য দর্শকের বিশ্বাস নষ্ট করে।' }
+        ]
+      },
+      {
+        title: 'অপ্রত্যাশিত প্রশ্ন',
+        situation: 'লাইভ সেশনে এমন একটি প্রশ্ন এসেছে যার উত্তর আপনার এখনই জানা নেই।',
+        options: [
+          { text: 'অনুমান করে ভুল উত্তর দিয়ে দেওয়া।', ok: false, feedback: 'ভুল তথ্য দেওয়া সবচেয়ে বড় বিপদ।' },
+          { text: '“দারুণ প্রশ্ন! আমি বিষয়টি যাচাই করে আপনাকে সঠিক তথ্য জানাব।”', ok: true, feedback: 'সেরা উত্তর! সততা ও নম্রতা আপনাকে আরও নির্ভরযোগ্য করে তোলে।' },
+          { text: 'প্রশ্নটি এড়িয়ে অন্য প্রসঙ্গে চলে যাওয়া।', ok: false, feedback: 'দর্শক বুঝে ফেলবেন যে আপনি এড়িয়ে যাচ্ছেন।' }
+        ]
+      }
+    ];
+
+    const RANDOM_TOPICS = [
+      'নিজের পরিচয় দিন এবং আপনার স্বপ্নের প্রজেক্ট সম্পর্কে বলুন।',
+      'কেন আজকের যুগে Video Editing একটি সুপারপাওয়ার?',
+      'আপনার জীবনের এমন একটি ভুল, যা থেকে আপনি বড় শিক্ষা পেয়েছেন।',
+      'মোবাইল ফোন ছাড়া ১ দিন—আপনার অভিজ্ঞতা কেমন হবে?',
+      'একজন ভালো Presenter ও সাধারণ বক্তার মধ্যে পার্থক্য কী?',
+      'Explain your favorite movie or video in 60 seconds.',
+      'Why Storytelling matters more than fancy transitions.'
+    ];
+
+    const CAMERA_CHALLENGES = [
+      { id: 'c1', level: 'Level 01', text: 'Camera চালু করে ৩০ সেকেন্ড আত্মবিশ্বাসের সাথে নিজের পরিচয় দিন।' },
+      { id: 'c2', level: 'Level 02', text: '১ মিনিট ধরে ভিডিও এডিটিং-এর যেকোনো একটি বিষয় সহজভাবে ব্যাখ্যা করুন।' },
+      { id: 'c3', level: 'Level 03', text: 'কোনো Script বা নোট না দেখে ক্যামেরার লেন্সে তাকিয়ে ১ মিনিট কথা বলুন।' },
+      { id: 'c4', level: 'Level 04', text: 'ক্যামেরার সামনে ৫-ধাপের Storytelling ফ্রেমওয়ার্কে একটি ছোট গল্প বলুন।' },
+      { id: 'c5', level: 'Level 05', text: '৩-পয়েন্ট সেটআপে (Camera, Light, Audio) একটি সম্পূর্ণ ৩ মিনিটের ভিডিও তৈরি করুন।' }
+    ];
+
+    /* =====================================================================
+       INIT, THEME, TOAST, CHIME & RESIZABLE COLUMNS
+       ===================================================================== */
+    function init() {
+      applyTheme(state.theme, false);
+      applySavedWidths();
+      setupColumnResizers();
+      renderSidebar();
+      renderModule(state.currentIndex);
+      updateProgressUI();
+      bindGlobalEvents();
+    }
+
+    function applyTheme(themeId, notify = true) {
+      state.theme = themeId;
+      document.documentElement.setAttribute('data-theme', themeId);
+      localStorage.setItem(THEME_KEY, themeId);
+      const tObj = THEMES.find(t => t.id === themeId) || THEMES[0];
+      const lbl = document.getElementById('themeNameLabel');
+      if (lbl) lbl.textContent = tObj.label;
+      if (notify) showToast(`Theme changed to ${tObj.label}`);
+    }
+
+    function cycleTheme() {
+      const idx = THEMES.findIndex(t => t.id === state.theme);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      applyTheme(next.id, true);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {}
+    }
+
+    function applySavedWidths() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(WIDTH_KEY) || '{}');
+        if (saved.left) document.getElementById('sidebar').style.width = saved.left + 'px';
+        if (saved.right) document.getElementById('rightPanel').style.width = saved.right + 'px';
+      } catch (e) {}
+    }
+
+    function saveColumnWidths(side, width) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(WIDTH_KEY) || '{}');
+        saved[side] = width;
+        localStorage.setItem(WIDTH_KEY, JSON.stringify(saved));
+      } catch (e) {}
+    }
+
+    function setupColumnResizers() {
+      const leftResizer = document.getElementById('leftResizer');
+      const rightResizer = document.getElementById('rightResizer');
+      const sidebar = document.getElementById('sidebar');
+      const rightPanel = document.getElementById('rightPanel');
+
+      makeResizable(leftResizer, sidebar, 'left', 210, 500, 320);
+      makeResizable(rightResizer, rightPanel, 'right', 220, 440, 300);
+
+      document.getElementById('fitSidebarBtn').addEventListener('click', () => {
+        const cur = sidebar.getBoundingClientRect().width;
+        const target = cur < 390 ? 430 : 310;
+        sidebar.style.width = target + 'px';
+        saveColumnWidths('left', target);
+      });
+    }
+
+    function makeResizable(handle, targetEl, side, minW, maxW, defaultW) {
+      if (!handle || !targetEl) return;
+      handle.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        const startX = e.clientX;
+        const startWidth = targetEl.getBoundingClientRect().width;
+        document.body.classList.add('is-resizing');
+        handle.classList.add('active');
+        handle.setPointerCapture(e.pointerId);
+
+        function onMove(ev) {
+          const delta = ev.clientX - startX;
+          let newWidth = side === 'left' ? startWidth + delta : startWidth - delta;
+          newWidth = Math.max(minW, Math.min(maxW, Math.round(newWidth)));
+          targetEl.style.width = newWidth + 'px';
+        }
+        function onUp(ev) {
+          document.body.classList.remove('is-resizing');
+          handle.classList.remove('active');
+          handle.releasePointerCapture(ev.pointerId);
+          handle.removeEventListener('pointermove', onMove);
+          handle.removeEventListener('pointerup', onUp);
+          saveColumnWidths(side, Math.round(targetEl.getBoundingClientRect().width));
+        }
+        handle.addEventListener('pointermove', onMove);
+        handle.addEventListener('pointerup', onUp);
+      });
+
+      handle.addEventListener('dblclick', () => {
+        targetEl.style.width = defaultW + 'px';
+        saveColumnWidths(side, defaultW);
+      });
+    }
+
+    /* =====================================================================
+       NAVIGATION & RENDER ENGINE
+       ===================================================================== */
+    function renderSidebar() {
+      const navList = document.getElementById('navList');
+      navList.innerHTML = MODULES.map((m, idx) => {
+        const isActive = idx === state.currentIndex;
+        const isDone = state.completed.includes(m.id);
+        return `
+          <button class="nav-item ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}" title="${m.title}" onclick="goToModule(${idx})">
+            <span class="nav-num">${m.num}</span>
+            <span class="nav-label-wrap">
+              <span class="nav-label">${m.title}</span>
+              <span class="nav-sub">${m.enTitle}</span>
+            </span>
+            <svg class="nav-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderModule(idx) {
+      state.currentIndex = idx;
+      const m = MODULES[idx];
+      const stage = document.getElementById('moduleStage');
+
+      stage.style.animation = 'none';
+      stage.offsetHeight;
+      stage.style.animation = null;
+
+      stage.innerHTML = `
+        <div class="module-hero">
+          <div class="hero-meta">
+            <span class="tag">Module ${m.num} of ${MODULES.length}</span>
+            <span class="tag cyan">${m.badge}</span>
+          </div>
+          <h1 class="module-title">${m.title}</h1>
+          <p class="module-lead">${m.lead}</p>
+        </div>
+        ${m.render()}
+      `;
+
+      document.getElementById('teachingStepTag').textContent = `MODULE ${m.num}`;
+      document.getElementById('studentFocusText').textContent = m.focus;
+      document.getElementById('studentActionText').textContent = m.action;
+      document.getElementById('takeawayList').innerHTML = m.takeaways.map(t => `<li>${t}</li>`).join('');
+
+      document.getElementById('moduleCounterPill').textContent = `MODULE ${m.num} / ${String(MODULES.length).padStart(2, '0')}`;
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('prevBtn').style.opacity = idx === 0 ? '0.45' : '1';
+      document.getElementById('nextBtn').innerHTML = idx === MODULES.length - 1
+        ? `<span>Finish</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>`
+        : `<span>Next</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+      updateCompleteBtnUI();
+      renderSidebar();
+      document.getElementById('mainArea').scrollTop = 0;
+
+      if (m.id === 'facial') hydrateFacialLab();
+      if (m.id === 'camera') { hydrateCameraChallenges(); resetTeleprompter(); }
+      if (m.id === 'storytelling') hydrateStoryBuilder();
+      if (m.id === 'mistakes') hydrateMistakeSimulator();
+      if (m.id === 'final') hydrateScorecard();
+    }
+
+    function goToModule(idx) {
+      if (idx < 0 || idx >= MODULES.length) return;
+      stopTalkingInterval();
+      stopTeleprompter();
+      renderModule(idx);
+      document.getElementById('appShell').classList.remove('mobile-sidebar-open');
+    }
+
+    function updateCompleteBtnUI() {
+      const m = MODULES[state.currentIndex];
+      const isDone = state.completed.includes(m.id);
+      const btn = document.getElementById('completeBtn');
+      const label = document.getElementById('completeBtnLabel');
+      if (isDone) {
+        btn.classList.add('btn-success');
+        label.textContent = 'Completed';
+      } else {
+        btn.classList.remove('btn-success');
+        label.textContent = 'Mark Completed';
+      }
+    }
+
+    function updateProgressUI() {
+      const pct = Math.round((state.completed.length / MODULES.length) * 100);
+      document.getElementById('topProgressFill').style.width = `${pct}%`;
+      document.getElementById('progressPctText').textContent = `${pct}%`;
+    }
+
+    function toggleModuleComplete() {
+      const id = MODULES[state.currentIndex].id;
+      if (state.completed.includes(id)) {
+        state.completed = state.completed.filter(x => x !== id);
+      } else {
+        state.completed.push(id);
+        showToast('Module marked as completed!');
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.completed));
+      updateCompleteBtnUI();
+      updateProgressUI();
+      renderSidebar();
+    }
+
+    /* =====================================================================
+       MINDSET FLIP CARDS
+       ===================================================================== */
+    function toggleFlip(el, answerHtml) {
+      el.classList.toggle('revealed');
+      const ans = el.querySelector('.flip-answer');
+      if (el.classList.contains('revealed')) {
+        ans.innerHTML = answerHtml;
+        ans.style.color = 'var(--text)';
+      } else {
+        ans.textContent = 'সমাধান দেখতে এখানে ক্লিক করুন...';
+        ans.style.color = 'var(--muted)';
+      }
+    }
+
+    /* =====================================================================
+       HUMAN <-> CAT FACIAL EXPRESSION SIMULATOR
+       ===================================================================== */
+    let talkingTimer = null;
+    let talkOpen = false;
+
+    function hydrateFacialLab() {
+      buildAvatarSVG();
+      applyExpressionToSVG(state.currentExpression);
+      updateExpressionInfo(state.currentExpression);
+      if (state.isTalking) startTalkingInterval();
+    }
+
+    function setAvatarType(type) {
+      state.avatarType = type;
+      document.getElementById('switchHumanBtn').classList.toggle('active', type === 'human');
+      document.getElementById('switchCatBtn').classList.toggle('active', type === 'cat');
+      document.getElementById('camAvatarLabel').textContent = type === 'human' ? 'HUMAN PRESENTER' : 'CAT PRESENTER';
+      buildAvatarSVG();
+      applyExpressionToSVG(state.currentExpression);
+    }
+
+    function buildAvatarSVG() {
+      const svg = document.getElementById('faceSvg');
+      if (!svg) return;
+
+      if (state.avatarType === 'human') {
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FDE6C4"/><stop offset="100%" stop-color="#F5BA86"/>
+            </linearGradient>
+            <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#4F46E5"/>
+            </linearGradient>
+          </defs>
+          <g id="avatarRoot">
+            <path d="M52 258 C56 210 90 198 130 198 C170 198 204 210 208 258 Z" fill="url(#shirtGrad)" />
+            <path d="M108 198 L130 225 L152 198" fill="none" stroke="#E2E8F0" stroke-width="3.5" stroke-linejoin="round" />
+            <rect x="114" y="176" width="32" height="30" rx="12" fill="#EAA872" />
+            <ellipse cx="68" cy="126" rx="10" ry="16" fill="#F2B47E" />
+            <ellipse cx="192" cy="126" rx="10" ry="16" fill="#F2B47E" />
+            <path id="humanHead" d="M72 115 C72 60 188 60 188 115 C188 168 164 192 130 192 C96 192 72 168 72 115 Z" fill="url(#skinGrad)" />
+            <path d="M68 112 C64 56 105 40 132 42 C164 42 196 60 192 112 C185 84 166 72 130 74 C98 76 78 86 68 112 Z" fill="#1E293B" />
+            <path id="tensionLines" d="M112 86 Q130 83 148 86 M116 92 Q130 89 144 92" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" opacity="0" />
+            <ellipse cx="92" cy="144" rx="11" ry="6" fill="#FB7185" opacity="0.22" />
+            <ellipse cx="168" cy="144" rx="11" ry="6" fill="#FB7185" opacity="0.22" />
+            <g><ellipse id="eyeBgL" cx="104" cy="120" rx="13" ry="10" fill="#FFFFFF" /><circle id="pupilL" cx="104" cy="120" r="6" fill="#0F172A" /><circle cx="106.5" cy="117.5" r="2.2" fill="#FFFFFF" /></g>
+            <g><ellipse id="eyeBgR" cx="156" cy="120" rx="13" ry="10" fill="#FFFFFF" /><circle id="pupilR" cx="156" cy="120" r="6" fill="#0F172A" /><circle cx="158.5" cy="117.5" r="2.2" fill="#FFFFFF" /></g>
+            <path id="browL" d="M88 102 Q104 95 118 101" fill="none" stroke="#0F172A" stroke-width="4.2" stroke-linecap="round" />
+            <path id="browR" d="M142 101 Q156 95 172 102" fill="none" stroke="#0F172A" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M130 120 L126 140 Q130 144 135 140" fill="none" stroke="#D9945E" stroke-width="2.5" stroke-linecap="round" />
+            <path id="mouthPath" d="M110 158 Q130 170 150 158" fill="none" stroke="#7C2D12" stroke-width="4" stroke-linecap="round" />
+            <path id="mouthFill" d="M110 158 Q130 170 150 158 Q130 162 110 158 Z" fill="#991B1B" opacity="0" />
+            <path id="sweatDrop" d="M178 96 Q183 106 178 111 Q173 106 178 96 Z" fill="#38BDF8" opacity="0" />
+          </g>
+        `;
+      } else {
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="catFur" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#F59E0B"/>
+            </linearGradient>
+          </defs>
+          <g id="avatarRoot">
+            <path d="M64 258 C68 208 94 196 130 196 C166 196 192 208 196 258 Z" fill="#F59E0B" />
+            <ellipse cx="130" cy="236" rx="28" ry="26" fill="#FEF3C7" />
+            <path d="M88 196 Q130 212 172 196" fill="none" stroke="#06B6D4" stroke-width="8" stroke-linecap="round" />
+            <circle cx="130" cy="208" r="6" fill="#FBBF24" stroke="#0E7490" stroke-width="1.5" />
+            <g id="catEarL"><path d="M76 94 L62 36 L108 66 Z" fill="#F59E0B" stroke="#D97706" stroke-width="2" stroke-linejoin="round" /><path d="M79 86 L70 50 L100 69 Z" fill="#FDA4AF" /></g>
+            <g id="catEarR"><path d="M184 94 L198 36 L152 66 Z" fill="#F59E0B" stroke="#D97706" stroke-width="2" stroke-linejoin="round" /><path d="M181 86 L190 50 L160 69 Z" fill="#FDA4AF" /></g>
+            <ellipse cx="130" cy="128" rx="64" ry="56" fill="url(#catFur)" />
+            <path d="M130 74 L130 92 M116 78 L120 92 M144 78 L140 92" stroke="#B45309" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+            <path id="tensionLines" d="M114 96 Q130 92 146 96" fill="none" stroke="#92400E" stroke-width="2" opacity="0" />
+            <ellipse cx="130" cy="148" rx="34" ry="24" fill="#FEF3C7" />
+            <ellipse cx="84" cy="144" rx="10" ry="6" fill="#FB7185" opacity="0.35" />
+            <ellipse cx="176" cy="144" rx="10" ry="6" fill="#FB7185" opacity="0.35" />
+            <g><ellipse id="eyeBgL" cx="102" cy="120" rx="14" ry="13" fill="#FFFFFF" /><circle id="pupilL" cx="102" cy="120" r="8" fill="#0F172A" /><circle cx="105" cy="116" r="3" fill="#FFFFFF" /></g>
+            <g><ellipse id="eyeBgR" cx="158" cy="120" rx="14" ry="13" fill="#FFFFFF" /><circle id="pupilR" cx="158" cy="120" r="8" fill="#0F172A" /><circle cx="161" cy="116" r="3" fill="#FFFFFF" /></g>
+            <path id="browL" d="M88 102 Q102 96 115 102" fill="none" stroke="#78350F" stroke-width="3.6" stroke-linecap="round" />
+            <path id="browR" d="M145 102 Q158 96 172 102" fill="none" stroke="#78350F" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M123 136 L137 136 L130 144 Z" fill="#FB7185" />
+            <g stroke="#78350F" stroke-width="2" stroke-linecap="round" opacity="0.65">
+              <line x1="88" y1="142" x2="54" y2="136" /><line x1="88" y1="148" x2="52" y2="150" />
+              <line x1="172" y1="142" x2="206" y2="136" /><line x1="172" y1="148" x2="208" y2="150" />
+            </g>
+            <path id="mouthPath" d="M114 154 Q122 162 130 152 Q138 162 146 154" fill="none" stroke="#78350F" stroke-width="3.4" stroke-linecap="round" />
+            <ellipse id="catOpenMouth" cx="130" cy="158" rx="9" ry="0" fill="#991B1B" opacity="0" />
+            <path id="sweatDrop" d="M186 96 Q191 106 186 111 Q181 106 186 96 Z" fill="#38BDF8" opacity="0" />
+          </g>
+        `;
+      }
+    }
+
+    function setExpression(exp) {
+      state.currentExpression = exp;
+      document.querySelectorAll('#expressionBtns .btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('onclick').includes(`'${exp}'`));
+      });
+      applyExpressionToSVG(exp);
+      updateExpressionInfo(exp);
+    }
+
+    function applyExpressionToSVG(exp) {
+      const root = document.getElementById('avatarRoot');
+      const browL = document.getElementById('browL');
+      const browR = document.getElementById('browR');
+      const eyeBgL = document.getElementById('eyeBgL');
+      const eyeBgR = document.getElementById('eyeBgR');
+      const pupilL = document.getElementById('pupilL');
+      const pupilR = document.getElementById('pupilR');
+      const mouthPath = document.getElementById('mouthPath');
+      const mouthFill = document.getElementById('mouthFill');
+      const catOpenMouth = document.getElementById('catOpenMouth');
+      const tensionLines = document.getElementById('tensionLines');
+      const sweatDrop = document.getElementById('sweatDrop');
+      const catEarL = document.getElementById('catEarL');
+      const catEarR = document.getElementById('catEarR');
+      if (!root) return;
+
+      root.classList.remove('nervous-shake');
+      if (!state.isTalking) root.classList.remove('talking-head');
+      if (tensionLines) tensionLines.setAttribute('opacity', '0');
+      if (sweatDrop) sweatDrop.setAttribute('opacity', '0');
+      if (mouthFill) mouthFill.setAttribute('opacity', '0');
+      if (catOpenMouth) { catOpenMouth.setAttribute('opacity', '0'); catOpenMouth.setAttribute('ry', '0'); }
+      if (catEarL) catEarL.setAttribute('transform', 'rotate(0 90 80)');
+      if (catEarR) catEarR.setAttribute('transform', 'rotate(0 170 80)');
+
+      const isHuman = state.avatarType === 'human';
+      const presets = {
+        confident: { browL: 'M88 101 Q104 95 118 100', browR: 'M142 100 Q156 95 172 101', eyeRy: isHuman ? 10 : 12, pupilR: isHuman ? 6 : 7.5, pupilDx: 0, pupilDy: 0, mouth: isHuman ? 'M110 158 Q130 170 150 156' : 'M114 154 Q122 162 130 152 Q138 162 146 154' },
+        enthusiastic: { browL: 'M88 92 Q104 82 118 92', browR: 'M142 92 Q156 82 172 92', eyeRy: isHuman ? 13 : 15, pupilR: isHuman ? 6.8 : 9, pupilDx: 0, pupilDy: -1, mouth: isHuman ? 'M106 154 Q130 179 154 154' : 'M112 152 Q122 165 130 150 Q138 165 148 152', openMouth: true },
+        serious: { browL: 'M88 104 Q104 104 119 108', browR: 'M141 108 Q156 104 172 104', eyeRy: isHuman ? 7.5 : 9, pupilR: isHuman ? 5.5 : 6.5, pupilDx: 0, pupilDy: 0, mouth: isHuman ? 'M114 162 Q130 160 146 162' : 'M116 158 Q130 155 144 158', tension: true },
+        warm: { browL: 'M88 98 Q104 91 118 97', browR: 'M142 97 Q156 91 172 98', eyeRy: isHuman ? 9 : 11, pupilR: isHuman ? 6.2 : 8.5, pupilDx: 0, pupilDy: 0, mouth: isHuman ? 'M106 154 Q130 176 154 154' : 'M112 152 Q122 164 130 152 Q138 164 148 152' },
+        nervous: { browL: 'M88 104 Q102 98 118 92', browR: 'M142 92 Q158 98 172 104', eyeRy: isHuman ? 13 : 14, pupilR: isHuman ? 4.2 : 4.8, pupilDx: 3, pupilDy: 1, mouth: isHuman ? 'M112 164 Q121 159 130 164 Q139 159 148 164' : 'M114 160 Q122 155 130 160 Q138 155 146 160', nervous: true },
+        calm: { browL: 'M88 100 Q104 96 118 100', browR: 'M142 100 Q156 96 172 100', eyeRy: isHuman ? 8.5 : 10.5, pupilR: isHuman ? 5.8 : 7.5, pupilDx: 0, pupilDy: 0, mouth: isHuman ? 'M112 159 Q130 166 148 159' : 'M116 155 Q123 160 130 153 Q137 160 144 155' }
+      };
+
+      const p = presets[exp] || presets.confident;
+      browL.setAttribute('d', p.browL); browR.setAttribute('d', p.browR);
+      eyeBgL.setAttribute('ry', p.eyeRy); eyeBgR.setAttribute('ry', p.eyeRy);
+      pupilL.setAttribute('r', p.pupilR); pupilR.setAttribute('r', p.pupilR);
+      pupilL.setAttribute('cx', (isHuman ? 104 : 102) + p.pupilDx);
+      pupilR.setAttribute('cx', (isHuman ? 156 : 158) + p.pupilDx);
+      pupilL.setAttribute('cy', 120 + p.pupilDy);
+      pupilR.setAttribute('cy', 120 + p.pupilDy);
+      mouthPath.setAttribute('d', p.mouth);
+
+      if (p.openMouth) {
+        if (mouthFill) { mouthFill.setAttribute('d', 'M108 155 Q130 180 152 155 Q130 162 108 155 Z'); mouthFill.setAttribute('opacity', '0.85'); }
+        if (catOpenMouth) { catOpenMouth.setAttribute('ry', '7'); catOpenMouth.setAttribute('opacity', '0.85'); }
+      }
+      if (p.tension && tensionLines) tensionLines.setAttribute('opacity', '0.75');
+      if (p.nervous) {
+        root.classList.add('nervous-shake');
+        if (tensionLines) tensionLines.setAttribute('opacity', '0.8');
+        if (sweatDrop) sweatDrop.setAttribute('opacity', '0.9');
+        if (catEarL) catEarL.setAttribute('transform', 'rotate(-16 90 80)');
+        if (catEarR) catEarR.setAttribute('transform', 'rotate(16 170 80)');
+      }
+    }
+
+    function updateExpressionInfo(exp) {
+      const info = EXPRESSIONS[exp];
+      const box = document.getElementById('expressionInfoBox');
+      if (box && info) box.innerHTML = `<div class="callout-title">${info.label}</div><p>${info.desc}</p>`;
+    }
+
+    function animateNervousToCalm() {
+      setExpression('nervous');
+      const box = document.getElementById('expressionInfoBox');
+      if (box) box.innerHTML = `<div class="callout-title">🔄 রূপান্তর চলছে: Nervous → Calm...</div><p>১. গভীর শ্বাস নিন... কাঁধ নিচে নামান... ২. এবার শান্ত ও স্থির অবস্থায় আসুন।</p>`;
+      setTimeout(() => setExpression('calm'), 1400);
+      setTimeout(() => setExpression('confident'), 2700);
+    }
+
+    function toggleTalkingMode() {
+      state.isTalking = !state.isTalking;
+      const btn = document.getElementById('talkToggleBtn');
+      if (btn) {
+        btn.classList.toggle('selected', state.isTalking);
+        btn.textContent = state.isTalking ? '🔇 কথা বলা থামান' : '🗣️ ক্যামেরায় কথা বলার মোড';
+      }
+      if (state.isTalking) startTalkingInterval();
+      else { stopTalkingInterval(); applyExpressionToSVG(state.currentExpression); }
+    }
+
+    function startTalkingInterval() {
+      stopTalkingInterval();
+      const root = document.getElementById('avatarRoot');
+      if (root) root.classList.add('talking-head');
+      talkingTimer = setInterval(() => {
+        talkOpen = !talkOpen;
+        const mouthFill = document.getElementById('mouthFill');
+        const catOpenMouth = document.getElementById('catOpenMouth');
+        if (state.avatarType === 'human' && mouthFill) {
+          mouthFill.setAttribute('d', talkOpen ? 'M113 156 Q130 175 147 156 Q130 160 113 156 Z' : 'M113 158 Q130 164 147 158 Z');
+          mouthFill.setAttribute('opacity', talkOpen ? '0.9' : '0.25');
+        } else if (state.avatarType === 'cat' && catOpenMouth) {
+          catOpenMouth.setAttribute('ry', talkOpen ? '7.5' : '1.5');
+          catOpenMouth.setAttribute('opacity', talkOpen ? '0.9' : '0.35');
+        }
+      }, 210);
+    }
+
+    function stopTalkingInterval() {
+      if (talkingTimer) { clearInterval(talkingTimer); talkingTimer = null; }
+      const root = document.getElementById('avatarRoot');
+      if (root) root.classList.remove('talking-head');
+    }
+
+    /* =====================================================================
+       TELEPROMPTER STUDIO (MODULE 07)
+       ===================================================================== */
+    let tpRunning = false;
+    let tpOffset = 0;
+    let tpSpeed = 1.1;
+    let tpRaf = null;
+
+    function toggleTeleprompter() {
+      const btn = document.getElementById('tpPlayBtn');
+      if (tpRunning) {
+        stopTeleprompter();
+        if (btn) btn.textContent = '▶ Resume Scroll';
+      } else {
+        tpRunning = true;
+        if (btn) btn.textContent = '⏸ Pause';
+        runTeleprompter();
+      }
+    }
+
+    function runTeleprompter() {
+      if (!tpRunning) return;
+      const track = document.getElementById('tpTrack');
+      if (!track) { tpRunning = false; return; }
+      tpOffset += tpSpeed;
+      if (tpOffset > track.scrollHeight - 60) tpOffset = 0;
+      track.style.transform = `translateY(-${tpOffset}px)`;
+      tpRaf = requestAnimationFrame(runTeleprompter);
+    }
+
+    function stopTeleprompter() {
+      tpRunning = false;
+      if (tpRaf) cancelAnimationFrame(tpRaf);
+    }
+
+    function resetTeleprompter() {
+      stopTeleprompter();
+      tpOffset = 0;
+      const track = document.getElementById('tpTrack');
+      const btn = document.getElementById('tpPlayBtn');
+      if (track) track.style.transform = 'translateY(0px)';
+      if (btn) btn.textContent = '▶ Start Scroll';
+    }
+
+    function setTpSpeed(spd, btnEl) {
+      tpSpeed = spd;
+      btnEl.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('selected'));
+      btnEl.classList.add('selected');
+    }
+
+    /* =====================================================================
+       VOICE, BREATHING, BODY, EYE, STORY, MISTAKES, TIMERS, SCORECARD
+       ===================================================================== */
+    function setVoiceTone(tone, btnEl) {
+      state.currentVoiceTone = tone;
+      document.querySelectorAll('#voiceToneBtns .btn').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      const info = VOICE_TONES[tone];
+      document.getElementById('voiceToneOutput').innerHTML = `<div class="callout-title">${info.title}</div><p>${info.text}</p>`;
+    }
+
+    function speakDemoSentence() {
+      const bars = document.getElementById('voiceWaveBars');
+      const tone = VOICE_TONES[state.currentVoiceTone] || VOICE_TONES.normal;
+      if (bars) bars.classList.add('playing');
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance('আজ আমি আপনাদের একটি গুরুত্বপূর্ণ বিষয় শেখাব।');
+        utter.lang = 'bn-BD'; utter.rate = tone.rate; utter.pitch = tone.pitch;
+        utter.onend = () => { if (bars) bars.classList.remove('playing'); };
+        utter.onerror = () => { if (bars) bars.classList.remove('playing'); };
+        window.speechSynthesis.speak(utter);
+        setTimeout(() => { if (bars) bars.classList.remove('playing'); }, 3500);
+      } else {
+        setTimeout(() => { if (bars) bars.classList.remove('playing'); }, 2200);
+      }
+    }
+
+    let breathInterval = null, breathRunning = false, breathTick = 0;
+    function toggleBreathing() {
+      const btn = document.getElementById('breathToggleBtn');
+      if (breathRunning) { clearInterval(breathInterval); breathRunning = false; if (btn) btn.textContent = 'Resume Breathing'; }
+      else { breathRunning = true; if (btn) btn.textContent = 'Pause'; runBreathStep(); breathInterval = setInterval(runBreathStep, 1000); }
+    }
+    function runBreathStep() {
+      const circle = document.getElementById('breathCircle'), phaseEl = document.getElementById('breathPhaseText'), secEl = document.getElementById('breathSecText');
+      if (!circle || !phaseEl) { clearInterval(breathInterval); breathRunning = false; return; }
+      const cycleSec = breathTick % 12;
+      if (cycleSec < 4) { phaseEl.textContent = 'Inhale (নিন)'; secEl.textContent = `${4 - cycleSec}s`; circle.style.transform = 'scale(1.55)'; }
+      else if (cycleSec < 6) { phaseEl.textContent = 'Hold (রাখুন)'; secEl.textContent = `${6 - cycleSec}s`; circle.style.transform = 'scale(1.55)'; }
+      else { phaseEl.textContent = 'Exhale (ছাড়ুন)'; secEl.textContent = `${12 - cycleSec}s`; circle.style.transform = 'scale(1.0)'; }
+      breathTick++;
+    }
+    function resetBreathing() {
+      clearInterval(breathInterval); breathRunning = false; breathTick = 0;
+      const circle = document.getElementById('breathCircle'), phaseEl = document.getElementById('breathPhaseText'), secEl = document.getElementById('breathSecText'), btn = document.getElementById('breathToggleBtn');
+      if (circle) circle.style.transform = 'scale(1.0)';
+      if (phaseEl) phaseEl.textContent = 'Ready'; if (secEl) secEl.textContent = '4-2-6'; if (btn) btn.textContent = 'Start Breathing';
+    }
+
+    function setBodyPose(pose, btnEl) {
+      document.querySelectorAll('#bodyPoseBtns .btn').forEach(b => b.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+      const leftArm = document.getElementById('leftArm'), rightArm = document.getElementById('rightArm'), torso = document.getElementById('bodyTorso'), head = document.getElementById('bodyHeadGroup'), fb = document.getElementById('bodyPoseFeedback');
+      if (!leftArm || !rightArm) return;
+      torso.setAttribute('transform', 'translate(0,0) rotate(0 120 140)'); head.setAttribute('transform', 'translate(0,0)');
+      const map = {
+        good: { l: 'M86 102 Q66 135 76 168', r: 'M154 102 Q174 135 164 168', cls: 'callout green', title: '✅ Good Posture (আদর্শ অবস্থান)', desc: 'মাথা ও মেরুদণ্ড সোজা, কাঁধ রিল্যাক্সড এবং দুই পায়ের মধ্যে স্বাভাবিক দূরত্ব। এটি তাৎক্ষণিকভাবে আত্মবিশ্বাস প্রকাশ করে।' },
+        slouch: { l: 'M90 108 Q76 144 86 174', r: 'M150 108 Q166 144 156 174', torsoTransform: 'translate(0, 8) rotate(5 120 140)', headTransform: 'translate(6, 10)', cls: 'callout amber', title: '⚠️ Slouching (কুঁজো হয়ে দাঁড়ানো)', desc: 'কাঁধ ঝুলে পড়লে ক্লান্তি ও আত্মবিশ্বাসের অভাব ফুটে ওঠে। দর্শকের মনোযোগ দ্রুত কমে যায়।' },
+        crossed: { l: 'M86 102 Q96 136 144 134', r: 'M154 102 Q144 142 96 138', cls: 'callout amber', title: '⚠️ Crossed Arms (হাত গুটিয়ে রাখা)', desc: 'হাত বুকের ওপর বাঁধা থাকলে দর্শকের মনে হয় আপনি দূরত্ব বজায় রাখছেন বা ডিফেন্সিভ অবস্থায় আছেন।' },
+        open: { l: 'M86 102 Q48 124 44 96', r: 'M154 102 Q192 124 196 96', cls: 'callout cyan', title: '🌟 Open Gestures (উন্মুক্ত হাত)', desc: 'হাতের তালু খোলা রেখে বক্তব্যের সাথে মিলিয়ে হাত নাড়লে কথা বেশি বিশ্বাসযোগ্য ও প্রাণবন্ত শোনায়।' },
+        pocket: { l: 'M86 102 Q74 140 94 164', r: 'M154 102 Q166 140 146 164', cls: 'callout amber', title: '❌ Hands in Pocket (পকেটে হাত)', desc: 'ক্যামেরা বা মঞ্চে পকেটে হাত ঢুকিয়ে রাখা অপেশাদার ও অমনোযোগী ভঙ্গি প্রকাশ করে।' }
+      };
+      const cfg = map[pose];
+      leftArm.setAttribute('d', cfg.l); rightArm.setAttribute('d', cfg.r);
+      if (cfg.torsoTransform) torso.setAttribute('transform', cfg.torsoTransform);
+      if (cfg.headTransform) head.setAttribute('transform', cfg.headTransform);
+      fb.className = cfg.cls; fb.innerHTML = `<div class="callout-title">${cfg.title}</div><p>${cfg.desc}</p>`;
+    }
+
+    function setEyeTarget(target) {
+      ['lens', 'screen', 'off'].forEach(t => { const b = document.getElementById(`eyeBtn_${t}`); if (b) b.classList.toggle('selected', t === target); });
+      const line = document.getElementById('sightLine'), pupil = document.getElementById('simPupil'), box = document.getElementById('eyeFeedbackBox');
+      if (!line || !pupil) return;
+      if (target === 'lens') {
+        line.setAttribute('x2', '195'); line.setAttribute('y2', '80'); line.setAttribute('stroke', '#22C55E'); pupil.setAttribute('cy', '100');
+        box.className = 'callout green'; box.innerHTML = `<div class="callout-title">✅ Best Practice: Look Directly at the Camera Lens</div><p>সরাসরি লেন্সে তাকালে দর্শকের মনে হবে আপনি ঠিক তাঁর চোখের দিকে তাকিয়ে কথা বলছেন।</p>`;
+      } else if (target === 'screen') {
+        line.setAttribute('x2', '210'); line.setAttribute('y2', '128'); line.setAttribute('stroke', '#F59E0B'); pupil.setAttribute('cy', '103');
+        box.className = 'callout amber'; box.innerHTML = `<div class="callout-title">⚠️ Common Mistake: Looking at Preview Screen</div><p>নিজের চেহারা দেখতে থাকলে ভিডিওতে মনে হবে আপনি দর্শকের দিকে নয়, একটু নিচে বা পাশে তাকিয়ে আছেন।</p>`;
+      } else {
+        line.setAttribute('x2', '224'); line.setAttribute('y2', '175'); line.setAttribute('stroke', '#EF4444'); pupil.setAttribute('cy', '105');
+        box.className = 'callout amber'; box.innerHTML = `<div class="callout-title">❌ Avoid: Looking Off-Camera / Floor</div><p>বারবার নোট বা নিচে তাকালে আত্মবিশ্বাসের ঘাটতি ও প্রস্তুতির অভাব মনে হয়।</p>`;
+      }
+    }
+
+    function hydrateCameraChallenges() {
+      const wrap = document.getElementById('cameraChallengeList');
+      if (!wrap) return;
+      wrap.innerHTML = CAMERA_CHALLENGES.map(item => {
+        const done = state.cameraChallengeDone.includes(item.id);
+        return `<div class="check-item ${done ? 'checked' : ''}" onclick="toggleCameraChallenge('${item.id}')">
+          <input type="checkbox" ${done ? 'checked' : ''} aria-label="${item.level}" style="margin-top:4px; accent-color:var(--success);" />
+          <div><strong style="color:var(--text-strong);">${item.level}:</strong> <span style="color:var(--text-soft);">${item.text}</span></div>
+        </div>`;
+      }).join('');
+    }
+    function toggleCameraChallenge(id) {
+      state.cameraChallengeDone = state.cameraChallengeDone.includes(id) ? state.cameraChallengeDone.filter(x => x !== id) : [...state.cameraChallengeDone, id];
+      hydrateCameraChallenges();
+    }
+
+    function hydrateStoryBuilder() {
+      const bar = document.getElementById('storyStepsBar'), out = document.getElementById('storyStepOutput');
+      if (!bar || !out) return;
+      bar.innerHTML = STORY_STEPS.map((s, i) => `<button class="story-step-btn ${i === state.currentStoryStep ? 'active' : ''}" onclick="selectStoryStep(${i})">${s.key}</button>`).join('');
+      const cur = STORY_STEPS[state.currentStoryStep];
+      out.innerHTML = `<div class="callout-title">${cur.title}</div><p style="margin-bottom:8px;">${cur.explain}</p>
+        <div class="inner-box"><span class="en" style="font-size:0.72rem; color:var(--secondary); font-weight:700;">VIDEO EDITING EXAMPLE</span><p style="color:var(--text-strong); font-weight:600; margin-top:4px;">${cur.example}</p></div>`;
+    }
+    function selectStoryStep(i) { state.currentStoryStep = i; hydrateStoryBuilder(); }
+
+    function hydrateMistakeSimulator() {
+      const btns = document.getElementById('mistakeScenarioBtns'), area = document.getElementById('mistakeQuizArea');
+      if (!btns || !area) return;
+      btns.innerHTML = MISTAKE_SCENARIOS.map((s, i) => `<button class="btn ${i === state.currentMistakeIdx ? 'selected' : ''}" onclick="selectMistakeScenario(${i})">${s.title}</button>`).join('');
+      const sc = MISTAKE_SCENARIOS[state.currentMistakeIdx];
+      area.innerHTML = `<p style="font-weight:600; color:var(--text-strong); margin-bottom:14px;">পরিস্থিতি: ${sc.situation}</p>
+        <div id="mistakeOptionsWrap">${sc.options.map((opt, idx) => `<button class="quiz-opt" onclick="checkMistakeAnswer(${idx})"><span class="en" style="font-weight:700; color:var(--secondary);">0${idx + 1}</span><span>${opt.text}</span></button>`).join('')}</div>
+        <div id="mistakeFeedbackMsg"></div>`;
+    }
+    function selectMistakeScenario(i) { state.currentMistakeIdx = i; hydrateMistakeSimulator(); }
+    function checkMistakeAnswer(optIdx) {
+      const opt = MISTAKE_SCENARIOS[state.currentMistakeIdx].options[optIdx];
+      document.querySelectorAll('#mistakeOptionsWrap .quiz-opt').forEach((b, i) => {
+        b.classList.remove('correct', 'wrong');
+        if (i === optIdx) b.classList.add(opt.ok ? 'correct' : 'wrong');
+      });
+      document.getElementById('mistakeFeedbackMsg').innerHTML = `<div class="callout ${opt.ok ? 'green' : 'amber'}" style="margin-top:10px; margin-bottom:0;"><div class="callout-title">${opt.ok ? '✅ সঠিক সিদ্ধান্ত!' : '💡 আরেকবার ভাবুন'}</div><p>${opt.feedback}</p></div>`;
+    }
+
+    let challengeSec = 60, challengeInterval = null;
+    function generateSpeakingTopic() {
+      const display = document.getElementById('randomTopicDisplay');
+      if (display) display.textContent = RANDOM_TOPICS[Math.floor(Math.random() * RANDOM_TOPICS.length)];
+    }
+    function toggleChallengeTimer() {
+      const btn = document.getElementById('challengeStartBtn');
+      if (challengeInterval) { clearInterval(challengeInterval); challengeInterval = null; if (btn) btn.textContent = 'Resume'; }
+      else {
+        if (challengeSec <= 0) challengeSec = 60;
+        if (btn) btn.textContent = 'Pause';
+        challengeInterval = setInterval(() => {
+          challengeSec--;
+          const disp = document.getElementById('challengeTimerDisplay');
+          if (!disp) { clearInterval(challengeInterval); challengeInterval = null; return; }
+          disp.textContent = `${String(Math.floor(challengeSec / 60)).padStart(2, '0')}:${String(challengeSec % 60).padStart(2, '0')}`;
+          if (challengeSec <= 10) disp.style.color = 'var(--danger)';
+          if (challengeSec <= 0) { clearInterval(challengeInterval); challengeInterval = null; disp.textContent = 'TIME UP!'; if (btn) btn.textContent = 'Start Challenge'; playChime(); }
+        }, 1000);
+      }
+    }
+    function resetChallengeTimer() {
+      clearInterval(challengeInterval); challengeInterval = null; challengeSec = 60;
+      const disp = document.getElementById('challengeTimerDisplay'), btn = document.getElementById('challengeStartBtn');
+      if (disp) { disp.textContent = '01:00'; disp.style.color = 'var(--text-strong)'; }
+      if (btn) btn.textContent = 'Start Challenge';
+    }
+
+    let quickSec = 60, quickBase = 60, quickInt = null;
+    function formatTime(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+    function quickTimerSet(sec) {
+      clearInterval(quickInt); quickInt = null; quickBase = sec; quickSec = sec;
+      document.getElementById('quickTimerDisplay').textContent = formatTime(sec);
+      document.getElementById('quickTimerToggleBtn').textContent = 'Start';
+    }
+    function quickTimerToggle() {
+      const btn = document.getElementById('quickTimerToggleBtn');
+      if (quickInt) { clearInterval(quickInt); quickInt = null; btn.textContent = 'Resume'; }
+      else {
+        if (quickSec <= 0) quickSec = quickBase;
+        btn.textContent = 'Pause';
+        quickInt = setInterval(() => {
+          quickSec--;
+          document.getElementById('quickTimerDisplay').textContent = formatTime(Math.max(0, quickSec));
+          if (quickSec <= 0) { clearInterval(quickInt); quickInt = null; btn.textContent = 'Start'; playChime(); }
+        }, 1000);
+      }
+    }
+    function quickTimerReset() { quickTimerSet(quickBase); }
+
+    const CRITERIA = [
+      { key: 'intro', label: '01. Introduction & Hook' },
+      { key: 'voice', label: '02. Voice Clarity & Tone' },
+      { key: 'eye', label: '03. Camera Eye Contact' },
+      { key: 'body', label: '04. Body Language & Posture' },
+      { key: 'face', label: '05. Facial Expression' },
+      { key: 'story', label: '06. Storytelling Structure' },
+      { key: 'conclusion', label: '07. Conclusion & CTA' }
+    ];
+    function hydrateScorecard() {
+      const wrap = document.getElementById('scorecardRows');
+      if (!wrap) return;
+      wrap.innerHTML = CRITERIA.map(c => `<div class="score-row">
+        <label for="sc_${c.key}" style="font-weight:600; color:var(--text-strong);">${c.label}</label>
+        <input id="sc_${c.key}" type="range" min="1" max="5" value="${state.scores[c.key]}" oninput="updateScore('${c.key}', this.value)" />
+        <span class="en" id="scVal_${c.key}" style="text-align:right; font-weight:700; color:var(--secondary);">${state.scores[c.key]} / 5</span>
+      </div>`).join('');
+      recalcTotalScore();
+    }
+    function updateScore(key, val) {
+      state.scores[key] = Number(val);
+      const valEl = document.getElementById(`scVal_${key}`);
+      if (valEl) valEl.textContent = `${val} / 5`;
+      recalcTotalScore();
+    }
+    function recalcTotalScore() {
+      const total = Object.values(state.scores).reduce((a, b) => a + b, 0);
+      const totalEl = document.getElementById('totalScoreDisplay'), badgeEl = document.getElementById('scoreGradeBadge'), fbEl = document.getElementById('scoreFeedbackText');
+      if (!totalEl) return;
+      totalEl.textContent = `${total} / 35`;
+      if (total >= 30) { badgeEl.className = 'tag green'; badgeEl.textContent = 'Pro Communicator 🌟'; fbEl.textContent = 'অসাধারণ! আপনি ক্যামেরা ও স্টেজ—দুই জায়গাতেই আত্মবিশ্বাসের সাথে দর্শককে প্রভাবিত করতে প্রস্তুত।'; }
+      else if (total >= 22) { badgeEl.className = 'tag cyan'; badgeEl.textContent = 'Rising Presenter 👍'; fbEl.textContent = 'খুব ভালো ভিত্তি তৈরি হয়েছে। প্রতিদিন ১৫ মিনিটের রুটিন চালিয়ে গেলে আপনি প্রো লেভেলে পৌঁছে যাবেন।'; }
+      else { badgeEl.className = 'tag amber'; badgeEl.textContent = 'Needs Daily Practice 💪'; fbEl.textContent = 'ভালো শুরু! ১-মিনিট ক্যামেরা চ্যালেঞ্জ ও ব্রিদিং ব্যায়াম নিয়মিত করলে দ্রুত উন্নতি দেখতে পাবেন।'; }
+    }
+    function resetScores() { Object.keys(state.scores).forEach(k => state.scores[k] = 3); hydrateScorecard(); }
+
+    /* =====================================================================
+       GLOBAL EVENTS
+       ===================================================================== */
+    function bindGlobalEvents() {
+      document.getElementById('prevBtn').addEventListener('click', () => goToModule(state.currentIndex - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => { if (state.currentIndex < MODULES.length - 1) goToModule(state.currentIndex + 1); });
+      document.getElementById('completeBtn').addEventListener('click', toggleModuleComplete);
+      document.getElementById('themeSwitchBtn').addEventListener('click', cycleTheme);
+
+      document.getElementById('shareLinkBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(() => showToast('Link copied! স্টুডেন্টদের শেয়ার করতে পারেন।'));
+        } else {
+          showToast('URL: ' + url);
+        }
+      });
+
+      document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+        const shell = document.getElementById('appShell');
+        if (window.innerWidth <= 860) shell.classList.toggle('mobile-sidebar-open');
+        else shell.classList.toggle('hide-sidebar');
+      });
+
+      document.getElementById('toggleRightBtn').addEventListener('click', (e) => {
+        document.getElementById('appShell').classList.toggle('hide-right');
+        e.currentTarget.classList.toggle('active');
+      });
+
+      document.getElementById('projectorModeBtn').addEventListener('click', (e) => {
+        document.body.classList.toggle('projector-mode');
+        e.currentTarget.classList.toggle('active');
+      });
+
+      document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        state.completed = []; localStorage.removeItem(STORAGE_KEY);
+        updateCompleteBtnUI(); updateProgressUI(); renderSidebar(); showToast('Progress reset');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') goToModule(state.currentIndex + 1);
+        if (e.key === 'ArrowLeft') goToModule(state.currentIndex - 1);
+        if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+        if (e.key === 't' || e.key === 'T') cycleTheme();
+      });
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    init();
+  </script>
+</body>
