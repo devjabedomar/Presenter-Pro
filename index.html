@@ -372,6 +372,10 @@ body.laser-on #laserDot{display:block}
                 <span class="pill" id="recStatus">অপেক্ষমাণ</span>
               </div>
               <audio id="recPlayer" controls style="width:100%;display:none;margin-top:8px"></audio>
+<div id="recActions" style="display:none;gap:8px;margin-top:8px;flex-wrap:wrap">
+  <a id="recDl" class="btn" download="voice-practice.webm">⬇️ সেভ করুন</a>
+  <button class="btn" onclick="resetMicRecord()">🗑️ রেকর্ডিং রিসেট</button>
+</div>
             </div>
             <div class="card">
               <h3>কাস্টম / AI অডিও (MP3/WAV) লোড করুন</h3>
@@ -830,7 +834,7 @@ function cycleTheme(){themeIdx=(themeIdx+1)%THEMES.length;applyTheme();}applyThe
 
 function goHome(){goTo('home')}
 function goTo(id){
-  current=id;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  current=id;localStorage.setItem('pp_last_cat',id);document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+id).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.target===id));
   document.getElementById('sidebar').classList.remove('open');
@@ -841,6 +845,7 @@ function goTo(id){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function switchTab(cat,idx,btn){
+  localStorage.setItem('pp_last_tab_'+cat,idx);
   const parent=document.getElementById('view-'+cat);
   parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
   parent.querySelectorAll('.subpane').forEach((p,i)=>p.classList.toggle('active',i===idx));
@@ -862,7 +867,13 @@ function renderProgress(){
   const pct=Math.round((completed.length/ORDER.length)*100);
   document.getElementById('progBar').style.width=pct+'%';document.getElementById('progText').textContent=pct+'% সম্পন্ন';
 }
-renderProgress();goHome();
+renderProgress();
+const lastCat=localStorage.getItem('pp_last_cat')||'home';
+if(lastCat!=='home'&&document.getElementById('view-'+lastCat)){
+  goTo(lastCat);
+  const lt=localStorage.getItem('pp_last_tab_'+lastCat);
+  if(lt!==null){const b=document.querySelectorAll('#view-'+lastCat+' .tab-btn')[Number(lt)];if(b)switchTab(lastCat,Number(lt),b);}
+}else{goHome();}
 
 let classSec=0;setInterval(()=>{classSec++;document.getElementById('clockTxt').textContent=`${String(Math.floor(classSec/60)).padStart(2,'0')}:${String(classSec%60).padStart(2,'0')}`;},1000);
 function toggleLaser(){document.body.classList.toggle('laser-on');document.getElementById('laserBtn').classList.toggle('active');}
@@ -951,10 +962,11 @@ async function toggleMicRecord(){
     const stream=await navigator.mediaDevices.getUserMedia({audio:true});
     recChunks=[];mediaRec=new MediaRecorder(stream);
     mediaRec.ondataavailable=e=>recChunks.push(e.data);
-    mediaRec.onstop=()=>{const blob=new Blob(recChunks,{type:'audio/webm'});pl.src=URL.createObjectURL(blob);pl.style.display='block';stream.getTracks().forEach(t=>t.stop());};
+    mediaRec.onstop=()=>{const blob=new Blob(recChunks,{type:'audio/webm'});if(pl.src)URL.revokeObjectURL(pl.src);const u=URL.createObjectURL(blob);pl.src=u;pl.style.display='block';document.getElementById('recDl').href=u;document.getElementById('recActions').style.display='flex';stream.getTracks().forEach(t=>t.stop());};
     mediaRec.start();recOn=true;btn.textContent='⏹️ রেকর্ডিং থামান';btn.classList.add('danger');st.textContent='🔴 রেকর্ড হচ্ছে...';
   }catch(err){st.textContent='মাইক্রোফোন অনুমতি পাওয়া যায়নি (HTTPS/অনুমতি চেক করুন)';}
 }
+function resetMicRecord(){const pl=document.getElementById('recPlayer');if(pl.src)URL.revokeObjectURL(pl.src);pl.removeAttribute('src');pl.style.display='none';document.getElementById('recActions').style.display='none';document.getElementById('recBtn').textContent='🎙️ রেকর্ড শুরু';document.getElementById('recStatus').textContent='অপেক্ষমাণ';}
 function loadCustomAudio(inp){if(inp.files[0]){const p=document.getElementById('customAudioPlayer');p.src=URL.createObjectURL(inp.files[0]);p.style.display='block';}}
 
 // Non-verbal & Eye Contact
@@ -1057,3 +1069,4 @@ renderScore();
 </script>
 </body>
 </html>
+
