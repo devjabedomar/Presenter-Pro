@@ -11,7 +11,7 @@
 :root,[data-theme="midnight"]{
   --bg:#090d16;--bg2:#101726;--card:#151e31;--card2:#1c2740;--border:rgba(148,163,184,.16);
   --text:#f1f5f9;--muted:#94a3b8;--accent:#6366f1;--accent2:#22d3ee;--good:#10b981;--warn:#f59e0b;--bad:#ef4444;
-  --shadow:0 12px 30px rgba(0,0,0,.38);--sidebar-w:255px;
+  --shadow:0 12px 30px rgba(0,0,0,.38);--sidebar-w:250px;--right-w:280px;
 }
 [data-theme="daylight"]{
   --bg:#f4f7fb;--bg2:#ffffff;--card:#ffffff;--card2:#eef2f7;--border:rgba(15,23,42,.12);
@@ -45,50 +45,55 @@ button{cursor:pointer;border:none;background:none}
 .btn.danger{background:rgba(239,68,68,.18);border-color:var(--bad);color:var(--bad)}
 .pill{padding:3px 10px;border-radius:999px;font-size:.78rem;background:var(--card2);border:1px solid var(--border);color:var(--muted);display:inline-flex;align-items:center;gap:5px}
 .app-shell{display:flex;flex:1;min-height:calc(100vh - 58px);position:relative}
-.sidebar{width:var(--sidebar-w);min-width:210px;max-width:380px;background:var(--bg2);border-right:1px solid var(--border);padding:12px 9px;display:flex;flex-direction:column;gap:5px;flex-shrink:0;overflow-y:auto;transition:width .22s,transform .25s}
-.resizer{width:5px;cursor:col-resize;background:transparent;transition:.2s;flex-shrink:0}
-.resizer:hover,.resizer.dragging{background:var(--accent)}
-body.hide-left .sidebar,body.hide-left .resizer{display:none}
-body.hide-right .takeaways-panel{display:none}
-.nav-item{width:100%;text-align:left;padding:9px 10px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem;font-weight:500;color:var(--muted);transition:.18s;border:1px solid transparent}
-.nav-item-left{display:flex;align-items:center;gap:9px;min-width:0}
+.sidebar{width:var(--sidebar-w);min-width:170px;max-width:480px;background:var(--bg2);border-right:1px solid var(--border);padding:12px 9px;display:flex;flex-direction:column;gap:5px;flex-shrink:0;overflow-y:auto}
+.resizer{width:7px;cursor:col-resize;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .18s;position:relative;z-index:10}
+.resizer::after{content:'';width:2px;height:38px;border-radius:2px;background:var(--border);transition:.18s}
+.resizer:hover,.resizer.dragging{background:rgba(99,102,241,.18)}
+.resizer:hover::after,.resizer.dragging::after{background:var(--accent);height:64px}
+body.hide-left .sidebar,body.hide-left #resizerLeft{display:none}
+body.hide-right .takeaways-panel,body.hide-right #resizerRight{display:none}
+.nav-item{width:100%;text-align:left;padding:9px 10px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.89rem;font-weight:500;color:var(--muted);transition:.18s;border:1px solid transparent}
+.nav-item-left{display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-item:hover{background:var(--card);color:var(--text)}
 .nav-item.active{background:var(--card2);color:var(--text);border-color:var(--accent);font-weight:600}
 .nav-done{color:var(--good);font-size:.82rem;display:none}
 .nav-item.completed .nav-done{display:inline}
 .center-wrap{flex:1;display:flex;min-width:0}
-.main{flex:1;padding:26px 30px;min-width:0;max-width:980px;margin:0 auto}
-.takeaways-panel{width:270px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);padding:15px;display:flex;flex-direction:column;gap:13px;overflow-y:auto}
+.main{flex:1;padding:26px 32px;min-width:0;max-width:1160px;margin:0 auto;width:100%}
+.takeaways-panel{width:var(--right-w);min-width:190px;max-width:480px;flex-shrink:0;background:var(--bg2);border-left:1px solid var(--border);padding:15px;display:flex;flex-direction:column;gap:13px;overflow-y:auto}
 .tk-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
 .tk-card h4{font-size:.92rem;color:var(--accent2);margin-bottom:8px;display:flex;align-items:center;gap:7px}
 .tk-list{padding-left:16px;display:flex;flex-direction:column;gap:7px}
 .tk-list li{font-size:.88rem;line-height:1.6;color:var(--text)}
-.tk-note{width:100%;min-height:95px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px;font-size:.87rem;resize:vertical}
+.tk-note{width:100%;min-height:105px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px;font-size:.87rem;resize:vertical}
 .view{display:none;animation:fadeUp .28s ease}
 .view.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:16px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px}
-h1{font-size:1.72rem;line-height:1.35;margin-bottom:12px;display:flex;align-items:center;gap:10px}
-h3{font-size:1.1rem;margin-bottom:9px;color:var(--accent2);display:flex;align-items:center;gap:7px}
-p,li{line-height:1.8;color:var(--text);font-size:1.03rem}
-.card ul{padding-left:20px;display:flex;flex-direction:column;gap:7px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px;border-top:2px solid rgba(99,102,241,.22)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+h1{font-size:1.72rem;line-height:1.35;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.h1-badge{width:38px;height:38px;border-radius:11px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.35);color:var(--accent2);display:grid;place-items:center;flex-shrink:0}
+h3{font-size:1.1rem;margin-bottom:10px;color:var(--accent2);display:flex;align-items:center;gap:7px}
+p,li{line-height:1.82;color:var(--text);font-size:1.03rem}
+.card ul{padding-left:20px;display:flex;flex-direction:column;gap:8px}
 .muted{color:var(--muted);font-size:.92rem}
-.hero{background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(34,211,238,.10));border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:18px}
+.hero{background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(34,211,238,.10));border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:18px}
 .prog-wrap{height:9px;background:var(--card2);border-radius:999px;overflow:hidden;margin:10px 0}
 .prog-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--good));transition:width .4s}
-.home-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;text-align:left;transition:.2s;display:flex;flex-direction:column;gap:6px}
+.home-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:left;transition:.2s;display:flex;flex-direction:column;gap:6px}
 .home-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .home-card-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-.tab-btn{padding:6px 13px;border-radius:9px;background:var(--card2);border:1px solid var(--border);font-size:.86rem;font-weight:600;color:var(--muted);transition:.18s}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tab-btn{padding:7px 14px;border-radius:9px;background:var(--card2);border:1px solid var(--border);font-size:.87rem;font-weight:600;color:var(--muted);transition:.18s}
 .tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .subpane{display:none}.subpane.active{display:block;animation:fadeUp .22s ease}
-table.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
-table.cmp th,table.cmp td{padding:10px 12px;border:1px solid var(--border);text-align:left;vertical-align:top;line-height:1.65}
+table.cmp{width:100%;border-collapse:collapse;margin-top:10px;font-size:.96rem}
+table.cmp th,table.cmp td{padding:11px 13px;border:1px solid var(--border);text-align:left;vertical-align:top;line-height:1.65}
 table.cmp th{background:var(--card2);color:var(--accent2)}
-.quote-box{padding:13px 16px;border-left:4px solid var(--accent);background:var(--card2);border-radius:0 12px 12px 0;margin:12px 0;font-size:.98rem;line-height:1.72}
+.quote-box{padding:14px 17px;border-left:4px solid var(--accent);background:var(--card2);border-radius:0 12px 12px 0;margin:12px 0;font-size:.98rem;line-height:1.75}
+.mini-stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px}
+.mini-stat strong{display:block;color:var(--accent2);margin-bottom:4px;font-size:.96rem}
 .svg-stage{background:var(--bg2);border:1px solid var(--border);border-radius:15px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:245px;position:relative;overflow:hidden}
 .wave{display:flex;align-items:center;justify-content:center;gap:4px;height:38px;margin:8px 0}
 .wave span{width:5px;height:9px;border-radius:4px;background:var(--accent2);transition:.15s}
@@ -114,11 +119,13 @@ body.laser-on{cursor:none}
 body.laser-on #laserDot{display:block}
 .speech-bubble{background:var(--accent);color:#fff;padding:7px 13px;border-radius:12px;font-size:.9rem;font-weight:600;margin-bottom:8px;animation:fadeUp .22s}
 .inp{width:100%;padding:9px 11px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-top:5px;font-size:.94rem}
+.sc-grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:10px;border-top:1px solid var(--border)}
+.sc-chip{font-size:.7rem;padding:2px 6px;border-radius:6px;background:var(--card);border:1px solid var(--border);color:var(--muted)}
 .menu-toggle{display:none}
 @keyframes talkMouth{0%,100%{ry:2}50%{ry:7}}
 .talking-mouth{animation:talkMouth .24s infinite}
-@media(max-width:1120px){.center-wrap{flex-direction:column}.takeaways-panel{width:100%;border-left:none;border-top:1px solid var(--border)}}
-@media(max-width:860px){.menu-toggle{display:inline-flex}.main{padding:18px 16px}.sidebar{position:fixed;top:58px;bottom:0;left:0;z-index:50;transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.resizer{display:none}}
+@media(max-width:1120px){.center-wrap{flex-direction:column}.takeaways-panel{width:100%!important;border-left:none;border-top:1px solid var(--border)}#resizerRight{display:none}}
+@media(max-width:860px){.menu-toggle{display:inline-flex}.main{padding:18px 16px}.sidebar{position:fixed;top:58px;bottom:0;left:0;z-index:50;transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}#resizerLeft{display:none}}
 </style>
 </head>
 <body>
@@ -147,7 +154,7 @@ body.laser-on #laserDot{display:block}
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <button class="nav-item active" data-target="home" onclick="goHome()"><span class="nav-item-left"><span class="ico" data-ico="home"></span><span>একাডেমি হোম</span></span></button>
-    <div class="muted" style="padding:6px 10px;font-size:.76rem">৮টি মূল ক্যাটাগরি (৩৭+ স্কিল)</div>
+    <div class="muted" style="padding:6px 10px;font-size:.76rem">৮টি মূল ক্যাটাগরি</div>
     <button class="nav-item" data-target="cat1" onclick="goTo('cat1')"><span class="nav-item-left"><span class="ico" data-ico="video"></span><span>প্রেজেন্টেশনের ভিত্তি</span></span><span class="nav-done">✔</span></button>
     <button class="nav-item" data-target="cat2" onclick="goTo('cat2')"><span class="nav-item-left"><span class="ico" data-ico="brain"></span><span>আত্মবিশ্বাস ও সাইকোলজি</span></span><span class="nav-done">✔</span></button>
     <button class="nav-item" data-target="cat3" onclick="goTo('cat3')"><span class="nav-item-left"><span class="ico" data-ico="vol"></span><span>ভয়েস ও অডিও স্টুডিও</span></span><span class="nav-done">✔</span></button>
@@ -155,12 +162,12 @@ body.laser-on #laserDot{display:block}
     <button class="nav-item" data-target="cat5" onclick="goTo('cat5')"><span class="nav-item-left"><span class="ico" data-ico="file"></span><span>স্পিকিং ও টেলিপ্রম্পটার</span></span><span class="nav-done">✔</span></button>
     <button class="nav-item" data-target="cat6" onclick="goTo('cat6')"><span class="nav-item-left"><span class="ico" data-ico="book"></span><span>স্টোরিটেলিং ও বিল্ডার</span></span><span class="nav-done">✔</span></button>
     <button class="nav-item" data-target="cat7" onclick="goTo('cat7')"><span class="nav-item-left"><span class="ico" data-ico="brief"></span><span>প্রফেশনাল প্রেজেন্টেশন</span></span><span class="nav-done">✔</span></button>
-    <button class="nav-item" data-target="cat8" onclick="goTo('cat8')"><span class="nav-item-left"><span class="ico" data-ico="award"></span><span>অ্যাডভান্সড, অনুশীলন ও রুব্রিক</span></span><span class="nav-done">✔</span></button>
-    <div style="margin-top:auto;padding:8px;border-top:1px solid var(--border);font-size:.74rem;color:var(--muted)">
-      শর্টকাট: ← → নেভিগেট | T থিম | B ফোকাস | H হোম | L লেজার
+    <button class="nav-item" data-target="cat8" onclick="goTo('cat8')"><span class="nav-item-left"><span class="ico" data-ico="award"></span><span>অ্যাডভান্সড ও রুব্রিক</span></span><span class="nav-done">✔</span></button>
+    <div class="sc-grid">
+      <span class="sc-chip">← → পেজ</span><span class="sc-chip">T থিম</span><span class="sc-chip">B ফোকাস</span><span class="sc-chip">H হোম</span><span class="sc-chip">L লেজার</span><span class="sc-chip">F ফুলস্ক্রিন</span>
     </div>
   </aside>
-  <div class="resizer" id="resizer" title="টেনে সাইডবার ছোট-বড় করুন"></div>
+  <div class="resizer" id="resizerLeft" title="টেনে বাম কলাম ছোট-বড় করুন (ডাবল-ক্লিক = রিসেট)"></div>
 
   <div class="center-wrap">
     <main class="main">
@@ -188,9 +195,9 @@ body.laser-on #laserDot{display:block}
         </div>
       </section>
 
-      <!-- CAT 1: FUNDAMENTALS -->
+      <!-- CAT 1 -->
       <section class="view" id="view-cat1">
-        <h1><span class="ico" data-ico="video"></span> ১. প্রেজেন্টেশনের ভিত্তি (Fundamentals)</h1>
+        <h1><span class="h1-badge"><span class="ico" data-ico="video"></span></span> ১. প্রেজেন্টেশনের ভিত্তি (Fundamentals)</h1>
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab('cat1',0,this)">উদ্দেশ্য ও ধরন</button>
           <button class="tab-btn" onclick="switchTab('cat1',1,this)">কাঠামো ও প্রস্তুতি</button>
@@ -198,26 +205,43 @@ body.laser-on #laserDot{display:block}
         </div>
         <div class="subpane active" id="cat1-0">
           <div class="card">
-            <h3>প্রেজেন্টেশন আসলে কী এবং এর ৫টি ধরন</h3>
-            <p>প্রেজেন্টেশন মানে মুখস্থ বলা নয়—বরং নির্দিষ্ট উদ্দেশ্য নিয়ে শ্রোতার উপযোগী করে বার্তা পৌঁছে দেওয়া।</p>
+            <h3>প্রেজেন্টেশন আসলে কী এবং এর ধরন</h3>
+            <p>প্রেজেন্টেশন মানে মুখস্থ তথ্য বলে যাওয়া নয়—বরং নির্দিষ্ট উদ্দেশ্য নিয়ে শ্রোতার উপযোগী করে বার্তা পৌঁছে দেওয়া এবং তাদের সাথে সংযোগ তৈরি করা।</p>
             <table class="cmp">
-              <tr><th>ধরন</th><th>মূল উদ্দেশ্য</th><th>উদাহরণ</th></tr>
+              <tr><th>ধরন</th><th>মূল উদ্দেশ্য</th><th>বাস্তব উদাহরণ</th></tr>
               <tr><td><strong>Informative / Educational</strong></td><td>সহজভাবে জ্ঞান বা স্কিল শেখানো</td><td>ভিডিও এডিটিং টিউটোরিয়াল, ক্লাস লেকচার</td></tr>
-              <tr><td><strong>Persuasive</strong></td><td>শ্রোতাকে কোনো সিদ্ধান্তে রাজি করানো</td><td>ক্লায়েন্টকে প্রজেক্টের বাজেট বোঝানো</td></tr>
-              <tr><td><strong>Business / Client</strong></td><td>কাজের ভ্যালু ও সমাধান তুলে ধরা</td><td>ফ্রিল্যান্সার পোর্টফোলিও পিচ</td></tr>
-              <tr><td><strong>Academic / Project</strong></td><td>গবেষণা বা কাজের ফলাফল দেখানো</td><td>ভার্সিটি থিসিস বা কোর্স প্রজেক্ট ডিফেন্স</td></tr>
+              <tr><td><strong>Persuasive</strong></td><td>শ্রোতাকে কোনো সিদ্ধান্তে বা আইডিয়ায় রাজি করানো</td><td>ক্লায়েন্টকে প্রজেক্টের বাজেট বোঝানো</td></tr>
+              <tr><td><strong>Business / Client</strong></td><td>কাজের ভ্যালু, ROI ও সমাধান তুলে ধরা</td><td>ফ্রিল্যান্সার পোর্টফোলিও ও সার্ভিস পিচ</td></tr>
+              <tr><td><strong>Academic / Project</strong></td><td>গবেষণা বা কাজের ফলাফল প্রদর্শন</td><td>ভার্সিটি থিসিস বা কোর্স প্রজেক্ট ডিফেন্স</td></tr>
             </table>
+          </div>
+          <div class="grid2">
+            <div class="card"><h3>ভালো প্রেজেন্টেশনের ৩টি মূল স্তম্ভ</h3><ul><li><strong>১. স্পষ্ট উদ্দেশ্য (Purpose):</strong> শ্রোতা শেষে কী জানবে বা করবে তা আগেই ঠিক করা।</li><li><strong>২. শ্রোতা-উপযোগী ভাষা:</strong> শ্রোতার জ্ঞান অনুযায়ী সহজ শব্দ ও উদাহরণ ব্যবহার।</li><li><strong>৩. সক্রিয় সংযোগ:</strong> শুধু স্লাইড না পড়ে দৃষ্টি ও কণ্ঠের মাধ্যমে শ্রোতাকে যুক্ত রাখা।</li></ul></div>
+            <div class="card"><h3>ভিডিও এডিটরদের বাড়তি সুবিধা</h3><ul><li>ক্লায়েন্টকে শুধু ফাইল না পাঠিয়ে ১ মিনিটের এক্সপ্লেইনার ভয়েস দিলে কাজ পাওয়ার সুযোগ বাড়ে।</li><li>অন-ক্যামেরা ভয়েস, পেসিং ও ভিজ্যুয়াল স্টোরিটেলিং একসাথে করতে পারলে পুরো ক্রিয়েটিভ প্রসেসে দক্ষ হওয়া যায়।</li></ul></div>
           </div>
         </div>
         <div class="subpane" id="cat1-1">
-          <div class="card">
-            <h3>Audience Analysis ও ৪ ধাপের প্রস্তুতি</h3>
-            <ul>
-              <li><strong>Audience Analysis:</strong> কথা বলার আগে ৪টি প্রশ্ন করুন—(১) শ্রোতা কারা? (২) তারা বিষয়টি কতটুকু জানে? (৩) তাদের আসল সমস্যা কী? (৪) শেষে তারা কী নিয়ে ফিরবে?</li>
-              <li><strong>প্রস্তুতি ও রিসার্চ:</strong> মূল বিষয়বস্তু জোগাড় করে সেটিকে ৪ অংশে ভাগ করুন: <strong>Opening → Introduction → Body → Conclusion</strong>।</li>
-              <li><strong>অন-ক্যামেরা বনাম লাইভ:</strong> ক্যামেরায় তাৎক্ষণিক প্রতিক্রিয়া না থাকায় অনেকের ডেলিভারি কিছুটা নিস্তেজ শোনাতে পারে—তাই সচেতনভাবে কণ্ঠে ও মুখে প্রাণ রাখতে হয়।</li>
-            </ul>
+          <div class="grid2">
+            <div class="card">
+              <h3>Audience Analysis-এর ৪টি জরুরি প্রশ্ন</h3>
+              <ul>
+                <li><strong>শ্রোতা কারা?</strong> (বয়স, পেশা ও আগ্রহ কী?)</li>
+                <li><strong>তারা বিষয়টি কতটুকু জানে?</strong> (নতুন নাকি অভিজ্ঞ?)</li>
+                <li><strong>তাদের মূল সমস্যা কোথায়?</strong> (তারা কী সমাধান খুঁজছে?)</li>
+                <li><strong>শেষে কী নিয়ে ফিরবে?</strong> (একটি শিক্ষা বা অ্যাকশন।)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>প্রেজেন্টেশনের ৪ ধাপের কাঠামো ও প্রস্তুতি</h3>
+              <ul>
+                <li><strong>১. Opening:</strong> প্রথম কয়েক সেকেন্ডে আগ্রহ তৈরি করা।</li>
+                <li><strong>২. Introduction:</strong> আজ কী শেখানো বা বলা হবে তার রোডম্যাপ।</li>
+                <li><strong>৩. Body:</strong> মূল ৩টি পয়েন্ট যুক্তি ও উদাহরণসহ ব্যাখ্যা।</li>
+                <li><strong>৪. Conclusion:</strong> মূল সারমর্ম ও পরবর্তী করণীয় (CTA)।</li>
+              </ul>
+            </div>
           </div>
+          <div class="card"><h3>প্রস্তুতি ও রিসার্চ চেকলিস্ট</h3><div class="grid3"><div class="mini-stat"><strong>১. তথ্য যাচাই</strong>ভুল তথ্য বা অনুমান বাদ দিয়ে নির্ভরযোগ্য উদাহরণ সংগ্রহ করুন।</div><div class="mini-stat"><strong>২. সময় ভাগ করা</strong>মোট সময়ের ১৫% শুরুতে, ৭০% মূল অংশে এবং ১৫% উপসংহারে রাখুন।</div><div class="mini-stat"><strong>৩. ব্যাকআপ প্ল্যান</strong>স্লাইড বা ইন্টারনেট না থাকলে মুখে কী বলবেন তা রেডি রাখুন।</div></div></div>
         </div>
         <div class="subpane" id="cat1-2">
           <div class="card">
@@ -227,15 +251,20 @@ body.laser-on #laserDot{display:block}
               <button class="btn" onclick="showAud('client',this)">ক্লায়েন্ট</button>
               <button class="btn" onclick="showAud('crowd',this)">বড় অডিয়েন্স / মঞ্চ</button>
             </div>
-            <div class="quote-box" id="audDemoBox"><strong>শিক্ষার্থীর সামনে (সহজ ও শেখানো টোন):</strong><br>"বন্ধুরা, কালার গ্রেডিং মানে শুধু রং মেশানো নয়; প্রথমে Brightness ও Contrast ঠিক করে তারপর আমরা গল্পের মুড অনুযায়ী রং বসাব।"</div>
+            <div class="quote-box" id="audDemoBox"></div>
+          </div>
+          <div class="grid3">
+            <div class="mini-stat"><strong>শিক্ষার্থীর জন্য ফোকাস</strong>সহজ ধাপ, টেকনিক্যাল শব্দের সরল অর্থ ও হাতে-কলমে দেখানো।</div>
+            <div class="mini-stat"><strong>ক্লায়েন্টের জন্য ফোকাস</strong>টুলসের নাম কম বলে ফলাফল, সময় ও ব্র্যান্ড ভ্যালু দেখানো।</div>
+            <div class="mini-stat"><strong>অডিয়েন্সের জন্য ফোকাস</strong>গল্প, আবেগ, তুলনা এবং বড় ছবি তুলে ধরা।</div>
           </div>
         </div>
         <div class="footer-nav" id="nav-cat1"></div>
       </section>
 
-      <!-- CAT 2: CONFIDENCE & PSYCHOLOGY -->
+      <!-- CAT 2 -->
       <section class="view" id="view-cat2">
-        <h1><span class="ico" data-ico="brain"></span> ২. আত্মবিশ্বাস, সাইকোলজি ও শ্বাস-প্রশ্বাস</h1>
+        <h1><span class="h1-badge"><span class="ico" data-ico="brain"></span></span> ২. আত্মবিশ্বাস, সাইকোলজি ও শ্বাস-প্রশ্বাস</h1>
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab('cat2',0,this)">ভয় ও মানসিক প্রস্তুতি</button>
           <button class="tab-btn" onclick="switchTab('cat2',1,this)">৫-পরিস্থিতি সিমুলেটর</button>
@@ -244,9 +273,9 @@ body.laser-on #laserDot{display:block}
         <div class="subpane active" id="cat2-0">
           <div class="grid2">
             <div class="card">
-              <h3>ভয়ের ৩টি রূপ</h3>
+              <h3>ভয়ের ৩টি রূপ ও বাস্তবতা</h3>
               <ul>
-                <li><strong>Stage Fear:</strong> মানুষের সামনে দাঁড়িয়ে বিচারের ভয়।</li>
+                <li><strong>Stage Fear:</strong> মানুষের সামনে দাঁড়িয়ে বিচারের মুখোমুখি হওয়ার ভয়।</li>
                 <li><strong>Camera Anxiety:</strong> লেন্সের সামনে নিজেকে কৃত্রিম বা অপ্রস্তুত মনে হওয়া।</li>
                 <li><strong>Performance Anxiety:</strong> "একটুও ভুল করা যাবে না"—এই অতিরিক্ত চাপ।</li>
               </ul>
@@ -255,12 +284,13 @@ body.laser-on #laserDot{display:block}
             <div class="card">
               <h3>আত্মবিশ্বাস গড়ার বাস্তব কৌশল</h3>
               <ul>
-                <li>প্রথম কয়েক সেকেন্ড খুবই গুরুত্বপূর্ণ, তবে দর্শকের সিদ্ধান্ত নেওয়ার সময় কন্টেন্ট ও প্রেক্ষাপটভেদে বদলায়—তাই পুরো বক্তব্যেই যত্নশীল থাকুন।</li>
+                <li>প্রথম কয়েক সেকেন্ড গুরুত্বপূর্ণ, তবে দর্শকের সিদ্ধান্ত নেওয়ার সময় কনটেন্ট ও প্রেক্ষাপটভেদে বদলায়—তাই পুরো বক্তব্যেই মনোযোগ ধরে রাখুন।</li>
                 <li>দর্শকের দিকে তাকিয়ে ভাবুন আপনি একজন কাছের মানুষকে সাহায্য করছেন।</li>
-                <li>নিরুৎসাহিত বা গম্ভীর দর্শক দেখলে ভয় পাবেন না—যারা মনোযোগ দিয়ে শুনছেন, তাদের দিকে তাকিয়ে এনার্জি নিন।</li>
+                <li>নিরুৎসাহিত বা গম্ভীর দর্শক দেখলে ভয় পাবেন না—যারা আগ্রহ নিয়ে শুনছেন, তাদের দিকে তাকিয়ে এনার্জি নিন।</li>
               </ul>
             </div>
           </div>
+          <div class="card"><h3>ক্যামেরা/মঞ্চের আগে ৬০-সেকেন্ডের মানসিক প্রস্তুতি</h3><div class="grid3"><div class="mini-stat"><strong>১. পারফেকশনিজম বাদ</strong>ভুল হবেই—ভুল সামলে এগিয়ে যাওয়াই দক্ষতা।</div><div class="mini-stat"><strong>২. শোল্ডার ড্রপ</strong>কাঁধ উঁচু করে নামিয়ে শরীরের টান আলগা করুন।</div><div class="mini-stat"><strong>৩. প্রথম বাক্য রেডি</strong>শুধু প্রথম ২ লাইন স্পষ্টভাবে মনে রাখুন; শুরু ভালো হলে বাকিটা সহজ হয়।</div></div></div>
         </div>
         <div class="subpane" id="cat2-1">
           <div class="card">
@@ -272,7 +302,11 @@ body.laser-on #laserDot{display:block}
               <button class="btn" onclick="showSit(3,this)">৪. কঠিন প্রশ্ন এলে</button>
               <button class="btn" onclick="showSit(4,this)">৫. আত্মবিশ্বাস ফেরানো</button>
             </div>
-            <div id="sitBox" class="quote-box"><strong>পরিস্থিতি ১ — ক্যামেরা বা মঞ্চে ওঠার আগে:</strong><br>বুক ধড়ফড় করলে চিন্তা করবেন না—এটি স্বাভাবিক উত্তেজনা। কাঁধ হালকা নামিয়ে দিন এবং মনে মনে বলুন, "আমি পারফর্ম করতে নয়, সাহায্য করতে এসেছি।"</div>
+            <div id="sitBox" class="quote-box"></div>
+          </div>
+          <div class="grid2">
+            <div class="card"><h3>কেন নার্ভাসনেস পুরোপুরি খারাপ নয়?</h3><p>হালকা উত্তেজনা মানেই আপনি বিষয়টি নিয়ে সিরিয়াস। সেই শক্তিকে ভয়ে নয়, বরং কণ্ঠের স্পষ্টতা ও উৎসাহে রূপান্তর করাই আসল কৌশল।</p></div>
+            <div class="card"><h3>ভুল-ভিত্তিক ভয় দূর করার উপায়</h3><p>ক্লাস বা ক্যামেরায় প্রথমবার কেউই নিখুঁত হয় না। ১০টি অসম্পূর্ণ অনুশীলন ১টি নিখুঁত পরিকল্পনার চেয়ে বেশি আত্মবিশ্বাস দেয়।</p></div>
           </div>
         </div>
         <div class="subpane" id="cat2-2">
@@ -297,7 +331,7 @@ body.laser-on #laserDot{display:block}
             <div class="card">
               <h3>নিরাপদ শ্বাস-প্রশ্বাস অনুশীলন</h3>
               <p>নিয়ন্ত্রিত ধীর শ্বাস-প্রশ্বাস অনেক মানুষের ক্ষেত্রে মন শান্ত করতে সহায়তা করে। তবে শ্বাস আটকে রাখতে কারো অস্বস্তি হলে কখনোই জোর করবেন না—সেক্ষেত্রে <strong>স্বাভাবিক ধীর শ্বাস (৪-৬)</strong> বেছে নিন।</p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
                 <button class="btn active" id="bMode478" onclick="setBreathMode('478')">৪-৭-৮ পদ্ধতি</button>
                 <button class="btn" id="bMode46" onclick="setBreathMode('46')">৪-৬ স্বাভাবিক ধীর শ্বাস</button>
               </div>
@@ -311,9 +345,9 @@ body.laser-on #laserDot{display:block}
         <div class="footer-nav" id="nav-cat2"></div>
       </section>
 
-      <!-- CAT 3: VOICE & AUDIO STUDIO -->
+      <!-- CAT 3 -->
       <section class="view" id="view-cat3">
-        <h1><span class="ico" data-ico="vol"></span> ৩. ভয়েস ও অডিও লার্নিং স্টুডিও</h1>
+        <h1><span class="h1-badge"><span class="ico" data-ico="vol"></span></span> ৩. ভয়েস ও অডিও লার্নিং স্টুডিও</h1>
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab('cat3',0,this)">৯ স্টাইল ডেমো ও রেকর্ডার</button>
           <button class="tab-btn" onclick="switchTab('cat3',1,this)">তুলনা (Comparison Mode)</button>
@@ -329,10 +363,9 @@ body.laser-on #laserDot{display:block}
             <div id="voiceStyleBtns" style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:10px"></div>
             <div id="voiceNotice" style="padding:12px;background:var(--card2);border-radius:12px;font-size:.94rem">যেকোনো স্টাইলে ক্লিক করলে এর <strong>গতি, পিচ, স্থিরতা ও বিরতি</strong> বিশ্লেষণসহ অডিও শোনা যাবে।</div>
           </div>
-
           <div class="grid2">
             <div class="card">
-              <h3><span class="ico" data-ico="mic"></span> Practice Challenge: নিজের ভয়েস রেকর্ড করুন</h3>
+              <h3>Practice Challenge: নিজের ভয়েস রেকর্ড করুন</h3>
               <p class="muted">উপরের বাক্যটি <strong>Confident বা Professional</strong> স্টাইলে বলুন এবং নিজেই শুনে নমুনার সাথে তুলনা করুন:</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
                 <button class="btn primary" id="recBtn" onclick="toggleMicRecord()">🎙️ রেকর্ড শুরু</button>
@@ -342,13 +375,12 @@ body.laser-on #laserDot{display:block}
             </div>
             <div class="card">
               <h3>কাস্টম / AI অডিও (MP3/WAV) লোড করুন</h3>
-              <p class="muted">সতর্কতা: ডিভাইসভেদে ব্রাউজার স্পিচ আলাদা শোনাতে পারে। প্রশিক্ষকের রেকর্ড করা বা ElevenLabs অডিও ফাইল এখানে লোড করে ক্লাসে শোনাতে পারেন:</p>
+              <p class="muted">ডিভাইসভেদে ব্রাউজার স্পিচ আলাদা শোনাতে পারে। প্রশিক্ষকের রেকর্ড করা বা ElevenLabs অডিও ফাইল এখানে লোড করে ক্লাসে শোনাতে পারেন:</p>
               <input type="file" accept="audio/*" class="inp" onchange="loadCustomAudio(this)">
               <audio id="customAudioPlayer" controls style="width:100%;display:none;margin-top:8px"></audio>
             </div>
           </div>
         </div>
-
         <div class="subpane" id="cat3-1">
           <div class="card">
             <h3>Comparison Mode — দুটি ডেলিভারি পাশাপাশি তুলনা করুন</h3>
@@ -362,23 +394,18 @@ body.laser-on #laserDot{display:block}
             <div class="quote-box" style="margin-top:12px"><strong>বিশ্লেষণ প্রশ্ন:</strong> কোন বক্তার কথা বেশি পরিষ্কার, স্থির এবং বিশ্বাসযোগ্য মনে হয়েছে? কেন?</div>
           </div>
         </div>
-
         <div class="subpane" id="cat3-2">
-          <div class="card">
-            <h3>ভয়েস কন্ট্রোলের সম্পূর্ণ উপাদান ও Filler Words দূর করা</h3>
-            <ul>
-              <li><strong>গতি (Pace) ও বিরতি (Pause):</strong> সবার জন্য এক নির্দিষ্ট গতি নেই—ভাষা, বিষয় ও শ্রোতা অনুযায়ী অর্থ বুঝে গতি কমানো-বাড়ানো ও বিরতি দেওয়াই প্রকৃত দক্ষতা।</li>
-              <li><strong>Articulation & Projection:</strong> গলা চেপে না বলে বুক থেকে স্পষ্টভাবে শেষ পর্যন্ত শব্দ পৌঁছে দিন।</li>
-              <li><strong>Filler Words কমানো:</strong> কথার মাঝে <em>"উহ, আহ, মানে, আসলে, তো"</em> বলার বদলে <strong>১ সেকেন্ড চুপ থাকুন (Silent Pause)</strong>—এতে বক্তাকে অনেক বেশি আত্মবিশ্বাসী মনে হয়।</li>
-            </ul>
+          <div class="grid2">
+            <div class="card"><h3>ভোকাল ভ্যারাইটির মূল উপাদান</h3><ul><li><strong>Pitch & Tone:</strong> কথার আবেগ অনুযায়ী স্বরের উচ্চতা ও গভীরতা বদলানো।</li><li><strong>Pace & Pause:</strong> ভাষা, বিষয় ও শ্রোতা অনুযায়ী অর্থ বুঝে গতি ও বিরতি ঠিক করা।</li><li><strong>Volume & Projection:</strong> বুক থেকে স্পষ্টভাবে শেষ সারির দর্শক বা মাইক পর্যন্ত কণ্ঠ পৌঁছানো।</li></ul></div>
+            <div class="card"><h3>Articulation ও Filler Words নিয়ন্ত্রণ</h3><ul><li><strong>Articulation:</strong> প্রতিটি শব্দের প্রথম ও শেষ অক্ষর স্পষ্ট উচ্চারণ করা।</li><li><strong>Filler Words:</strong> <em>"উহ, আহ, মানে, আসলে, তো"</em> বলার বদলে <strong>১ সেকেন্ড নীরব থাকুন</strong>।</li><li><strong>বাংলা ভোকাল ওয়ার্ম-আপ:</strong> "পা-তা-কা" (১০ বার), "পাখি পাকা পেঁপে খায়" (ধীর থেকে দ্রুত)।</li></ul></div>
           </div>
         </div>
         <div class="footer-nav" id="nav-cat3"></div>
       </section>
 
-      <!-- CAT 4: NON-VERBAL & EYE CONTACT -->
+      <!-- CAT 4 -->
       <section class="view" id="view-cat4">
-        <h1><span class="ico" data-ico="smile"></span> ৪. নন-ভার্বাল কমিউনিকেশন ও আই-কন্ট্যাক্ট</h1>
+        <h1><span class="h1-badge"><span class="ico" data-ico="smile"></span></span> ৪. নন-ভার্বাল কমিউনিকেশন ও আই-কন্ট্যাক্ট</h1>
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab('cat4',0,this)">পসচার (সঠিক বনাম ভুল)</button>
           <button class="tab-btn" onclick="switchTab('cat4',1,this)">অভিব্যক্তি ল্যাব (বিড়াল/পাখি)</button>
@@ -414,53 +441,57 @@ body.laser-on #laserDot{display:block}
               <h3>কেন ভুল বডি ল্যাঙ্গুয়েজ ক্ষতি করে?</h3>
               <ul>
                 <li><strong>কুঁজো হয়ে দাঁড়ানো বা হাত পকেটে রাখা:</strong> দর্শকের চোখে অমনোযোগিতা বা আত্মবিশ্বাসের অভাব হিসেবে ধরা পড়ে।</li>
-                <li><strong>অতিরিক্ত হাত নাড়ানো:</strong> কথার চেয়ে হাতের নড়াচড়া বেশি হলে দর্শকের মনোযোগ নষ্ট হয়।</li>
-                <li><strong>পাওয়ার বক্স ব্যবহার:</strong> নাভি থেকে কাঁধের ভেতর স্বাভাবিকভাবে হাত ব্যবহার করুন।</li>
+                <li><strong>অতিরিক্ত বা অপ্রাসঙ্গিক হাত নাড়ানো:</strong> কথার চেয়ে হাতের নড়াচড়া বেশি হলে দর্শকের মনোযোগ নষ্ট হয়।</li>
+                <li><strong>পাওয়ার বক্স (Power Box):</strong> নাভি থেকে কাঁধ পর্যন্ত এলাকায় হাত ব্যবহার করুন—হাত যেন মুখ ঢেকে না দেয়।</li>
               </ul>
             </div>
           </div>
+          <div class="grid3"><div class="mini-stat"><strong>১. পয়েন্ট গোনা</strong>আঙুলে ১, ২, ৩ দেখালে কথা মনে থাকে।</div><div class="mini-stat"><strong>২. খোলা হাতের তালু</strong>বিশ্বাসযোগ্যতা ও আন্তরিকতা প্রকাশ করে।</div><div class="mini-stat"><strong>৩. ক্যামেরা হেডরুম</strong>মাথার ওপরে ২–৩ আঙুল সমান খালি জায়গা রাখুন।</div></div>
         </div>
         <div class="subpane" id="cat4-1">
-          <div class="svg-stage">
-            <div class="speech-bubble" id="mascotBubble" style="display:none">আজকে আমরা দারুণ কিছু শিখব!</div>
-            <svg viewBox="0 0 220 190" width="200" height="175">
-              <g id="mascotCat">
-                <polygon points="56,74 44,24 92,48" fill="#fbbf24"/><polygon points="164,74 176,24 128,48" fill="#fbbf24"/>
-                <polygon points="60,66 52,35 83,50" fill="#fda4af"/><polygon points="160,66 168,35 137,50" fill="#fda4af"/>
-                <ellipse cx="110" cy="108" rx="64" ry="54" fill="#fde68a"/>
-                <ellipse cx="64" cy="114" rx="10" ry="6" fill="#fda4af" opacity=".7"/><ellipse cx="156" cy="114" rx="10" ry="6" fill="#fda4af" opacity=".7"/>
-                <circle cx="84" cy="96" r="10" fill="#1e293b"/><circle cx="87" cy="93" r="3.5" fill="#fff"/>
-                <circle cx="136" cy="96" r="10" fill="#1e293b"/><circle cx="139" cy="93" r="3.5" fill="#fff"/>
-                <path id="catBrowL" d="M72 80 Q84 76 94 80" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <path id="catBrowR" d="M126 80 Q136 76 148 80" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <polygon points="105,108 115,108 110,114" fill="#f43f5e"/>
-                <path id="catMouth" d="M98 118 Q110 128 122 118" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <ellipse id="catTalk" cx="110" cy="121" rx="7" ry="2" fill="#f43f5e" style="display:none"/>
-              </g>
-              <g id="mascotBird" style="display:none">
-                <ellipse cx="110" cy="112" rx="54" ry="50" fill="#38bdf8"/><ellipse cx="110" cy="128" rx="36" ry="28" fill="#e0f2fe"/>
-                <path d="M96 63 Q110 42 122 60" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round"/>
-                <ellipse cx="52" cy="116" rx="14" ry="24" fill="#0284c7" transform="rotate(-15 52 116)"/>
-                <ellipse cx="168" cy="116" rx="14" ry="24" fill="#0284c7" transform="rotate(15 168 116)"/>
-                <circle cx="88" cy="94" r="9" fill="#0f172a"/><circle cx="91" cy="91" r="3" fill="#fff"/>
-                <circle cx="132" cy="94" r="9" fill="#0f172a"/><circle cx="135" cy="91" r="3" fill="#fff"/>
-                <path id="birdBrowL" d="M78 80 Q88 76 96 80" stroke="#0369a1" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <path id="birdBrowR" d="M124 80 Q132 76 142 80" stroke="#0369a1" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <polygon points="101,104 119,104 110,114" fill="#f59e0b"/>
-                <ellipse id="birdTalk" cx="110" cy="114" rx="6" ry="2" fill="#dc2626" style="display:none"/>
-              </g>
-            </svg>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px">
-              <button class="btn active" id="mCatBtn" onclick="setMascot('cat')">কিউট বিড়াল</button>
-              <button class="btn" id="mBirdBtn" onclick="setMascot('bird')">কিউট পাখি</button>
-              <button class="btn primary" id="talkBtn" onclick="toggleMascotTalk()">কথা বলুন</button>
+          <div class="grid2">
+            <div class="svg-stage">
+              <div class="speech-bubble" id="mascotBubble" style="display:none">আজকে আমরা দারুণ কিছু শিখব!</div>
+              <svg viewBox="0 0 220 190" width="200" height="175">
+                <g id="mascotCat">
+                  <polygon points="56,74 44,24 92,48" fill="#fbbf24"/><polygon points="164,74 176,24 128,48" fill="#fbbf24"/>
+                  <polygon points="60,66 52,35 83,50" fill="#fda4af"/><polygon points="160,66 168,35 137,50" fill="#fda4af"/>
+                  <ellipse cx="110" cy="108" rx="64" ry="54" fill="#fde68a"/>
+                  <ellipse cx="64" cy="114" rx="10" ry="6" fill="#fda4af" opacity=".7"/><ellipse cx="156" cy="114" rx="10" ry="6" fill="#fda4af" opacity=".7"/>
+                  <circle cx="84" cy="96" r="10" fill="#1e293b"/><circle cx="87" cy="93" r="3.5" fill="#fff"/>
+                  <circle cx="136" cy="96" r="10" fill="#1e293b"/><circle cx="139" cy="93" r="3.5" fill="#fff"/>
+                  <path id="catBrowL" d="M72 80 Q84 76 94 80" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <path id="catBrowR" d="M126 80 Q136 76 148 80" stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <polygon points="105,108 115,108 110,114" fill="#f43f5e"/>
+                  <path id="catMouth" d="M98 118 Q110 128 122 118" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <ellipse id="catTalk" cx="110" cy="121" rx="7" ry="2" fill="#f43f5e" style="display:none"/>
+                </g>
+                <g id="mascotBird" style="display:none">
+                  <ellipse cx="110" cy="112" rx="54" ry="50" fill="#38bdf8"/><ellipse cx="110" cy="128" rx="36" ry="28" fill="#e0f2fe"/>
+                  <path d="M96 63 Q110 42 122 60" stroke="#0284c7" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <ellipse cx="52" cy="116" rx="14" ry="24" fill="#0284c7" transform="rotate(-15 52 116)"/>
+                  <ellipse cx="168" cy="116" rx="14" ry="24" fill="#0284c7" transform="rotate(15 168 116)"/>
+                  <circle cx="88" cy="94" r="9" fill="#0f172a"/><circle cx="91" cy="91" r="3" fill="#fff"/>
+                  <circle cx="132" cy="94" r="9" fill="#0f172a"/><circle cx="135" cy="91" r="3" fill="#fff"/>
+                  <path id="birdBrowL" d="M78 80 Q88 76 96 80" stroke="#0369a1" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <path id="birdBrowR" d="M124 80 Q132 76 142 80" stroke="#0369a1" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <polygon points="101,104 119,104 110,114" fill="#f59e0b"/>
+                  <ellipse id="birdTalk" cx="110" cy="114" rx="6" ry="2" fill="#dc2626" style="display:none"/>
+                </g>
+              </svg>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px">
+                <button class="btn active" id="mCatBtn" onclick="setMascot('cat')">কিউট বিড়াল</button>
+                <button class="btn" id="mBirdBtn" onclick="setMascot('bird')">কিউট পাখি</button>
+                <button class="btn primary" id="talkBtn" onclick="toggleMascotTalk()">কথা বলুন</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+                <button class="btn" onclick="setExpr('smile')">উষ্ণ হাসি</button>
+                <button class="btn" onclick="setExpr('serious')">সিরিয়াস</button>
+                <button class="btn" onclick="setExpr('curious')">কৌতূহলী</button>
+                <button class="btn" onclick="setExpr('calm')">শান্ত</button>
+              </div>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">
-              <button class="btn" onclick="setExpr('smile')">উষ্ণ হাসি</button>
-              <button class="btn" onclick="setExpr('serious')">সিরিয়াস</button>
-              <button class="btn" onclick="setExpr('curious')">কৌতূহলী</button>
-              <button class="btn" onclick="setExpr('calm')">শান্ত</button>
-            </div>
+            <div class="card"><h3>অভিব্যক্তির সামঞ্জস্য (Expression Match)</h3><ul><li><strong>উষ্ণ হাসি:</strong> ভিডিও শুরুর প্রথম কয়েক সেকেন্ডে দর্শকের মনে ইতিবাচক আস্থা তৈরি করে।</li><li><strong>এক্সপ্রেশন মিসম্যাচ এড়ান:</strong> সিরিয়াস বিষয় বলার সময় অকারণে হাসবেন না, আবার আনন্দের কথায় মুখ গম্ভীর রাখবেন না।</li><li><strong>ভ্রু ও অভিব্যক্তি:</strong> প্রশ্ন বা কৌতূহলের সময় ভ্রু সামান্য তুললে কথার প্রভাব বাড়ে।</li></ul></div>
           </div>
         </div>
         <div class="subpane" id="cat4-2">
@@ -485,41 +516,49 @@ body.laser-on #laserDot{display:block}
               <button class="btn" onclick="setEyeDir('side',this)">সাইডে (মনিটর)</button>
             </div>
           </div>
+          <div class="grid3"><div class="mini-stat"><strong>ক্যামেরায়</strong>ফ্লিপ-স্ক্রিনে নয়, সরাসরি লেন্সের কালো বিন্দুতে তাকান।</div><div class="mini-stat"><strong>অনলাইন মিটিংয়ে</strong>বক্তব্য রাখার সময় স্ক্রিনের মুখের বদলে ওয়েবক্যামের দিকে তাকান।</div><div class="mini-stat"><strong>মঞ্চে/ক্লাসে</strong>বাম, মাঝখান ও ডান—এই ৩ ভাগে পর্যায়ক্রমে চোখ ঘোরান।</div></div>
         </div>
         <div class="subpane" id="cat4-3">
-          <div class="card">
-            <h3>মঞ্চে চলাফেরা (Body Movement), জায়গা ও পোশাক (Appearance)</h3>
-            <ul>
-              <li><strong>Spatial Awareness:</strong> মঞ্চে এক জায়গায় স্থির মূর্তির মতো দাঁড়িয়ে থাকবেন না, আবার অস্থিরভাবে এদিক-ওদিক হাঁটবেন না। নতুন পয়েন্টে যাওয়ার সময় ২–৩ কদম সরে দাঁড়ান।</li>
-              <li><strong>Personal Space:</strong> দর্শকের খুব কাছে গিয়ে দাঁড়াবেন না যাতে তারা অস্বস্তি বোধ করে।</li>
-              <li><strong>পোশাক ও গ্রুমিং:</strong> পরিচ্ছন্ন, মার্জিত ও ব্যাকগ্রাউন্ডের সাথে মানানসই সলিড রঙের পোশাক পরুন (অতিরিক্ত জটিল স্ট্রাইপ ক্যামেরায় ঝাপসা বা ফ্লিকার তৈরি করে)।</li>
-            </ul>
+          <div class="grid2">
+            <div class="card"><h3>মঞ্চে চলাফেরা ও জায়গার ব্যবহার (Movement & Space)</h3><ul><li><strong>Spatial Awareness:</strong> এক জায়গায় স্থির মূর্তির মতো দাঁড়াবেন না, আবার অস্থিরভাবে এদিক-ওদিক হাঁটবেন না।</li><li><strong>Purposeful Movement:</strong> নতুন পয়েন্ট শুরু করার সময় ২–৩ কদম সরে দাঁড়ালে শ্রোতার মনোযোগ রিফ্রেশ হয়।</li><li><strong>Personal Space:</strong> দর্শকের খুব গা ঘেঁষে দাঁড়াবেন না।</li></ul></div>
+            <div class="card"><h3>পোশাক ও ক্যামেরা অ্যাপিয়ারেন্স (Appearance)</h3><ul><li><strong>সলিড কালার:</strong> ক্যামেরায় ছোট চেক বা ঘন স্ট্রাইপ ঝিকমিক (Moire effect) তৈরি করে—তাই সলিড কালার সেরা।</li><li><strong>ব্যাকগ্রাউন্ড কনট্রাস্ট:</strong> কালো ব্যাকগ্রাউন্ড হলে কালো শার্ট না পরে হালকা/কনট্রাস্ট রঙ পরুন।</li></ul></div>
           </div>
         </div>
         <div class="footer-nav" id="nav-cat4"></div>
       </section>
 
-      <!-- CAT 5: SPEAKING TECHNIQUES & TELEPROMPTER -->
+      <!-- CAT 5 -->
       <section class="view" id="view-cat5">
-        <h1><span class="ico" data-ico="file"></span> ৫. কথা বলার কৌশল ও টেলিপ্রম্পটার</h1>
+        <h1><span class="h1-badge"><span class="ico" data-ico="file"></span></span> ৫. কথা বলার কৌশল ও টেলিপ্রম্পটার</h1>
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab('cat5',0,this)">কথা সহজ ও স্পষ্ট করা</button>
           <button class="tab-btn" onclick="switchTab('cat5',1,this)">টেলিপ্রম্পটার ট্রেইনার</button>
         </div>
         <div class="subpane active" id="cat5-0">
-          <div class="card">
-            <h3>কঠিন বিষয় সহজভাবে বোঝানোর কৌশল (Speaking Techniques)</h3>
-            <ul>
-              <li><strong>জটিল শব্দ সহজ করা (Simplifying Complex Topics):</strong> টেকনিক্যাল টার্ম বলার সাথে সাথে দৈনন্দিন উদাহরণ (Analogy) দিন। যেমন: <em>"Keyframe হলো রাস্তার দুটি ল্যাম্পপোস্ট—যেখানে আলো কমবেশি করার নির্দেশ দেওয়া থাকে।"</em></li>
-              <li><strong>Transition Between Topics:</strong> এক পয়েন্ট থেকে আরেক পয়েন্টে যাওয়ার সময় সংযোগ-বাক্য বলুন: <em>"এবার চলুন দেখি পরের ধাপে কী হয়..."</em></li>
-              <li><strong>Rhetorical Questions & Emphasis:</strong> দর্শককে ভাবাতে ছোট প্রশ্ন ছুঁড়ে দিন এবং গুরুত্বপূর্ণ শব্দে জোর দিন।</li>
-            </ul>
+          <div class="grid2">
+            <div class="card">
+              <h3>জটিল বিষয় সহজ করার কৌশল (Speaking Techniques)</h3>
+              <ul>
+                <li><strong>Analogy ও উপমা ব্যবহার:</strong> কঠিন টেকনিক্যাল শব্দের পাশে পরিচিত উদাহরণ দিন। যেমন: <em>"Keyframe হলো রাস্তার দুটি ল্যাম্পপোস্ট—যেখানে আলো বা গতি বদলের নির্দেশ থাকে।"</em></li>
+                <li><strong>Transition Between Topics:</strong> এক পয়েন্ট থেকে আরেক পয়েন্টে যাওয়ার সেতু তৈরি করুন: <em>"এখন আমরা দেখব দ্বিতীয় ধাপে কী পরিবর্তন হয়..."</em></li>
+                <li><strong>Sentence Clarity:</strong> দীর্ঘ জটিল বাক্যের বদলে ছোট ও সরাসরি বাক্যে কথা বলুন।</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>শ্রোতাকে সক্রিয় রাখার ৪টি কৌশল</h3>
+              <ul>
+                <li><strong>Rhetorical Questions:</strong> <em>"আপনার কি কখনো এমন হয়েছে যে পুরো ভিডিও এডিট করার পর অডিও খারাপ শুনে মন খারাপ হয়েছে?"</em></li>
+                <li><strong>Word Emphasis:</strong> প্রতিটি বাক্যের একটি বা দুটি মূল শব্দে কণ্ঠের জোর দিন।</li>
+                <li><strong>Intentional Repetition:</strong> সবচেয়ে জরুরি নিয়মটি ভিন্ন শব্দে ২ বার বলুন, যাতে দর্শকের মনে গেঁথে যায়।</li>
+              </ul>
+            </div>
           </div>
+          <div class="card"><h3>কথা সাজানোর রিয়েল-লাইফ রূপান্তর (উদাহরণ)</h3><table class="cmp"><tr><th>দুর্বল / জটিল বাক্য</th><th>সহজ ও আকর্ষণীয় বাক্য</th></tr><tr><td>"আমরা প্রিমিয়ার প্রো-তে অডিও কম্প্রেশন অ্যাপ্লাই করে ডায়নামিক রেঞ্জ কমাব।"</td><td>"ভিডিওতে আপনার কণ্ঠের উঁচু-নিচু শব্দগুলোকে সমান ও পরিষ্কার করতে আমরা অডিও কম্প্রেশন ব্যবহার করব।"</td></tr></table></div>
         </div>
         <div class="subpane" id="cat5-1">
           <div class="card">
             <h3>Script Reading বনাম Natural Speaking (লাইভ টেলিপ্রম্পটার)</h3>
-            <p class="muted" style="margin-bottom:10px">টেলিপ্রম্পটার থেকে পড়লেও কণ্ঠে যেন পড়ার সুর না এসে স্বাভাবিক কথোপকথনের সুর আসে, সেভাবে অনুশীলন করুন:</p>
+            <p class="muted" style="margin-bottom:10px">টেলিপ্রম্পটার থেকে পড়ার সময় চোখ যেন রোবটের মতো ডানে-বামে না দৌড়ায়, সেজন্য ৪–৫ ফিট দূরত্ব রাখুন এবং পড়ার সুর বদলে কথার সুর আনুন:</p>
             <div class="tele-box" id="teleBox">
               <div class="tele-guide"></div>
               <div class="tele-inner" id="teleInner">
@@ -537,13 +576,14 @@ body.laser-on #laserDot{display:block}
               <label class="muted">গতি: <input type="range" id="teleSpeed" min="1" max="5" value="2"></label>
             </div>
           </div>
+          <div class="grid2"><div class="card"><h3>টেলিপ্রম্পটার ব্যবহারের নিয়ম</h3><ul><li>বাক্যগুলো ছোট ছোট প্যারাগ্রাফে লিখুন।</li><li>গুরুত্বপূর্ণ শব্দগুলো **BOLD** বা বড় হাতে মার্ক করে রাখুন।</li></ul></div><div class="card"><h3>টেলিপ্রম্পটার ছাড়া বুলেট নোট</h3><ul><li>পুরো লাইন না লিখে ৩–৪টি মূল কী-ওয়ার্ড সামনে রাখুন।</li><li>এতে ডেলিভারি অনেক বেশি স্বাভাবিক ও স্বতঃস্ফূর্ত হয়।</li></ul></div></div>
         </div>
         <div class="footer-nav" id="nav-cat5"></div>
       </section>
 
-      <!-- CAT 6: STORYTELLING & BUILDER -->
+      <!-- CAT 6 -->
       <section class="view" id="view-cat6">
-        <h1><span class="ico" data-ico="book"></span> ৬. স্টোরিটেলিং ফর্মুলা ও প্রেজেন্টেশন বিল্ডার</h1>
+        <h1><span class="h1-badge"><span class="ico" data-ico="book"></span></span> ৬. স্টোরিটেলিং ফর্মুলা ও প্রেজেন্টেশন বিল্ডার</h1>
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab('cat6',0,this)">৬টি জনপ্রিয় ফর্মুলা</button>
           <button class="tab-btn" onclick="switchTab('cat6',1,this)">Presentation Builder</button>
@@ -560,6 +600,10 @@ body.laser-on #laserDot{display:block}
               <tr><td><strong>Before-After-Bridge</strong></td><td>আগের অবস্থা → নতুন সম্ভাবনা → সমাধানের পথ</td><td>প্রজেক্ট কেস-স্টাডি ও পরিবর্তনের গল্প</td></tr>
               <tr><td><strong>3-Act Structure</strong></td><td>শুরু (Setup) → দ্বন্দ্ব (Confrontation) → সমাধান</td><td>বড় ডকুমেন্টারি, ভ্লগ ও ব্র্যান্ড স্টোরি</td></tr>
             </table>
+          </div>
+          <div class="grid2">
+            <div class="card"><h3>বাস্তব উদাহরণ: PREP ফর্মুলা</h3><p><strong>Point:</strong> অডিও হলো ভিডিওর অর্ধেক শক্তি।<br><strong>Reason:</strong> অডিও খারাপ হলে দর্শক ভিডিও বন্ধ করে দেয়।<br><strong>Example:</strong> সাধারণ ফোনের ভিডিওতে ভালো মাইক ব্যবহারেও ভিউ দ্বিগুণ হতে দেখা যায়।<br><strong>Point:</strong> তাই এডিটিংয়ের আগে অডিও ঠিক রাখুন।</p></div>
+            <div class="card"><h3>বাস্তব উদাহরণ: STAR (ইন্টারভিউয়ের জন্য)</h3><p><strong>Situation:</strong> ক্লায়েন্টের একটি ইভেন্ট ভিডিও ২৪ ঘণ্টায় ডেলিভারি দিতে হতো।<br><strong>Task:</strong> কালার, সাউন্ড ও সাবটাইটেলসহ ২ মিনিটের রিল তৈরি করা।<br><strong>Action:</strong> প্রক্সি ফাইল ও প্রিসেট ব্যবহার করে সময় বাঁচাই।<br><strong>Result:</strong> ক্লায়েন্ট সন্তুষ্ট হয়ে আরও ৫টি প্রজেক্ট দেন।</p></div>
           </div>
         </div>
         <div class="subpane" id="cat6-1">
@@ -578,20 +622,28 @@ body.laser-on #laserDot{display:block}
         <div class="footer-nav" id="nav-cat6"></div>
       </section>
 
-      <!-- CAT 7: PROFESSIONAL PRESENTATION -->
+      <!-- CAT 7 -->
       <section class="view" id="view-cat7">
-        <h1><span class="ico" data-ico="brief"></span> ৭. বাস্তব কর্মক্ষেত্র ও প্রফেশনাল প্রেজেন্টেশন</h1>
+        <h1><span class="h1-badge"><span class="ico" data-ico="brief"></span></span> ৭. বাস্তব কর্মক্ষেত্র ও প্রফেশনাল প্রেজেন্টেশন</h1>
         <div class="card">
-          <h3>বিভিন্ন প্রফেশনাল পরিস্থিতিতে কীভাবে শুরু ও উপস্থাপন করবেন?</h3>
+          <h3>বিভিন্ন প্রফেশনাল পরিস্থিতিতে প্লে-বুক (সিলেক্ট করে বিস্তারিত দেখুন)</h3>
           <div style="display:flex;gap:7px;flex-wrap:wrap;margin:10px 0" id="proBtns"></div>
-          <div id="proBox" class="quote-box">উপরের যেকোনো একটি পরিস্থিতি সিলেক্ট করুন।</div>
+          <div id="proDetailWrap"></div>
+        </div>
+        <div class="card">
+          <h3>সব প্রফেশনাল প্রেজেন্টেশনে ৬টি সাধারণ নিয়ম</h3>
+          <div class="grid3">
+            <div class="mini-stat"><strong>১. সময়ের সম্মান</strong>নির্ধারিত সময়ের ১–২ মিনিট আগেই শেষ করার লক্ষ্য রাখুন।</div>
+            <div class="mini-stat"><strong>২. কম লেখা স্লাইড</strong>স্লাইডে গল্প না লিখে মূল পয়েন্ট ও ভিজ্যুয়াল রাখুন।</div>
+            <div class="mini-stat"><strong>৩. প্রথম ইমপ্রেশন</strong>পরিচ্ছন্ন পোশাক ও শান্ত কণ্ঠে আত্মপরিচয় দিন।</div>
+          </div>
         </div>
         <div class="footer-nav" id="nav-cat7"></div>
       </section>
 
-      <!-- CAT 8: ADVANCED, PRACTICE & RUBRIC -->
+      <!-- CAT 8 -->
       <section class="view" id="view-cat8">
-        <h1><span class="ico" data-ico="award"></span> ৮. অ্যাডভান্সড স্কিল, অনুশীলন ও রুব্রিক মূল্যায়ন</h1>
+        <h1><span class="h1-badge"><span class="ico" data-ico="award"></span></span> ৮. অ্যাডভান্সড স্কিল, অনুশীলন ও রুব্রিক মূল্যায়ন</h1>
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab('cat8',0,this)">Q&A ও ভুল সামলানো</button>
           <button class="tab-btn" onclick="switchTab('cat8',1,this)">১৫ মিনিট অনুশীলন ও টপিক</button>
@@ -606,13 +658,32 @@ body.laser-on #laserDot{display:block}
               <button class="btn" onclick="showQa(2,this)">প্রজেক্টর / মাইক বন্ধ হলে</button>
               <button class="btn" onclick="showQa(3,this)">হঠাৎ কথা ভুলে গেলে</button>
             </div>
-            <div id="qaBox" class="quote-box"><strong>সমাধান:</strong> ভুল বা বানানো উত্তর দেবেন না। আত্মবিশ্বাসের সাথে বলুন: <em>"দারুণ প্রশ্ন! এই বিষয়ে একদম সঠিক তথ্যটি যাচাই করে আমি ক্লাস/মিটিং শেষে আপনাকে জানাব।"</em></div>
+            <div id="qaBox" class="quote-box"></div>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <h3>কঠিন প্রশ্ন সামলানোর L-A-A-C ফর্মুলা</h3>
+              <ul>
+                <li><strong>Listen:</strong> প্রশ্নকারীকে না থামিয়ে পুরো প্রশ্ন মনোযোগ দিয়ে শুনুন।</li>
+                <li><strong>Acknowledge:</strong> বলুন—"দারুণ একটি পয়েন্ট তুলেছেন।"</li>
+                <li><strong>Answer:</strong> সংক্ষেপে, সরাসরি ও ভদ্রভাবে উত্তর দিন।</li>
+                <li><strong>Check:</strong> জিজ্ঞাসা করুন—"আমি কি আপনার প্রশ্নটির উত্তর দিতে পেরেছি?"</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>ভুল হলে যা এড়িয়ে চলবেন</h3>
+              <ul>
+                <li>বারবার "সরি সরি" বলে নিজের দুর্বলতা প্রকাশ করা।</li>
+                <li>সমালোচনার উত্তরে রেগে যাওয়া বা তর্কে জড়ানো।</li>
+                <li>ভিডিও রেকর্ডিংয়ে ভুল হলে সাথে সাথে ক্যামেরা বন্ধ করে দেওয়া (২ সেকেন্ড পজ দিয়ে রিটেক নিন)।</li>
+              </ul>
+            </div>
           </div>
         </div>
         <div class="subpane" id="cat8-1">
           <div class="grid2">
             <div class="card">
-              <h3>দৈনিক ১৫ মিনিট রুটিন</h3>
+              <h3>দৈনিক ১৫ মিনিট রুটিন ও ৩-পাস রিভিউ</h3>
               <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ১. ৩ মি: স্বাভাবিক শ্বাস ও ভোকাল ওয়ার্ম-আপ</label>
               <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ২. ৪ মি: আয়নায় পসচার ও এক্সপ্রেশন অনুশীলন</label>
               <label style="display:block;margin:8px 0"><input type="checkbox" class="prac-chk" onchange="saveChecks()"> ৩. ৪ মি: র‍্যান্ডম টপিকে ১ মিনিট ভিডিও রেকর্ড</label>
@@ -646,8 +717,9 @@ body.laser-on #laserDot{display:block}
       </section>
     </main>
 
-    <!-- RIGHT SIDE: STUDENT TAKEAWAYS PANEL -->
-    <aside class="takeaways-panel">
+    <div class="resizer" id="resizerRight" title="টেনে ডান কলাম ছোট-বড় করুন (ডাবল-ক্লিক = রিসেট)"></div>
+
+    <aside class="takeaways-panel" id="rightPanel">
       <div class="tk-card">
         <h4><span class="ico" data-ico="pin"></span> মূল সারমর্ম (Takeaways)</h4>
         <ul class="tk-list" id="tkPoints"></ul>
@@ -679,7 +751,7 @@ body.laser-on #laserDot{display:block}
 
 <script>
 const ICONS={
-  mic:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>',
   menu:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
   panelL:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>',
   panelR:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>',
@@ -688,15 +760,15 @@ const ICONS={
   dot:'<svg viewBox="0 0 24 24" width="14" height="14" fill="#ef4444"><circle cx="12" cy="12" r="6"/></svg>',
   share:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
   max:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>',
-  home:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
-  video:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>',
-  brain:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg>',
-  vol:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
-  smile:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
-  file:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>',
-  book:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
-  brief:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
-  award:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/></svg>',
+  home:'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  video:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>',
+  brain:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg>',
+  vol:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+  smile:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>',
+  file:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>',
+  book:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  brief:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+  award:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.9L7 22l5-3 5 3-1.2-8.1"/></svg>',
   pin:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 17v5M9 3h6l-1 7 3 3H7l3-3-1-7z"/></svg>',
   zap:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
   edit:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
@@ -714,7 +786,7 @@ const TAKEAWAYS={
   cat5:{points:['টেকনিক্যাল বিষয়ে সহজ উদাহরণ (Analogy) দিলে দর্শক সহজে বোঝে।','টেলিপ্রম্পটারে পড়ার সময় পড়ার সুর নয়, স্বাভাবিক কথার সুর রাখো।'],action:'টেলিপ্রম্পটারে নিজের ২ লাইন স্ক্রিপ্ট লিখে পড়ে দেখো।'},
   cat6:{points:['প্রেজেন্টেশনের ধরন অনুযায়ী PREP, STAR, AIDA বা H-P-S-C বেছে নাও।'],action:'Presentation Builder দিয়ে তোমার পরের ভিডিওর খসড়া তৈরি করো।'},
   cat7:{points:['ক্লাসরুম, ক্লায়েন্ট মিটিং, জব ইন্টারভিউ ও ওয়েবিনারের প্রস্তুতি ভিন্ন হয়।'],action:'তোমার সবচেয়ে কাছের প্রফেশনাল পরিস্থিতিটি সিলেক্ট করে নোট নাও।'},
-  cat8:{points:['উত্তর না জানলে বানিয়ে না বলে সততার সাথে সময় চেয়ে নেওয়া পেশাদারিত্ব।','শুধু এক স্কোরে নয়—ক্যামেরা, মঞ্চ ও Q&A সব পরিস্থিতিতে নিজেকে যাচাই করো।'],action:'র‍্যান্ডম টপিকে ১ মিনিট রেকর্ড করে বিস্তারিত রুব্রিকে স্কোর দাও।'}
+  cat8:{points:['উত্তর না জানলে বানিয়ে না বলে সততার সাথে সময় চেয়ে নেওয়া পেশাদারিত্ব।','L-A-A-C ফর্মুলা দিয়ে যেকোনো কঠিন প্রশ্ন সামলানো যায়।'],action:'র‍্যান্ডম টপিকে ১ মিনিট রেকর্ড করে বিস্তারিত রুব্রিকে স্কোর দাও।'}
 };
 
 let current='home',completed=JSON.parse(localStorage.getItem('pp_done')||'[]'),notes=JSON.parse(localStorage.getItem('pp_notes')||'{}');
@@ -728,6 +800,29 @@ function toggleLeftPanel(){leftOn=!leftOn;syncPanels();}
 function toggleRightPanel(){rightOn=!rightOn;syncPanels();}
 function toggleFocusMode(){if(leftOn||rightOn){leftOn=false;rightOn=false;}else{leftOn=true;rightOn=true;}syncPanels();}
 
+// Smooth Dual Column Resizer (Left + Right) with Persistence
+const resL=document.getElementById('resizerLeft'),resR=document.getElementById('resizerRight');
+const savedLw=localStorage.getItem('pp_lw'),savedRw=localStorage.getItem('pp_rw');
+if(savedLw)document.documentElement.style.setProperty('--sidebar-w',savedLw+'px');
+if(savedRw)document.documentElement.style.setProperty('--right-w',savedRw+'px');
+let dragSide=null;
+resL.addEventListener('mousedown',e=>{e.preventDefault();dragSide='left';resL.classList.add('dragging');document.body.style.userSelect='none';document.body.style.cursor='col-resize';});
+resR.addEventListener('mousedown',e=>{e.preventDefault();dragSide='right';resR.classList.add('dragging');document.body.style.userSelect='none';document.body.style.cursor='col-resize';});
+resL.addEventListener('dblclick',()=>{document.documentElement.style.setProperty('--sidebar-w','250px');localStorage.removeItem('pp_lw');});
+resR.addEventListener('dblclick',()=>{document.documentElement.style.setProperty('--right-w','280px');localStorage.removeItem('pp_rw');});
+window.addEventListener('mousemove',e=>{
+  if(dragSide==='left'){
+    const w=Math.min(480,Math.max(170,e.clientX));
+    document.documentElement.style.setProperty('--sidebar-w',w+'px');localStorage.setItem('pp_lw',w);
+  }else if(dragSide==='right'){
+    const w=Math.min(480,Math.max(190,window.innerWidth-e.clientX));
+    document.documentElement.style.setProperty('--right-w',w+'px');localStorage.setItem('pp_rw',w);
+  }
+  const dot=document.getElementById('laserDot');dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';
+});
+window.addEventListener('mouseup',()=>{if(dragSide){dragSide=null;resL.classList.remove('dragging');resR.classList.remove('dragging');document.body.style.userSelect='';document.body.style.cursor='';}});
+
+// Theme Cycler
 const THEMES=[{id:'midnight',label:'Midnight'},{id:'daylight',label:'Daylight'},{id:'emerald',label:'Emerald'},{id:'sunset',label:'Sunset'}];
 let themeIdx=Math.max(0,THEMES.findIndex(t=>t.id===(localStorage.getItem('pp_theme')||'midnight')));
 function applyTheme(){const t=THEMES[themeIdx];document.documentElement.setAttribute('data-theme',t.id);localStorage.setItem('pp_theme',t.id);document.getElementById('themeBtn').innerHTML=`<span class="ico">${ICONS.palette}</span> ${t.label}`;}
@@ -769,11 +864,6 @@ function renderProgress(){
 }
 renderProgress();goHome();
 
-// Resizer, Clock, Laser, Shortcuts
-const resizer=document.getElementById('resizer');let dragging=false;
-resizer.addEventListener('mousedown',()=>{dragging=true;resizer.classList.add('dragging')});
-window.addEventListener('mousemove',e=>{if(dragging&&e.clientX>=210&&e.clientX<=380)document.documentElement.style.setProperty('--sidebar-w',e.clientX+'px');const dot=document.getElementById('laserDot');dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';});
-window.addEventListener('mouseup',()=>{dragging=false;resizer.classList.remove('dragging')});
 let classSec=0;setInterval(()=>{classSec++;document.getElementById('clockTxt').textContent=`${String(Math.floor(classSec/60)).padStart(2,'0')}:${String(classSec%60).padStart(2,'0')}`;},1000);
 function toggleLaser(){document.body.classList.toggle('laser-on');document.getElementById('laserBtn').classList.toggle('active');}
 function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen();}
@@ -788,7 +878,7 @@ document.addEventListener('keydown',e=>{
 
 // Cat 1 & 2 Simulators
 function showAud(t,btn){
-  btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  if(btn){btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
   const m={
     student:'<strong>শিক্ষার্থীর সামনে (সহজ ও শেখানো টোন):</strong><br>"বন্ধুরা, কালার গ্রেডিং মানে শুধু রং মেশানো নয়; প্রথমে আলো-ছায়া ঠিক করে তারপর গল্পের মুড অনুযায়ী রং বসাব।"',
     client:'<strong>ক্লায়েন্টের সামনে (রেজাল্ট ও ভ্যালু টোন):</strong><br>"সঠিক কালার গ্রেডিং আপনার ব্র্যান্ডের ভিডিওকে প্রিমিয়াম লুক দেবে এবং দর্শকের আস্থা ও এনগেজমেন্ট বাড়াবে।"',
@@ -796,6 +886,7 @@ function showAud(t,btn){
   };
   document.getElementById('audDemoBox').innerHTML=m[t];
 }
+showAud('student');
 const SITS=[
   '<strong>পরিস্থিতি ১ — ক্যামেরা বা মঞ্চে ওঠার আগে:</strong><br>বুক ধড়ফড় করা স্বাভাবিক। কাঁধ নামিয়ে ধীর শ্বাস নিন এবং ভাবুন আপনি একজন বন্ধুকে সাহায্য করতে এসেছেন।',
   '<strong>পরিস্থিতি ২ — কথা শুরু করার সময়:</strong><br>তাড়াহুড়ো করবেন না। ১ সেকেন্ড তাকিয়ে হালকা হাসুন, তারপর প্রথম বাক্যটি স্পষ্ট ও শান্তভাবে বলুন।',
@@ -803,7 +894,8 @@ const SITS=[
   '<strong>পরিস্থিতি ৪ — দর্শকের কঠিন প্রশ্নে:</strong><br>প্রশ্নটি মনোযোগ দিয়ে শুনুন। না জানলে বানিয়ে না বলে বলুন—<em>"চমৎকার প্রশ্ন! সঠিক তথ্য যাচাই করে পরে জানাব।"</em>',
   '<strong>পরিস্থিতি ৫ — আত্মবিশ্বাস ফিরে পাওয়া:</strong><br>মাঝখানে ছন্দ হারালে পরবর্তী সহজ পয়েন্টে চলে যান এবং গতি কিছুটা কমিয়ে স্পষ্টতায় ফোকাস করুন।'
 ];
-function showSit(i,btn){btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('sitBox').innerHTML=SITS[i];}
+function showSit(i,btn){if(btn){btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}document.getElementById('sitBox').innerHTML=SITS[i];}
+showSit(0);
 
 // Audio & Breathing
 let audioCtx=null;function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
@@ -826,7 +918,7 @@ const VSTYLES={
   hyper:{label:'Overexcited',pitch:1.35,rate:1.35,delay:210,tones:[440,490,520,540,560,520,580,600,620],speed:'অতিরিক্ত দ্রুত',var:'খুব বেশি',stab:'অতি উচ্চ',note:'অতিরিক্ত উত্তেজনার কারণে কথা বোঝা কঠিন হতে পারে।'},
   monotone:{label:'Monotone',pitch:.95,rate:.95,delay:370,tones:[230,230,230,230,230,230,230,230,230],speed:'একটানা সমান',var:'শূন্য (Flat)',stab:'একঘেয়ে',note:'পিচ ও টোনে কোনো ওঠানামা না থাকায় শ্রোতার মনোযোগ কমে যায়।'},
   low:{label:'Low Confidence',pitch:.85,rate:.88,delay:430,tones:[200,190,185,180,175,170,165,160,155],speed:'ধীর ও দ্বিধাগ্রস্ত',var:'খুব কম',stab:'দুর্বল ভলিউম',note:'ভলিউম কম ও বাক্যের শেষে কণ্ঠ পড়ে যায়—আত্মবিশ্বাসের অভাব বোঝায়।'},
-  confident:{label:'Confident',pitch:1,rate:.95,delay:380,tones:[240,260,280,270,310,290,275,260,245],speed:'নিয়ন্ত্রিত',var:'স্পষ্ট ও পরিমিত',stab:'দৃঢ় ও স্থির',note:'পরিষ্কার উচ্চারণ, স্থির কণ্ঠ এবং গুরুত্বপূর্ণ শব্দে ('+'সিদ্ধান্তটি, অত্যন্ত গুরুত্বপূর্ণ'+') জোর।'},
+  confident:{label:'Confident',pitch:1,rate:.95,delay:380,tones:[240,260,280,270,310,290,275,260,245],speed:'নিয়ন্ত্রিত',var:'স্পষ্ট ও পরিমিত',stab:'দৃঢ় ও স্থির',note:'পরিষ্কার উচ্চারণ, স্থির কণ্ঠ এবং গুরুত্বপূর্ণ শব্দে জোর।'},
   professional:{label:'Professional',pitch:.95,rate:.92,delay:400,tones:[235,250,270,260,300,280,265,250,235],speed:'পরিমিত ও স্পষ্ট',var:'উদ্দেশ্যপূর্ণ',stab:'অত্যন্ত স্থির',note:'ক্লায়েন্ট বা কর্পোরেট প্রেজেন্টেশনের জন্য সবচেয়ে ভারসাম্যপূর্ণ ডেলিভারি।'},
   inspirational:{label:'Inspirational',pitch:1.05,rate:.85,delay:460,tones:[250,280,310,330,370,350,390,420,400],speed:'ধীর ও আবেগী',var:'শক্তিশালী ওঠানামা',stab:'গভীর ও উষ্ণ',note:'আবেগপূর্ণ টোন এবং কথার মাঝে জোরালো বিরতি।'},
   story:{label:'Storytelling',pitch:1.02,rate:.9,delay:420,tones:[240,270,300,260,340,310,290,330,270],speed:'ছন্দময়',var:'বৈচিত্র্যময়',stab:'আকর্ষণীয়',note:'গল্পের মতো করে কৌতূহল ধরে রেখে ওঠানামা।'}
@@ -851,7 +943,6 @@ function runCompare(a,b,btn){
 }
 runCompare('normal','nervous');
 
-// Live Mic Recorder
 let mediaRec=null,recChunks=[],recOn=false;
 async function toggleMicRecord(){
   const btn=document.getElementById('recBtn'),st=document.getElementById('recStatus'),pl=document.getElementById('recPlayer');
@@ -910,27 +1001,38 @@ function buildSpeech(){
   out.innerHTML=`<strong>তোমার তৈরি বক্তব্য:</strong><br>"${h}" <em>(১ সেকেন্ড থামুন)</em><br>"কারণ ${p}"<br>"সমাধান হিসেবে ${s}"<br>"তাই ${c}"`;
 }
 
-// Cat 7: Professional Scenarios
+// Cat 7: Rich Playbook Cards
 const PROS=[
-  {t:'ক্লাসরুম প্রেজেন্টেশন',d:'<strong>ফোকাস:</strong> মূল পয়েন্ট ৩টি ভাগে বলা, স্লাইডে কম লেখা রাখা ও ক্লাসের সবার দিকে পর্যায়ক্রমে চোখ রাখা।<br><strong>ওপেনিং:</strong> <em>"আজকের প্রেজেন্টেশনে আমরা ৩টি প্রশ্নের উত্তর খুঁজব..."</em>'},
-  {t:'ক্লায়েন্ট মিটিং / পিচ',d:'<strong>ফোকাস:</strong> আপনার সফটওয়্যার স্কিল নয়, ক্লায়েন্টের সমস্যার সমাধান ও ব্যবসায়িক লাভ তুলে ধরা।<br><strong>ওপেনিং:</strong> <em>"আপনার প্রজেক্টের মূল লক্ষ্যটি দেখে আমার মনে হয়েছে এভাবে করলে এনগেজমেন্ট বাড়বে..."</em>'},
-  {t:'জব ইন্টারভিউ',d:'<strong>ফোকাস:</strong> STAR ফর্মুলা (Situation-Task-Action-Result) ব্যবহার করে অতীত কাজের ফলাফল বলা।<br><strong>ওপেনিং:</strong> <em>"পূর্বের একটি প্রজেক্টে যখন ডেডলাইন খুব কম ছিল, তখন আমি..."</em>'},
-  {t:'অনলাইন / ওয়েবিনার',d:'<strong>ফোকাস:</strong> ক্যামেরা লেন্স আই-লেভেলে রাখা, ভালো অডিও ও চ্যাট/পোলের মাধ্যমে দর্শককে যুক্ত রাখা।<br><strong>ওপেনিং:</strong> <em>"আমার কথা ও স্ক্রিন স্পষ্ট শোনা ও দেখা গেলে চ্যাটে ১ লিখুন!"</em>'},
-  {t:'টিম মিটিং',d:'<strong>ফোকাস:</strong> কম সময়ে সুনির্দিষ্ট আপডেট দেওয়া (কী হয়েছে, কোথায় বাধা, পরের পদক্ষেপ কী)।'},
-  {t:'প্রোডাক্ট ডেমো',d:'<strong>ফোকাস:</strong> ফিচারের তালিকা না দিয়ে সেটি ব্যবহারকারীর কোন কষ্ট কমাবে তা লাইভ দেখানো।'}
+  {t:'ক্লাসরুম প্রেজেন্টেশন',focus:'মূল পয়েন্ট ৩টি ভাগে বলা, স্লাইডে কম লেখা রাখা ও ক্লাসের সবার দিকে পর্যায়ক্রমে চোখ রাখা।',open:'"আজকের প্রেজেন্টেশনে আমরা ৩টি মূল প্রশ্নের সহজ উত্তর খুঁজব..."',avoid:'স্লাইডের দিকে মুখ করে পুরো লাইন রিডিং পড়া বা বোর্ডের সামনে দাঁড়িয়ে ভিউ ব্লক করা।',tip:'প্রতি ৫–৭ মিনিট পর শিক্ষার্থীদের একটি ছোট প্রশ্ন করে মনোযোগ ফিরিয়ে আনুন।'},
+  {t:'ক্লায়েন্ট মিটিং / পিচ',focus:'আপনার সফটওয়্যার স্কিল নয়, ক্লায়েন্টের সমস্যার সমাধান ও ব্যবসায়িক ফলাফল তুলে ধরা।',open:'"আপনার প্রজেক্টের মূল লক্ষ্যটি দেখে আমার মনে হয়েছে এভাবে কাজ করলে ব্র্যান্ড ভ্যালু বাড়বে..."',avoid:'শুধু নিজের প্রশংসা করা বা ক্লায়েন্টের বাজেট ও প্রয়োজন না বুঝে টেকনিক্যাল কথা বলা।',tip:'কথা শুরু করার আগে ক্লায়েন্টকে তাঁর সমস্যা বলার সুযোগ দিন ও নোট নিন।'},
+  {t:'জব ইন্টারভিউ',focus:'STAR ফর্মুলা (Situation-Task-Action-Result) ব্যবহার করে অতীত কাজের ফলাফল বলা।',open:'"পূর্বের একটি প্রজেক্টে যখন ডেডলাইন খুব কম ছিল, তখন আমি..."',avoid:'উত্তর অতিরিক্ত দীর্ঘ করা বা আগের কর্মস্থল/টিমের নামে নেতিবাচক কথা বলা।',tip:'প্রতিটি উত্তর ৬০–৯০ সেকেন্ডের মধ্যে সুনির্দিষ্ট ও তথ্যভিত্তিক রাখুন।'},
+  {t:'অনলাইন / ওয়েবিনার',focus:'ক্যামেরা লেন্স আই-লেভেলে রাখা, পরিষ্কার অডিও নিশ্চিত করা ও চ্যাট/পোলের মাধ্যমে দর্শককে যুক্ত রাখা।',open:'"আমার কথা ও স্ক্রিন স্পষ্ট শোনা ও দেখা গেলে চ্যাটে ১ লিখুন!"',avoid:'ক্যামেরা নিচে রেখে ওপর থেকে নিচে তাকানো বা একটানা স্লাইড পড়ে যাওয়া।',tip:'ল্যাপটপের নিচে ২টি বই রেখে ক্যামেরা চোখের সমান্তরালে নিয়ে আসুন।'},
+  {t:'টিম মিটিং',focus:'কম সময়ে সুনির্দিষ্ট আপডেট দেওয়া (কী হয়েছে, কোথায় বাধা, পরের পদক্ষেপ কী)।',open:'"গতকালের আপডেট অনুযায়ী আমার কাজের ৭০% সম্পন্ন, এখন শুধু অডিও মিক্সিং বাকি..."',avoid:'অপ্রাসঙ্গিক গল্পে সময় নষ্ট করা বা সমস্যার কথা লুকিয়ে রাখা।',tip:'সমস্যা বলার সাথে সাথে আপনার প্রস্তাবিত সমাধানটিও উল্লেখ করুন।'},
+  {t:'প্রোডাক্ট ডেমো',focus:'ফিচারের তালিকা না দিয়ে সেটি ব্যবহারকারীর কোন কষ্ট কমাবে তা লাইভ দেখানো।',open:'"আগে যে কাজ করতে ৩০ মিনিট লাগত, এই টুল দিয়ে তা কীভাবে ২ মিনিটে করা যায় চলুন দেখি..."',avoid:'প্রতিটি ছোট বাটন ব্যাখ্যা করতে গিয়ে মূল সুবিধাটি হারিয়ে ফেলা।',tip:'ডেমোর আগে সব ফাইল ও ট্যাব রেডি করে রাখুন।'}
 ];
 document.getElementById('proBtns').innerHTML=PROS.map((p,i)=>`<button class="btn ${i===0?'active':''}" onclick="showPro(${i},this)">${p.t}</button>`).join('');
-function showPro(i,btn){if(btn){btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}document.getElementById('proBox').innerHTML=`<strong>${PROS[i].t}:</strong><br>${PROS[i].d}`;}
+function showPro(i,btn){
+  if(btn){btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+  const p=PROS[i];
+  document.getElementById('proDetailWrap').innerHTML=`
+    <div class="quote-box"><strong>${p.t} — ওপেনিং লাইন:</strong><br>${p.open}</div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="mini-stat"><strong>মূল কৌশল</strong>${p.focus}</div>
+      <div class="mini-stat"><strong>যা এড়িয়ে চলবেন</strong>${p.avoid}</div>
+      <div class="mini-stat"><strong>প্রো টিপ</strong>${p.tip}</div>
+    </div>`;
+}
 showPro(0);
 
-// Cat 8: Q&A, Random 20 Topics, Detailed Rubric
+// Cat 8: Q&A, Random 20 Topics, Rubric
 const QAS=[
   '<strong>উত্তর জানা নেই এমন প্রশ্ন:</strong><br>ভুল বা বানানো উত্তর দেবেন না। বলুন: <em>"দারুণ প্রশ্ন! সঠিক তথ্যটি যাচাই করে আমি সেশন শেষে আপনাকে জানাব।"</em>',
   '<strong>কঠিন বা সমালোচনামূলক শ্রোতা:</strong><br>রক্ষণাত্মক বা রেগে যাবেন না। মাথা ঠান্ডা রেখে বলুন: <em>"আপনার দৃষ্টিভঙ্গির জন্য ধন্যবাদ, আসুন মূল তথ্যটি একটু মিলিয়ে দেখি।"</em>',
   '<strong>প্রজেক্টর বা মাইক বন্ধ হলে (Technical Failure):</strong><br>প্যানিক করবেন না। হালকা হাসি দিয়ে বলুন: <em>"টেকনোলজি একটু বিশ্রাম নিচ্ছে—ততক্ষণে আমি মূল গল্পটি মুখেই শেয়ার করি।"</em>',
   '<strong>হঠাৎ কথা ভুলে গেলে:</strong><br>১ সেকেন্ড নীরব থেকে নোট দেখুন অথবা বলুন: <em>"বিষয়টি আরেকটু সহজভাবে বলি..."</em>'
 ];
-function showQa(i,btn){btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('qaBox').innerHTML=QAS[i];}
+function showQa(i,btn){if(btn){btn.parentElement.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}document.getElementById('qaBox').innerHTML=QAS[i];}
+showQa(0);
 
 const topics=['তোমার পছন্দের একটি ভিডিও এডিটিং ট্রিক ব্যাখ্যা করো','মোবাইল দিয়ে ভালো ভিডিও শুট করার ৩টি উপায়','কেন প্রতিটি ক্রিয়েটরের স্টোরিটেলিং জানা উচিত?','ক্লায়েন্টকে নিজের কাজের প্রাইসিং কীভাবে বোঝাবে?','তোমার দেখা সেরা ভিডিওর গল্প সংক্ষেপে বলো','একটি পানির বোতল ১ মিনিটে বিক্রি করার পিচ দাও','সকালের প্রথম ১ ঘণ্টার রুটিন','ক্যামেরার ভয় কাটানোর নিজের অভিজ্ঞতা বলো','ভালো ভিডিও এডিটরের ৩টি জরুরি গুণ','AI কীভাবে ভিডিও এডিটিংকে সহজ করছে?','তোমার জীবনে পাওয়া সেরা উপদেশ','শর্টস বনাম লং ভিডিও—কোনটি কেন ভালো?','একটি হেডফোন বা মাউস নিয়ে ১ মিনিটের রিভিউ','ব্যর্থতা থেকে শেখা কোনো গুরুত্বপূর্ণ অভিজ্ঞতা','অডিও কোয়ালিটি ভিডিওর চেয়েও কেন গুরুত্বপূর্ণ?','নতুনদের ফ্রিল্যান্সিং শুরুর ৩টি পরামর্শ','ক্রিয়েটর ইকোনমির ভবিষ্যৎ','সময় ব্যবস্থাপনা নিয়ে ১ মিনিটের টিপস','তুমি কেন ভিডিও এডিটিং শিখছ?','একটি ভালো থাম্বনেইল ও হুক কীভাবে ভিডিও ভাইরাল করে?'];
 function pickTopic(){document.getElementById('topicDisplay').textContent=topics[Math.floor(Math.random()*topics.length)];}
